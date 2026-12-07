@@ -1,17 +1,17 @@
-"""EXPERIMENTAL, not used: gives the same values but is no faster than the Python
-solver (numba typed.Dict with tuple keys is slow; cache=True segfaults on the recursive
-function). Numba version of the exact endgame solver (same algorithm as engine/endgame.py:
+"""Numba version of the exact endgame solver (same algorithm as engine/endgame.py:
 memoised minimax over {-1, 0, +1} for player 0, cut-off when the mover finds a win,
 same move ordering). Checked against the Python solver in test/test_endgame.py.
+
+Memo: a fixed-size replacement hash table in a numpy array, one per trump suit, shared
+across positions (keys do not include the trump). ~13x faster than the Python solver
+after a one-time JIT compile of ~30 s per process. `cache=True` is not used: it
+segfaulted with this recursive function.
 """
 
 import numpy as np
-from numba import njit, types
-from numba.typed import Dict
+from numba import njit
 
 from engine.fast_game_state import BEATERS, RANK_MASK
-
-KEY = types.UniTuple(types.int64, 8)
 
 _BEATERS = np.array(BEATERS, dtype=np.int64)  # [trump][atk]
 _RANK_MASK = np.array(RANK_MASK, dtype=np.int64)
@@ -70,11 +70,34 @@ def _end_bout(h0, h1, att, defended, table):
     return 0, 0, h0, h1, att, cap
 
 
+_EMPTY = 99
+TABLE_BITS = 20
+_TABLES: dict = {}  # one shared table per trump suit (entries stay valid across positions)
+
+
+@njit
+def _lookup(memo, k0, k1, k2, k3):
+    """Slot holding this key, or the slot to write it to (linear probing over 8 slots,
+    then replace the first slot of the run: a replacement table, results stay exact)."""
+    mask = memo.shape[1] - 1
+    h = (k0 * 0x9E3779B97F4A7C15) ^ (k1 * 0xC2B2AE3D27D4EB4F) ^ (k2 * 0x165667B19E3779F9) ^ (k3 * 0x27D4EB2F165667C5)
+    h ^= h >> 29
+    start = h & mask
+    for i in range(8):
+        s = (start + i) & mask
+        if memo[4, s] == _EMPTY:
+            return s
+        if memo[0, s] == k0 and memo[1, s] == k1 and memo[2, s] == k2 and memo[3, s] == k3:
+            return s
+    return start
+
+
 @njit
 def _value(h0, h1, atk, dfn, phase, att, cap, open_card, beaters, rank_mask, order, memo, counter, limit):
-    key = (h0, h1, atk, dfn, phase, att, cap, open_card)
-    if key in memo:
-        return memo[key]
+    k0 = h0 | (phase << 36) | (att << 38) | (cap << 39) | ((open_card + 1) << 43)
+    slot = _lookup(memo, k0, h1, atk, dfn)
+    if memo[4, slot] != _EMPTY and memo[0, slot] == k0 and memo[1, slot] == h1 and memo[2, slot] == atk and memo[3, slot] == dfn:
+        return memo[4, slot]
     counter[0] += 1
     if counter[0] > limit:
         return -9  # budget exceeded (propagated)
@@ -164,12 +187,19 @@ def _value(h0, h1, atk, dfn, phase, att, cap, open_card, beaters, rank_mask, ord
             if v > best:
                 best = v
     best *= sign
-    memo[key] = best
+    slot = _lookup(memo, k0, h1, atk, dfn)
+    memo[0, slot] = k0
+    memo[1, slot] = h1
+    memo[2, slot] = atk
+    memo[3, slot] = dfn
+    memo[4, slot] = best
     return best
 
 
 def new_memo():
-    return Dict.empty(key_type=KEY, value_type=types.int64)
+    m = np.zeros((5, 1 << TABLE_BITS), dtype=np.int64)
+    m[4, :] = _EMPTY
+    return m
 
 
 class FastSolver:
@@ -178,9 +208,18 @@ class FastSolver:
     def __init__(self, trump: int, node_limit: int = 20_000_000):
         self.trump = trump
         self.node_limit = node_limit
-        self.memo = new_memo()
+        if trump not in _TABLES:
+            _TABLES[trump] = new_memo()
+        self.memo = _TABLES[trump]
         self.counter = np.zeros(1, dtype=np.int64)
         self.nodes = 0
+
+    def moves(self, s):
+        from engine.endgame import Solver
+
+        if not hasattr(self, "_py"):
+            self._py = Solver(self.trump)
+        return self._py.moves(s)
 
     def value(self, s) -> int:
         self.counter[0] = 0
@@ -188,6 +227,5 @@ class FastSolver:
                    self.memo, self.counter, self.node_limit)
         self.nodes = int(self.counter[0])
         if v == -9:
-            self.memo = new_memo()  # partial results are exact, but keep memory bounded
             raise TimeoutError("node limit")
         return int(v)

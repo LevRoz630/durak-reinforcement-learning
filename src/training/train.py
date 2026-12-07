@@ -16,7 +16,8 @@ import numpy as np
 import torch
 
 from engine.fast_game_state import DRAW, FastGame
-from engine.endgame import Solver, state_from_game
+from engine.endgame import state_from_game
+from engine.endgame_nb import FastSolver
 from evaluation.agents import EndgameSolverAgent, RandomAgent, SimpleAgent
 from evaluation.evaluate import evaluate
 from training.dqn_agent import DQNAgent, GreedyDQNPolicy
@@ -53,9 +54,10 @@ def train(
     out: str | None = None,
     # "none": play to the end. "solver": the episode ends when the talon is exhausted and
     # the reward is the exact endgame value (src/engine/endgame.py); if the solver
-    # exceeds its node budget the game is played out by SimpleAgent on both sides.
+    # exceeds its node budget the game is played out by SimpleAgent on both sides
+    # (counted in eg_timeouts). Uses the numba solver (engine/endgame_nb.py).
     endgame: str = "none",
-    eg_node_limit: int = 20_000,
+    eg_node_limit: int = 2_000_000,
     # legacy keyword kept for old callers/tests
     epsilon_decay: float | None = None,
 ) -> dict:
@@ -69,7 +71,7 @@ def train(
     elif opponent == "simple":
         opp = SimpleAgent()
     elif opponent == "simple+eg":
-        opp = EndgameSolverAgent(SimpleAgent())
+        opp = EndgameSolverAgent(SimpleAgent(), node_limit=2_000_000, fast=True)
     elif opponent == "self":
         opp = GreedyDQNPolicy(copy.deepcopy(agent.q_online))
     else:
@@ -103,7 +105,7 @@ def train(
                 result["r"] = _reward(game.state.winner, me)
                 return True
             if endgame == "solver" and not game.state.deck:
-                sv = Solver(game.state.trump_suit, eg_node_limit)
+                sv = FastSolver(game.state.trump_suit, eg_node_limit)
                 try:
                     v = sv.value(state_from_game(game.state))
                     result["r"] = float(v if me == 0 else -v)
@@ -152,8 +154,9 @@ def train(
             pol = GreedyDQNPolicy(agent.q_online)
             # evaluation deals use seeds >= 10^6, disjoint from final-eval seeds (0..)
             if endgame == "solver":
-                pol = EndgameSolverAgent(pol)
-                ev_s = evaluate(pol, EndgameSolverAgent(SimpleAgent()), eval_deals, seed0=10**6)
+                pol = EndgameSolverAgent(pol, node_limit=2_000_000, fast=True)
+                ev_s = evaluate(pol, EndgameSolverAgent(SimpleAgent(), node_limit=2_000_000, fast=True),
+                                eval_deals, seed0=10**6)
             else:
                 ev_s = evaluate(pol, SimpleAgent(), eval_deals, seed0=10**6)
             ev_r = evaluate(pol, RandomAgent(), eval_deals, seed0=10**6)
@@ -187,7 +190,7 @@ if __name__ == "__main__":
     ap.add_argument("--eval-every", type=int, default=1000)
     ap.add_argument("--eval-deals", type=int, default=200)
     ap.add_argument("--endgame", default="none", choices=["none", "solver"])
-    ap.add_argument("--eg-node-limit", type=int, default=20_000)
+    ap.add_argument("--eg-node-limit", type=int, default=2_000_000)
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)

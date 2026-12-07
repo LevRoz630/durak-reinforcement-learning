@@ -78,3 +78,24 @@ class TestEndgameSolver(unittest.TestCase):
             self.assertEqual(v, 1 if w == 0 else -1 if w == 1 else 0)
             solved += 1
         self.assertGreater(solved, 20)
+
+
+class TestNumbaSolver(unittest.TestCase):
+    def test_numba_matches_python(self):
+        from engine.endgame_nb import FastSolver
+
+        n = 0
+        for seed in range(40):
+            g, rng = random_until_talon_empty(seed)
+            while not g.state.done:
+                st = state_from_game(g.state)
+                try:
+                    v1 = Solver(g.state.trump_suit, node_limit=100_000).value(st)
+                except TimeoutError:
+                    v1 = None
+                if v1 is not None:
+                    self.assertEqual(FastSolver(g.state.trump_suit).value(st), v1)
+                    n += 1
+                legal = [i for i in range(38) if g.legal_mask()[i]]
+                apply_action(g, rng.choice(legal))
+        self.assertGreater(n, 100)

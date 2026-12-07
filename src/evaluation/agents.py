@@ -45,12 +45,13 @@ class EndgameSolverAgent:
     endgame solver (ties broken by the base agent's preference, falling back to the base
     agent if the solver exceeds its node budget)."""
 
-    def __init__(self, base, node_limit: int = 200_000):
+    def __init__(self, base, node_limit: int = 200_000, fast: bool = False):
         self.base = base
         self.node_limit = node_limit
         self.name = f"{getattr(base, 'name', 'base')}+eg"
         self.solver = None
         self.timeouts = 0
+        self.fast = fast  # use the numba solver (engine/endgame_nb.py)
 
     def reset(self, seed: int) -> None:
         self.base.reset(seed)
@@ -63,7 +64,12 @@ class EndgameSolverAgent:
         if s.deck:
             return self.base.act(game, player)
         if self.solver is None or self.solver.trump != s.trump_suit:
-            self.solver = Solver(s.trump_suit, self.node_limit)
+            if self.fast:
+                from engine.endgame_nb import FastSolver
+
+                self.solver = FastSolver(s.trump_suit, self.node_limit)
+            else:
+                self.solver = Solver(s.trump_suit, self.node_limit)
         self.solver.nodes = 0
         st = state_from_game(s)
         pref = self.base.act(game, player)
@@ -80,5 +86,6 @@ class EndgameSolverAgent:
         except TimeoutError:
             pass
         self.timeouts += 1
-        self.solver.memo.clear()
+        if not self.fast:
+            self.solver.memo.clear()
         return pref
