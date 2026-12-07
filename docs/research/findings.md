@@ -49,7 +49,12 @@ From the same A2 positions (`results/main/A2_exploratory.json`, figure `results/
 - One rule set (pagat Podkidnoy, one card at a time, no transfer, no trump-6 exchange).
 - SimpleAgent is the only heuristic opponent.
 - Solver budgets: positions over budget fall back to the heuristic (counted in the results files).
+- Exact endgame values assume the endgame is played with full information, which holds in 2-player Durak once the talon is empty (every unseen card is in the opponent's hand). They do not apply to games with more players.
+- Part B uses one learner (double DQN, small MLP, 30k episodes per seed or fewer if the cut rule in STATE.md was applied; any cut is recorded as a preregistration amendment) and one training opponent. A negative result there is about this learner and budget, not about learned midgames in general.
+- The breakdown by hand size is exploratory: it was not preregistered and the buckets were chosen after seeing the A2 totals.
 
 ## Next steps
 
-TODO.
+- Repeat A1/A2 with stronger heuristic opponents (for example determinised MCTS as in Zarlykov 2023) to see whether a fifth of games still flip after exhaustion.
+- Measure how decided the game is earlier than exhaustion (for example with 1 to 6 cards left in the talon) using determinised solving.
+- Extend to the transfer (perevodnoy) variant and to 3 or more players, where the endgame is no longer perfect-information.
