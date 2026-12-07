@@ -45,4 +45,4 @@ Stage 1 done. Stage 2 done (one DQN seed; seeds 1-2 running for completeness). S
 - No Co-Authored-By trailer (task instruction). Push to origin refused (403): commits stay local.
 
 ## Time check
-22:27 UTC (box clock), end of run 1. Stage 1 done 21:26 (target 00:00). Stage 2 done ~21:56 (target 01:00). Main runs: Part A started 21:56, Part B seed 1 started 22:22 (target 03:30). Ahead of schedule.
+22:41 UTC (box clock), end of run 1. Stages 1-3 done; Part A (H1) done and written into findings.md; Part B (H2) 3 seeds training since 22:22-22:39 (target to start main runs was 03:30: met). Remaining: B final evals, dqn_simple_s2 (secondary), findings.md completion, MORNING-REPORT.md, DONE.
