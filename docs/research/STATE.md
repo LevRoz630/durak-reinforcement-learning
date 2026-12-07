@@ -14,13 +14,11 @@ Stage 1 done. Stage 2 done (one DQN seed; seeds 1-2 running for completeness). S
 - `docs/research/preregistration.md` Part A committed before A1/A2 started (21:56 UTC).
 
 ## Running jobs
-- h2_s3: same command with --seed 3 --out runs/h2_s3, started 22:39 UTC.
-- NOTE: h2 runs print nothing until the first eval row (after 2000 episodes + a 200-deal eval with solver agents); at 22:36 h2_s1 (14 min old) had no row yet. If no row by ~23:30, investigate speed (py-spy is not installed; time a short run).
-- h2_s2: same command with --seed 2 --out runs/h2_s2, started 22:25 UTC.
-- h2_s1: `python -m training.train --opponent simple+eg --endgame solver --eg-node-limit 200000 --episodes 30000 --seed 1 --eval-every 2000 --eval-deals 200 --out runs/h2_s1`, started 22:22 UTC, pid in runs/h2_s1/pid. Duration unknown (estimate 1.5-3 h); watch runs/h2_s1/train_log.csv.
-- A2 DONE 22:39: flip rate 1-0.7938 = 20.6% [19.5, 21.7]; attacker at exhaustion has a theoretical win in 2991/4870 solved positions (61.4%), draw 131; 117/4987 over budget (2.3%) (results/main/A2_summary.json, A2_values.csv). H1b supported.
-- A1 DONE 22:2x: score 0.631 [0.625, 0.637], 1163 solver fallback moves (results/main/A1_simple_eg_vs_simple.json). H1a supported.
-- A2: `python scripts/pilot_endgame_values.py simple simple 5000 results/main/A2_values.csv 100000`, pid 58680, runs/A2/log; csv grows (buffered). Estimated finish ~23:00-23:30 UTC. Then run `python scripts/analyze_endgame_values.py results/main/A2_values.csv results/main/A2_summary.json`.
+- h2_s1: `python -m training.train --opponent simple+eg --endgame solver --eg-node-limit 200000 --episodes 30000 --seed 1 --eval-every 2000 --eval-deals 200 --out runs/h2_s1`, started 22:22 UTC, pid in runs/h2_s1/pid.
+- h2_s2: same with --seed 2 --out runs/h2_s2, started 22:25 UTC.
+- h2_s3: same with --seed 3 --out runs/h2_s3, started 22:39 UTC.
+- Progress is only visible via train_log.csv rows (one per 2000 episodes). py-spy cannot attach (ptrace denied). Expected finish unknown until first row; see Time check.
+- Finished: A1, A2, dqn_simple_s0/s1, fuzz, pilots (results committed).
 
 ## Next action
 1. Check A2, dqn_simple_s1, h2_s1, h2_s2 (pids in runs/*/pid; `ps -p`).
