@@ -19,18 +19,17 @@ Stage 1 done. Stage 2 done (one DQN seed; seeds 1-2 running for completeness). S
 - h2_s3: same with --seed 3 --out runs/h2_s3, started 22:39 UTC.
 - Progress is only visible via train_log.csv rows (one per 2000 episodes). py-spy cannot attach (ptrace denied).
 - CUT APPLIED 23:16 (amendment 2): cutters cut_h2_s1..s3 (scripts/cut_h2.sh, runs/cut_h2_s*/log) kill each training run right after its 20000-episode row. Measured ~1700 s per 2000 eps => projected cut times: s1 ~03:05, s2 ~03:15, s3 ~03:25 UTC; then watchers run final evals automatically. If any seed has not reached 20000 by 04:15, cut all at the largest common row (amendment 3).
+- Final eval timing test (23:20, dqn_simple_s0+egfast vs simple+egfast, 20 deals): 49 s incl ~30 s JIT => each B eval (4000 games) ~35 min => B_h2_s1..s3.json expected ~03:40-04:05 UTC. Fallback counts are per move (13/11 in 40 games), report them.
 - Speed (superseded): h2_s1 row 1 (2000 eps incl. 200-deal eval) at 1374 s => 30k eps ~5.7 h => s1 ~04:05, s2 ~04:10, s3 ~04:25 UTC if rate holds.
 - Watchers after_h2_s1..s3 (scripts/after_h2.sh, pids in runs/after_h2_s*/pid) wait for each training pid to exit, copy train_log/summary to results/main, then run the preregistered final eval -> results/main/B_h2_s<s>.json (log runs/after_h2_s<s>/log). Tested the eval command on 1 deal: works.
 - Finished: A1, A2, dqn_simple_s0/s1, fuzz, pilots (results committed).
 
 ## Next action
-1. Check A2, dqn_simple_s1, h2_s1, h2_s2 (pids in runs/*/pid; `ps -p`).
-2. Part A complete. Write its results into findings.md (run `python scripts/make_figures.py`, commit figures).
-3. All 3 slots are used by h2_s1..s3. Keep at most 3 heavy processes. dqn_simple_s2 (secondary) only when a slot frees.
-4. dqn_simple_s1 DONE: 0.225 [0.212, 0.238] vs simple (results/dqn_baseline/dqn_simple_s1_*). Still to do: seed 2 (`scripts/launch.sh dqn_simple_s2 python -m training.train --opponent simple --episodes 30000 --seed 2 --eval-every 2000 --out runs/dqn_simple_s2`, ~30 min) after h2_s3 is launched, then eval like seed 1.
-5. When each h2 run finishes: the preregistered final eval `python -m evaluation.evaluate dqn:runs/h2_s<s>/best.pt+egfast simple+egfast 2000 100000 results/main/B_h2_s<s>.json`. Copy train_log.csv and summary.json to results/main/h2_s<s>_*.
-6. Start writing docs/research/findings.md once A1/A2 are in (question, why open with S66-S80, method, results, figures via matplotlib into results/figures/, limitations). Update hypotheses.md statuses.
-7. (DONE, amendment 2 at 23:16) CUT RULE (decided 22:46): at ~02:30-03:00 UTC, project finish from train_log rows. If any seed projects later than 04:40 UTC, write a dated amendment and kill ALL seeds right after each has written the SAME episode row (e.g. 20000); the watchers then evaluate best.pt. Never per-seed cuts. Original note: if H2 training is too slow to finish all 3 seeds by ~05:00, cut episodes for ALL seeds equally via a dated amendment, never selectively.
+1. Nothing to launch until ~03:05: all 3 slots are busy with h2_s1..s3; cutters and watchers are automatic. Each iteration: check `tail runs/h2_s*/train_log.csv`, `cat runs/cut_h2_s*/log runs/after_h2_s*/log`, and that pids are alive. If a training pid dies before 20000, its watcher evaluates best.pt anyway; note it and follow amendment-2 rule (cut all at largest common row).
+2. If by 04:15 any seed lacks the 20000 row: cut all at the largest common row (write amendment 3 first; kill with `kill $(cat runs/h2_s<s>/pid)`, never pkill -f).
+3. When B_h2_s1..s3.json exist: `python scripts/analyze_B.py results/main/B_summary.json`, `python scripts/make_figures.py`, commit results/main/B_*, h2_s*_train_log.csv, figures. Write Part B into findings.md (verdict per preregistered rule, per-seed CIs, solver fallbacks, training curves) and update hypotheses.md H2 status.
+4. When a slot frees after the B evals (~04:00): dqn_simple_s2 (secondary): `scripts/launch.sh dqn_simple_s2 python -m training.train --opponent simple --episodes 30000 --seed 2 --eval-every 2000 --out runs/dqn_simple_s2` (~30 min alone), then `python -m evaluation.evaluate dqn:runs/dqn_simple_s2/best.pt simple 2000 0 results/dqn_baseline/dqn_simple_s2_best_vs_simple.json` (check seed-1 file names in results/dqn_baseline/ and match). Skip if after 05:15.
+5. By 06:40 at latest: finish findings.md, write MORNING-REPORT.md (no em dashes), stop jobs, commit, touch docs/research/DONE.
 
 ## Decisions (with reasons)
 - Engine pure Python on Python ints with precomputed tables. Reason: DQN updates dominate cost.
@@ -42,8 +41,9 @@ Stage 1 done. Stage 2 done (one DQN seed; seeds 1-2 running for completeness). S
 - Chosen gap: H1 (how decided is the game at talon exhaustion; value of exact endgame play) because the targeted search (S66-S80) found no work measuring it, it is answerable tonight with the exact solver, and the pilot shows a large effect. H2 added because it involves learned agents and is also a confirmed gap.
 - H3 (first-attacker advantage) deprioritised: pilot effect ~1 point and veniamin-ilmer reports +1% already. H4 deprioritised: partly covered (renata-ramil).
 - Launch detached jobs with `scripts/launch.sh NAME CMD...` (plain `setsid nohup ... & echo $!` records the wrong pid). Do not `pkill -f` with patterns that match your own shell (killed my shell once).
+- Part B cut to 20k episodes (amendment 2, 23:16) because measured ~1700 s/2000 eps made 30k finish ~05:40; cut decided on wall clock only, before any B result.
 - Do not put helper scripts in /tmp: a stray /tmp/inspect.py shadows the stdlib. Use scripts/dev/.
 - No Co-Authored-By trailer (task instruction). Push to origin refused (403): commits stay local.
 
 ## Time check
-22:41 UTC (box clock), end of run 1. Stages 1-3 done; Part A (H1) done and written into findings.md; Part B (H2) 3 seeds training since 22:22-22:39 (target to start main runs was 03:30: met). Remaining: B final evals, dqn_simple_s2 (secondary), findings.md completion, MORNING-REPORT.md, DONE.
+23:22 UTC, run 2. Stages 1-4 done; Part A done and in findings.md (plus exploratory breakdown). Part B training on schedule after the cut: training ends ~03:05-03:25, evals ~03:40-04:05, leaving ~2.5 h for write-up before 06:40. Remaining: B results + write-up, dqn_simple_s2 (secondary, optional), MORNING-REPORT.md, DONE.
