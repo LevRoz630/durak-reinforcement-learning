@@ -18,13 +18,12 @@ Stage 1 done. Stage 2 done (one DQN seed; seeds 1-2 running for completeness). S
 - h2_s1: `python -m training.train --opponent simple+eg --endgame solver --eg-node-limit 200000 --episodes 30000 --seed 1 --eval-every 2000 --eval-deals 200 --out runs/h2_s1`, started 22:22 UTC, pid in runs/h2_s1/pid. Duration unknown (estimate 1.5-3 h); watch runs/h2_s1/train_log.csv.
 - A1 DONE 22:2x: score 0.631 [0.625, 0.637], 1163 solver fallback moves (results/main/A1_simple_eg_vs_simple.json). H1a supported.
 - A2: `python scripts/pilot_endgame_values.py simple simple 5000 results/main/A2_values.csv 100000`, pid 58680, runs/A2/log; csv grows (buffered). Estimated finish ~23:00-23:30 UTC. Then run `python scripts/analyze_endgame_values.py results/main/A2_values.csv results/main/A2_summary.json`.
-- dqn_simple_s1: full-game DQN seed 1 vs simple, runs/dqn_simple_s1, ~35 min (started ~22:00). After: evaluate best.pt vs simple 2000 deals seeds 0 into results/dqn_baseline/. Optionally seed 2.
 
 ## Next action
 1. Check A2, dqn_simple_s1, h2_s1, h2_s2 (pids in runs/*/pid; `ps -p`).
 2. When A2 finishes: `python scripts/analyze_endgame_values.py results/main/A2_values.csv results/main/A2_summary.json`; commit.
 3. Note: 4 heavy processes ran briefly at 22:25 (A2, dqn_simple_s1, h2_s1, h2_s2); dqn_simple_s1 ends ~22:30. As soon as a slot frees after that (A2 done), launch H2 seed 3 with the exact preregistered command (replace seed and out dir). Keep at most 3 heavy processes. Priority order of slots: h2_s2, h2_s3, then dqn_simple_s2 (secondary), then evals.
-4. When dqn_simple_s1 finishes: `python -m evaluation.evaluate dqn:runs/dqn_simple_s1/best.pt simple 2000 0 results/dqn_baseline/dqn_simple_s1_best_vs_simple.json`; later seed 2 likewise (secondary analysis in prereg Part B).
+4. dqn_simple_s1 DONE: 0.225 [0.212, 0.238] vs simple (results/dqn_baseline/dqn_simple_s1_*). Still to do: seed 2 (`scripts/launch.sh dqn_simple_s2 python -m training.train --opponent simple --episodes 30000 --seed 2 --eval-every 2000 --out runs/dqn_simple_s2`, ~30 min) after h2_s3 is launched, then eval like seed 1.
 5. When each h2 run finishes: the preregistered final eval `python -m evaluation.evaluate dqn:runs/h2_s<s>/best.pt+egfast simple+egfast 2000 100000 results/main/B_h2_s<s>.json`. Copy train_log.csv and summary.json to results/main/h2_s<s>_*.
 6. Start writing docs/research/findings.md once A1/A2 are in (question, why open with S66-S80, method, results, figures via matplotlib into results/figures/, limitations). Update hypotheses.md statuses.
 7. If H2 training is too slow to finish all 3 seeds by ~05:00, cut episodes for ALL seeds equally via a dated amendment, never selectively.

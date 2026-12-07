@@ -1,0 +1,20 @@
+{
+ "agent_a": "dqn:runs/dqn_simple_s1/best.pt",
+ "agent_b": "simple",
+ "n_deals": 2000,
+ "n_games": 4000,
+ "seed0": 0,
+ "score": 0.224875,
+ "score_ci95": [
+  0.21194746734532188,
+  0.2378025326546781
+ ],
+ "win_rate": 0.212,
+ "draw_rate": 0.02575,
+ "loss_rate": 0.76225,
+ "seat0_win_rate": 0.4855,
+ "first_attacker_win_rate": 0.49475,
+ "first_attacker_draw_rate": 0.02575,
+ "solver_fallbacks_a": null,
+ "solver_fallbacks_b": null
+}
