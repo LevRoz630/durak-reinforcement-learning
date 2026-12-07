@@ -31,6 +31,12 @@ See `docs/research/literature-map.md` (section "Targeted search: endgame determi
 
 Figures: `results/figures/scores.png`, `results/figures/A2_value_vs_result.png`.
 
+### Part A, exploratory breakdown (not preregistered)
+
+From the same A2 positions (`results/main/A2_exploratory.json`, figure `results/figures/A2_by_cards.png`; 95% Wilson CIs):
+- The flip rate grows with the number of cards left in the two hands: 14.8% [11.6, 18.6] with 8 or fewer cards, about 21% with 9 to 14, 23.3% [20.0, 27.0] with 15 or more. Small endgames are more often played correctly by the heuristic, but even they are not.
+- The hand-size difference at exhaustion is always even in these games. The attacker has a forced win in 65.6% [63.5, 67.5] of positions with equal hands, and in 67.9% [64.9, 70.8] when the attacker holds 3 or more cards fewer, but only 34.0% [28.9, 39.4] when holding 2 more cards than the defender.
+
 ### Part B (preregistered, running)
 - B (learned midgame with exact endgame, 3 seeds): `results/main/B_h2_s{1,2,3}.json` (pending).
 
