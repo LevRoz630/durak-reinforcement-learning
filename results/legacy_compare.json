@@ -1,0 +1,8 @@
+{
+ "game_end_legacy_instant": 2120,
+ "cap": 756,
+ "same_winner": 124,
+ "total_steps_in_agreement": 247401,
+ "games": 3000,
+ "note": "seeds 0-2999, random policy; categories explained in src/engine/compare_legacy.py"
+}

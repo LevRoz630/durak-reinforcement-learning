@@ -1,6 +1,6 @@
 """DQN training loop: one agent (player 0) vs random opponent (player 1)."""
 
-from engine.fast_game_state import FastGame
+from engine.fast_game_state import DRAW, FastGame
 from training.dqn_agent import DQNAgent
 from training.env import apply_action, current_player, get_mask, get_obs
 from training.random_opponent import random_action
@@ -30,26 +30,27 @@ def train(
         game = FastGame(num_players=2)
 
         # If opponent goes first, auto-step them until it's the agent's turn
-        while current_player(game.state) != AGENT_ID and game.state.winner == -1:
-            opp_mask = get_mask(game.state)
+        while current_player(game.state) != AGENT_ID and not game.state.done:
+            opp_mask = get_mask(game)
             apply_action(game, random_action(opp_mask))
 
         obs = get_obs(game.state, AGENT_ID)
-        mask = get_mask(game.state)
+        mask = get_mask(game)
 
-        while game.state.winner == -1:
+        while not game.state.done:
             action = agent.select_action(obs, mask, epsilon)
             apply_action(game, action)
 
             # Opponent plays until it's the agent's turn again (or game ends)
-            while current_player(game.state) != AGENT_ID and game.state.winner == -1:
-                opp_mask = get_mask(game.state)
+            while current_player(game.state) != AGENT_ID and not game.state.done:
+                opp_mask = get_mask(game)
                 apply_action(game, random_action(opp_mask))
 
             next_obs = get_obs(game.state, AGENT_ID)
-            next_mask = get_mask(game.state)
-            done = game.state.winner != -1
-            reward = 1.0 if game.state.winner == AGENT_ID else (-1.0 if done else 0.0)
+            next_mask = get_mask(game)
+            done = game.state.done
+            w = game.state.winner
+            reward = 0.0 if (not done or w == DRAW) else (1.0 if w == AGENT_ID else -1.0)
 
             buf.push(obs, action, reward, next_obs, done)
             obs, mask = next_obs, next_mask

@@ -7,7 +7,7 @@ class QNetwork(nn.Module):
     # TODO(human): choose your architecture — hidden_dim, num_layers, activation.
     # Starting point: 2 hidden layers of 256 with ReLU.
     # Wider networks learn more complex strategies but train slower.
-    def __init__(self, obs_dim: int = 150, action_dim: int = 38, hidden_dim: int = 256):
+    def __init__(self, obs_dim: int = 229, action_dim: int = 38, hidden_dim: int = 256):
         super().__init__()
         self.net = nn.Sequential(
             nn.Linear(obs_dim, hidden_dim),
@@ -24,7 +24,7 @@ class QNetwork(nn.Module):
 class DQNAgent:
     def __init__(
         self,
-        obs_dim: int = 150,
+        obs_dim: int = 229,
         action_dim: int = 38,
         lr: float = 1e-3,
         gamma: float = 0.99,

@@ -4,7 +4,7 @@ import numpy as np
 class ReplayBuffer:
     """Circular replay buffer storing (obs, action, reward, next_obs, done) tuples."""
 
-    def __init__(self, capacity: int, obs_dim: int = 150):
+    def __init__(self, capacity: int, obs_dim: int = 229):
         self.capacity = capacity
         self._pos = 0
         self._size = 0

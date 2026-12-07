@@ -1,91 +1,60 @@
-"""Observation encoding and legal action masking for DQN agent.
+"""Observation encoding for RL agents (one player's view, public info + own hand).
 
-Observation vector layout (150 float32):
-    [0:36]   own hand          — one-hot over 36 card IDs
-    [36:72]  table attack      — one-hot over 36 card IDs
-    [72:108] table defense     — one-hot over 36 card IDs
-    [108:144] discard pile     — one-hot over 36 card IDs
-    [144:148] trump suit       — one-hot over 4 suits
-    [148]    opponent hand size — float, normalised by HAND_SIZE (6)
-    [149]    phase             — 0.0 = ATTACK, 1.0 = DEFEND
+Observation vector layout (OBS_DIM = 229 float32):
+    [0:36]    own hand
+    [36:72]   opponent cards known to us (cards they picked up, or the face-up trump
+              they drew, and have not played since)
+    [72:108]  table attack cards
+    [108:144] table defence cards
+    [144:180] discard pile
+    [180:216] face-up trump card (public for the whole game)
+    [216:220] trump suit
+    [220]     opponent hand size / 6
+    [221]     own hand size / 6
+    [222]     cards left in the talon / 24
+    [223:226] phase one-hot (ATTACK, DEFEND, PICKUP)
+    [226]     1 if we are the attacker
+    [227]     attack cards still allowed this bout / 6
+    [228]     1 if a defence has succeeded already this game
 
 Action space (38 integers):
-    0–35   play card with that card_id (attack / throw_in / defend — context resolves which)
-    36     stop
-    37     pick_up
+    0-35   play card with that card id (lead / throw in / add after pick-up / beat)
+    36     stop (end bout after a defence, or finish adding cards after a pick-up)
+    37     pick up
 """
 
 import numpy as np
-from numba import njit
 
-from engine.fast_card import NUM_CARDS, beats, card_rank
+from engine.fast_game_state import FastGameState
 
-OBS_DIM = 150
+OBS_DIM = 229
 ACTION_DIM = 38
 STOP = 36
 PICK_UP = 37
-HAND_SIZE = 6
 
 
-@njit
-def encode_observation(
-    own_hand: int,
-    table_atk: int,
-    table_def: int,
-    discard: int,
-    trump_suit: int,
-    opp_hand_size: int,
-    phase: int,
-) -> np.ndarray:
-    """Encode FastGameState fields into a float32 observation vector."""
-    obs = np.zeros(150, dtype=np.float32)
-    for cid in range(NUM_CARDS):
-        if own_hand & (1 << cid):
-            obs[cid] = 1.0
-        if table_atk & (1 << cid):
-            obs[36 + cid] = 1.0
-        if table_def & (1 << cid):
-            obs[72 + cid] = 1.0
-        if discard & (1 << cid):
-            obs[108 + cid] = 1.0
-    obs[144 + trump_suit] = 1.0
-    obs[148] = opp_hand_size / 6.0
-    obs[149] = float(phase)
+def _unpack(mask: int) -> np.ndarray:
+    return np.unpackbits(
+        np.frombuffer(mask.to_bytes(5, "little"), dtype=np.uint8), bitorder="little"
+    )[:36]
+
+
+def encode_observation(s: FastGameState, player: int) -> np.ndarray:
+    """Observation of state s from player's point of view."""
+    opp = 1 - player
+    obs = np.zeros(OBS_DIM, dtype=np.float32)
+    obs[0:36] = _unpack(s.hands[player])
+    obs[36:72] = _unpack(s.known[opp])
+    obs[72:108] = _unpack(s.table_atk)
+    obs[108:144] = _unpack(s.table_def)
+    obs[144:180] = _unpack(s.discard)
+    obs[180 + s.trump_card] = 1.0
+    obs[216 + s.trump_suit] = 1.0
+    obs[220] = s.hands[opp].bit_count() / 6.0
+    obs[221] = s.hands[player].bit_count() / 6.0
+    obs[222] = len(s.deck) / 24.0
+    obs[223 + s.phase] = 1.0
+    obs[226] = 1.0 if s.attacker_id == player else 0.0
+    obs[227] = (s.bout_cap - s.table_atk.bit_count()) / 6.0
+    obs[228] = float(s.first_defense_completed)
     return obs
-
-
-@njit
-def legal_action_mask(
-    own_hand: int,
-    table_atk: int,
-    table_def_for: np.ndarray,
-    trump_suit: int,
-    phase: int,
-    table_ranks: int,
-    num_table_atk: int,
-    throw_in_limit: int,
-) -> np.ndarray:
-    """Return bool[38] mask: True where action index is legal."""
-    mask = np.zeros(38, dtype=np.bool_)
-
-    if phase == 0:  # ATTACK
-        if num_table_atk == 0:
-            for cid in range(NUM_CARDS):
-                if own_hand & (1 << cid):
-                    mask[cid] = True
-        else:
-            for cid in range(NUM_CARDS):
-                if own_hand & (1 << cid):
-                    if table_ranks & (1 << (card_rank(cid) - 6)):
-                        if num_table_atk < throw_in_limit:
-                            mask[cid] = True
-            mask[36] = True  # stop always legal when table non-empty
-    else:  # DEFEND
-        for atk_cid in range(NUM_CARDS):
-            if (table_atk & (1 << atk_cid)) and table_def_for[atk_cid] == -1:
-                for def_cid in range(NUM_CARDS):
-                    if own_hand & (1 << def_cid):
-                        if beats(def_cid, atk_cid, trump_suit):
-                            mask[def_cid] = True
-        mask[37] = True  # pick_up always legal
-    return mask

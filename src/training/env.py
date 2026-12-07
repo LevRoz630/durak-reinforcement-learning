@@ -1,82 +1,44 @@
 """Thin RL environment layer over FastGame.
 
-Translates between game engine concepts (attacker/defender, bitmasks)
-and RL concepts (obs vectors, integer action indices, rewards).
-
 Action index encoding:
-    0–35  play card with that card_id
+    0-35  play card with that card id
     36    stop
-    37    pick_up
+    37    pick up
 """
 
 import numpy as np
 
-from engine.fast_card import beats, hand_size, hand_to_list
-from engine.fast_game_state import PHASE_ATTACK, FastGame, FastGameState
-from engine.obs_encode import encode_observation, legal_action_mask
+from engine.fast_game_state import PHASE_ATTACK, PHASE_PICKUP, FastGame, FastGameState
+from engine.obs_encode import PICK_UP, STOP, encode_observation
 
 
 def current_player(state: FastGameState) -> int:
-    """Return the player_id whose turn it is."""
-    if state.phase == PHASE_ATTACK:
-        return int(state.attacker_id)
-    return int(state.defender_id)
+    """Return the player id whose turn it is."""
+    return state.current_player
 
 
 def get_obs(state: FastGameState, agent_id: int) -> np.ndarray:
-    """Encode game state as float32[150] observation for agent_id."""
-    opp_id = 1 - agent_id
-    return encode_observation(
-        int(state.hands[agent_id]),
-        int(state.table_atk),
-        int(state.table_def),
-        int(state.discard),
-        int(state.trump_suit),
-        hand_size(int(state.hands[opp_id])),
-        int(state.phase),
-    )
+    return encode_observation(state, agent_id)
 
 
-def get_mask(state: FastGameState) -> np.ndarray:
-    """Return legal action mask bool[38] for the current player."""
-    player = current_player(state)
-    return legal_action_mask(
-        int(state.hands[player]),
-        int(state.table_atk),
-        state.table_def_for,
-        int(state.trump_suit),
-        int(state.phase),
-        state.table_ranks,
-        hand_size(int(state.table_atk)),
-        state.throw_in_limit,
-    )
+def get_mask(game: FastGame) -> np.ndarray:
+    """Legal action mask bool[38] for the current player."""
+    return game.legal_mask()
 
 
 def apply_action(game: FastGame, action_idx: int) -> None:
-    """Apply a flat action index to the game.
-
-    0–35: play card cid
-        ATTACK + empty table  → attack(cid)
-        ATTACK + cards on table → throw_in(cid)
-        DEFEND → defend(first uncovered atk_cid that cid beats, cid)
-    36: stop()
-    37: pick_up()
-    """
+    """Apply a flat action index to the game."""
     s = game.state
-    if action_idx == 37:
+    if action_idx == PICK_UP:
         game.pick_up()
-    elif action_idx == 36:
+    elif action_idx == STOP:
         game.stop()
-    else:
-        cid = action_idx
-        if s.phase == PHASE_ATTACK:
-            if not s.table_atk:
-                game.attack(cid)
-            else:
-                game.throw_in(cid)
+    elif s.phase in (PHASE_ATTACK, PHASE_PICKUP):
+        if s.table_atk:
+            game.throw_in(action_idx)
         else:
-            for atk_cid in hand_to_list(s.uncovered_atk):
-                if beats(cid, int(atk_cid), int(s.trump_suit)):
-                    game.defend(int(atk_cid), cid)
-                    return
-            raise ValueError(f"Card {cid} cannot beat any uncovered attack card — illegal action.")
+            game.attack(action_idx)
+    else:
+        atk = s.uncovered_atk
+        # One card at a time: exactly one uncovered attack card in DEFEND phase.
+        game.defend(atk.bit_length() - 1, action_idx)

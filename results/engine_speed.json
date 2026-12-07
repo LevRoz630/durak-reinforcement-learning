@@ -1,0 +1,6 @@
+{
+ "games": 5000,
+ "games_per_sec_engine_only": 1237.1,
+ "games_per_sec_with_obs": 467.8,
+ "note": "single process, random legal actions via flat mask, Python 3.12"
+}
