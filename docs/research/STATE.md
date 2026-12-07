@@ -1,27 +1,32 @@
 # Overnight research state
 
 ## Stage
-Stage 1 done. Stage 2 done (one DQN seed; seeds 1-2 running for completeness). Stage 3 done (literature map + targeted search). Stage 4: H1 chosen as the gap; preregistration Part A committed; Part A main runs (A1, A2) RUNNING. Stage 5 Part B (H2, learned midgame with exact endgame) blocked on solver speed.
+Stage 1 done. Stage 2 done (one DQN seed; seeds 1-2 running for completeness). Stage 3 done (literature map + targeted search). Stage 4: H1 chosen as the gap; preregistration Part A committed; Part A main runs (A1, A2) RUNNING. Stage 5 Part B (H2) preregistered (amendment 1, committed ~22:22 UTC); seed 1 RUNNING, seeds 2 and 3 to launch when slots free.
 
 ## Done so far
 - Stage 1 (done 21:26 UTC): engine rewrite (`src/engine/fast_game_state.py`, rules in `docs/rules.md`), observation (229 dims), fuzz 100,000 games with independent oracle (`results/fuzz100k.txt`), legacy comparison (`results/legacy_compare.json`), speed (`results/engine_speed.json`: 1237 games/s engine only). 31 tests pass.
 - Stage 2: RandomAgent, SimpleAgent, seat-swapped harness (`src/evaluation/`). Baselines `results/baselines/*.json` (random vs simple 0.0169 [0.0144, 0.0193]). Full-game DQN seed 0 trained 30k episodes vs simple: best.pt scores 0.222 [0.209, 0.235] vs simple over 2000 deals (`results/dqn_baseline/dqn_simple_s0_best_vs_simple.json`): does NOT clear the bar. Self-play DQN seed 0 collapsed (0.0 vs simple at 6k episodes), stopped (`results/dqn_baseline/dqn_self_s0_train_log_stopped.csv`).
 - Stage 3: `docs/research/search-log.md` (S0-S80), `docs/research/literature-map.md` incl. section "Targeted search: endgame determination (H1/H2)". Verdict: (a) fraction decided at talon exhaustion = gap confirmed; (b) gain from exact endgame play = partly covered (CS229 handicapped agent, larsenbier MCTS 100 games); (c) learned midgame with exact endgame = gap confirmed. Zarlykov 2023 thesis: determinised MCTS beats lowest-card 76-85%, so "beating SimpleAgent" by itself is NOT new.
-- Exact endgame solver `src/engine/endgame.py` (Python, verified vs engine, test/test_endgame.py). `src/engine/endgame_nb.py` = numba port, correct but not faster (experimental, unused).
+- Exact endgame solver `src/engine/endgame.py` (Python, verified vs engine, test/test_endgame.py). `src/engine/endgame_nb.py` = numba solver with numpy hash-table memo: ~13x faster than Python after a ~30 s JIT compile per process (cache=True segfaults, do not use). Verified equal to the Python solver (test_endgame.py::TestNumbaSolver). Agent suffix `+egfast` uses it (2M-node budget per move).
+- Smoke tests for H2 training: `results/pilots/smoke_h2_*` (Python solver, 20k budget: 36% overruns) and `smoke_h2fast_*` (numba, 2M budget: 17% overruns, ~3 episodes/s under load).
 - Pilots: simple+eg vs simple 500 deals 0.644 [0.624, 0.663]; endgame values simple vs simple 2000 deals: realised result = perfect-play value in 77.4% [75.6, 79.3] (flip 22.6%), attacker-at-exhaustion theoretical value W/D/L 1197/45/713, 39 over budget (`results/pilots/`).
 - `docs/research/hypotheses.md` H1-H4 (needs status update after A1/A2).
 - `docs/research/preregistration.md` Part A committed before A1/A2 started (21:56 UTC).
 
 ## Running jobs
+- h2_s1: `python -m training.train --opponent simple+eg --endgame solver --eg-node-limit 200000 --episodes 30000 --seed 1 --eval-every 2000 --eval-deals 200 --out runs/h2_s1`, started 22:22 UTC, pid in runs/h2_s1/pid. Duration unknown (estimate 1.5-3 h); watch runs/h2_s1/train_log.csv.
 - A1: `python -m evaluation.evaluate simple+eg simple 5000 100000 results/main/A1_simple_eg_vs_simple.json`, pid in runs/A1/pid (58629), log runs/A1/log. Output only at the end. Estimated finish ~23:30-00:30 UTC (pilot: 500 deals ~10 min under load).
 - A2: `python scripts/pilot_endgame_values.py simple simple 5000 results/main/A2_values.csv 100000`, pid 58680, runs/A2/log; csv grows (buffered). Estimated finish ~23:00-23:30 UTC. Then run `python scripts/analyze_endgame_values.py results/main/A2_values.csv results/main/A2_summary.json`.
 - dqn_simple_s1: full-game DQN seed 1 vs simple, runs/dqn_simple_s1, ~35 min (started ~22:00). After: evaluate best.pt vs simple 2000 deals seeds 0 into results/dqn_baseline/. Optionally seed 2.
 
 ## Next action
-1. Check A1/A2/dqn_s1; when done, summarise into results/main and commit.
-2. Make the solver fast enough for H2 training: in smoke test (`results/pilots/smoke_h2_*`) solver-terminated training with a 20k-node budget overran on 537/1500 episodes (36%), ~4 episodes/s. Plan: numba solver with a custom open-addressing hash table in numpy arrays (key = pack h0,h1 (36 bits each) + atk,dfn + small fields into 3 int64s; or Zobrist-hash to one int64 + store full key for verification) and an explicit-stack or recursive search; target >= 20x. If that fails by ~01:00, fall back to H2 design with budget 20k and SimpleAgent playout on overrun, and state that limitation.
-3. Write preregistration Part B (H2) as a dated amendment BEFORE launching H2 runs: DQN midgame-only (`--endgame solver`), opponent simple+eg, seeds 1,2,3, episodes fixed by speed, final eval dqn+eg vs simple+eg 2000 deals seeds 100000+, threshold: all three seed CIs above 0.5 = supported; all below = rejected; else mixed. Launch by 03:30 UTC.
-4. Draft findings.md from A1/A2 as soon as they finish.
+1. Check A1, A2, dqn_simple_s1, h2_s1 (pids in runs/*/pid; `ps -p`).
+2. When A2 finishes: `python scripts/analyze_endgame_values.py results/main/A2_values.csv results/main/A2_summary.json`; commit. When A1 finishes: commit results/main/A1_simple_eg_vs_simple.json.
+3. As soon as a slot frees (A2 or dqn_simple_s1 done), launch H2 seeds 2 and 3 with the exact preregistered command (replace seed and out dir). Keep at most 3 heavy processes. Priority order of slots: h2_s2, h2_s3, then dqn_simple_s2 (secondary), then evals.
+4. When dqn_simple_s1 finishes: `python -m evaluation.evaluate dqn:runs/dqn_simple_s1/best.pt simple 2000 0 results/dqn_baseline/dqn_simple_s1_best_vs_simple.json`; later seed 2 likewise (secondary analysis in prereg Part B).
+5. When each h2 run finishes: the preregistered final eval `python -m evaluation.evaluate dqn:runs/h2_s<s>/best.pt+egfast simple+egfast 2000 100000 results/main/B_h2_s<s>.json`. Copy train_log.csv and summary.json to results/main/h2_s<s>_*.
+6. Start writing docs/research/findings.md once A1/A2 are in (question, why open with S66-S80, method, results, figures via matplotlib into results/figures/, limitations). Update hypotheses.md statuses.
+7. If H2 training is too slow to finish all 3 seeds by ~05:00, cut episodes for ALL seeds equally via a dated amendment, never selectively.
 
 ## Decisions (with reasons)
 - Engine pure Python on Python ints with precomputed tables. Reason: DQN updates dominate cost.
@@ -29,6 +34,7 @@ Stage 1 done. Stage 2 done (one DQN seed; seeds 1-2 running for completeness). S
 - SimpleAgent = lowest legal card, key (is_trump, rank, suit); stops/picks up only when no card is playable.
 - Evaluation score: win 1, draw 0.5, loss 0; CI over per-deal pair means. Final eval seeds start at 0 (baselines) or 100000 (main); in-training eval seeds >= 10^6.
 - DQN choices (former TODO(human)): MLP 2x256 ReLU; lr 2.5e-4; gamma 0.99; Huber; grad clip 10; double DQN with masked next-state argmax; batch 64; train every 2 steps; target sync 2000 steps; epsilon linear 1.0 -> 0.05 over 40% of episodes; draw reward 0; agent seat random per episode.
+- H2 training budget: 200k nodes for training rewards (overrun -> SimpleAgent playout), 2M per move at evaluation. Reason: smoke tests (see results/pilots) showed larger budgets too slow.
 - Chosen gap: H1 (how decided is the game at talon exhaustion; value of exact endgame play) because the targeted search (S66-S80) found no work measuring it, it is answerable tonight with the exact solver, and the pilot shows a large effect. H2 added because it involves learned agents and is also a confirmed gap.
 - H3 (first-attacker advantage) deprioritised: pilot effect ~1 point and veniamin-ilmer reports +1% already. H4 deprioritised: partly covered (renata-ramil).
 - Launch detached jobs with `scripts/launch.sh NAME CMD...` (plain `setsid nohup ... & echo $!` records the wrong pid). Do not `pkill -f` with patterns that match your own shell (killed my shell once).
@@ -36,4 +42,4 @@ Stage 1 done. Stage 2 done (one DQN seed; seeds 1-2 running for completeness). S
 - No Co-Authored-By trailer (task instruction). Push to origin refused (403): commits stay local.
 
 ## Time check
-22:00 UTC (box clock). Stage 1 done 21:26 (target 00:00). Stage 2 done ~21:56 (target 01:00). Main runs Part A started 21:56 (target 03:30). Run 1 ends ~22:52.
+22:27 UTC (box clock), end of run 1. Stage 1 done 21:26 (target 00:00). Stage 2 done ~21:56 (target 01:00). Main runs: Part A started 21:56, Part B seed 1 started 22:22 (target 03:30). Ahead of schedule.
