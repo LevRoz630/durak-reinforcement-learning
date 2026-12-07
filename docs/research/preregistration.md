@@ -33,3 +33,36 @@ Search evidence that this is open: `docs/research/literature-map.md`, section "T
 
 - No other comparisons from Part A will be presented as confirmatory. Anything else (for example by hand size at exhaustion) is exploratory and labelled so.
 - If the solver budget is exceeded in more than 5% of A2 positions, the result is reported with that caveat and with bounds assuming all excluded games flipped / did not flip.
+
+## Amendment 1 (7 Dec 2026, ~22:25 UTC): Part B added before any Part B run starts
+
+This adds Part B. Part A above is unchanged.
+
+## Part B: does a learned midgame beat the lowest-card midgame when both sides play the endgame exactly? (H2)
+
+### Question
+
+With exact endgame play fixed for both players, does a DQN policy trained only on the part of the game before the talon runs out score above 0.5 against SimpleAgent's midgame? Search evidence: literature-map section "Targeted search: endgame determination (H1/H2)", sub-question (c), gap confirmed (S66-S80).
+
+### Training (3 independent seeds: 1, 2, 3)
+
+- Command: `python -m training.train --opponent simple+eg --endgame solver --eg-node-limit 200000 --episodes 30000 --seed <s> --eval-every 2000 --eval-deals 200 --out runs/h2_s<s>`
+- Episode ends when the talon is exhausted; reward = exact value of that position for the agent (+1/0/-1) from the numba solver (`src/engine/endgame_nb.py`). If the solver exceeds 200,000 nodes, the game is played out by SimpleAgent on both sides and the realised result is the reward; the count is reported (`summary.json`, eg_timeouts). Reason: pilots (`results/pilots/smoke_h2*`) showed that with exploration many exhaustion positions have very large hands; a 2M budget still overran in 17% of episodes and made training too slow for the night.
+- All other hyperparameters as in `src/training/train.py` defaults (see STATE.md decisions). No tuning on the evaluation deals.
+- Checkpoint used for the final evaluation: `best.pt` (highest in-training score vs simple+eg on deals with seeds >= 10^6, disjoint from the final evaluation deals).
+
+### Final evaluation
+
+- `python -m evaluation.evaluate dqn:runs/h2_s<s>/best.pt+egfast simple+egfast 2000 100000 results/main/B_h2_s<s>.json`
+- Both agents use the numba solver with a 2,000,000-node budget per move once the talon is empty (overruns fall back to the base policy's move and are counted).
+- 2000 deals (seeds 100000-101999), each played with seats swapped (4000 games). Metric: score, 95% CI over pair means.
+
+### Decision rule
+
+- Supported: all three seeds have CI lower bound > 0.5.
+- Rejected (for this learner and budget): all three seeds have CI upper bound < 0.5.
+- Otherwise: mixed / inconclusive. The mean of the three seed scores is reported with all individual CIs.
+
+### Secondary (exploratory, labelled as such)
+
+- Full-game DQN baseline (no solver; seeds 0, 1, 2 trained vs simple) evaluated vs simple: does a plain learned agent clear the SimpleAgent bar? Reported with the same harness on deals 0-1999.
