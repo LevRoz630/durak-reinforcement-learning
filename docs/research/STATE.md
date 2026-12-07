@@ -48,5 +48,6 @@ Stage 1 done. Stage 2 done (one DQN seed; seeds 1-2 running for completeness). S
 - No Co-Authored-By trailer (task instruction). Push to origin refused (403): commits stay local.
 
 ## Time check
+23:35 UTC, run 4 (check only): all 3 trainings, 3 cutters, 3 watchers and deadline_kill alive; rows: s1 4000 (3069 s), s2 2000 (1666 s), s3 2000 (2160 s). Memory 3.2 GB available. At s3's current 2160 s/row it reaches 20000 at ~04:40, just inside the 04:45 stop; amendment 3 covers it if not. No action needed.
 23:30 UTC, run 3: all jobs healthy (h2_s1 row 4000, s2 row 2000, s3 row 2000). Wrote amendment 3 + deadline_kill, morning report draft. Nothing else to launch (3 heavy slots busy). Next iterations until ~03:05 are check-only; keep them short.
 23:22 UTC, run 2. Stages 1-4 done; Part A done and in findings.md (plus exploratory breakdown). Part B training on schedule after the cut: training ends ~03:05-03:25, evals ~03:40-04:05, leaving ~2.5 h for write-up before 06:40. Remaining: B results + write-up, dqn_simple_s2 (secondary, optional), MORNING-REPORT.md, DONE.
