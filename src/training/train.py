@@ -16,7 +16,8 @@ import numpy as np
 import torch
 
 from engine.fast_game_state import DRAW, FastGame
-from evaluation.agents import RandomAgent, SimpleAgent
+from engine.endgame import Solver, state_from_game
+from evaluation.agents import EndgameSolverAgent, RandomAgent, SimpleAgent
 from evaluation.evaluate import evaluate
 from training.dqn_agent import DQNAgent, GreedyDQNPolicy
 from training.env import apply_action, get_obs
@@ -50,6 +51,11 @@ def train(
     eval_deals: int = 200,
     self_refresh: int = 1_000,
     out: str | None = None,
+    # "none": play to the end. "solver": the episode ends when the talon is exhausted and
+    # the reward is the exact endgame value (src/engine/endgame.py); if the solver
+    # exceeds its node budget the game is played out by SimpleAgent on both sides.
+    endgame: str = "none",
+    eg_node_limit: int = 20_000,
     # legacy keyword kept for old callers/tests
     epsilon_decay: float | None = None,
 ) -> dict:
@@ -62,6 +68,8 @@ def train(
         opp = RandomAgent(seed + 12345)
     elif opponent == "simple":
         opp = SimpleAgent()
+    elif opponent == "simple+eg":
+        opp = EndgameSolverAgent(SimpleAgent())
     elif opponent == "self":
         opp = GreedyDQNPolicy(copy.deepcopy(agent.q_online))
     else:
@@ -77,6 +85,7 @@ def train(
                          "score_vs_random", "seconds"])
     t0 = time.time()
     step = 0
+    stats = {"eg_timeouts": 0}
     eps_episodes = max(1, int(epsilon_frac * num_episodes))
     best = -1.0
 
@@ -87,23 +96,43 @@ def train(
         if hasattr(opp, "reset"):
             opp.reset(int(rng.integers(2**31)))
 
+        result = {}
+
+        def finished() -> bool:
+            if game.state.done:
+                result["r"] = _reward(game.state.winner, me)
+                return True
+            if endgame == "solver" and not game.state.deck:
+                sv = Solver(game.state.trump_suit, eg_node_limit)
+                try:
+                    v = sv.value(state_from_game(game.state))
+                    result["r"] = float(v if me == 0 else -v)
+                except TimeoutError:
+                    simple = SimpleAgent()
+                    while not game.state.done:
+                        apply_action(game, simple.act(game, game.state.current_player))
+                    result["r"] = _reward(game.state.winner, me)
+                    stats["eg_timeouts"] += 1
+                return True
+            return False
+
         def opp_until_my_turn():
-            while not game.state.done and game.state.current_player != me:
+            while not finished() and game.state.current_player != me:
                 p = game.state.current_player
                 apply_action(game, opp.act(game, p))
 
         opp_until_my_turn()
-        if game.state.done:
+        if "r" in result:
             continue
         obs, mask = get_obs(game.state, me), game.legal_mask()
         while True:
             action = agent.select_action(obs, mask, epsilon)
             apply_action(game, action)
             opp_until_my_turn()
-            done = game.state.done
+            done = "r" in result
             next_obs = get_obs(game.state, me)
             next_mask = game.legal_mask() if not done else np.zeros(38, dtype=bool)
-            reward = _reward(game.state.winner, me) if done else 0.0
+            reward = result["r"] if done else 0.0
             buf.push(obs, action, reward, next_obs, done, next_mask)
             obs, mask = next_obs, next_mask
             step += 1
@@ -122,7 +151,11 @@ def train(
         if eval_every and ((episode + 1) % eval_every == 0 or episode + 1 == num_episodes):
             pol = GreedyDQNPolicy(agent.q_online)
             # evaluation deals use seeds >= 10^6, disjoint from final-eval seeds (0..)
-            ev_s = evaluate(pol, SimpleAgent(), eval_deals, seed0=10**6)
+            if endgame == "solver":
+                pol = EndgameSolverAgent(pol)
+                ev_s = evaluate(pol, EndgameSolverAgent(SimpleAgent()), eval_deals, seed0=10**6)
+            else:
+                ev_s = evaluate(pol, SimpleAgent(), eval_deals, seed0=10**6)
             ev_r = evaluate(pol, RandomAgent(), eval_deals, seed0=10**6)
             agent.q_online.train()
             row = [episode + 1, step, round(epsilon, 4), ev_s["score"], ev_s["score_ci95"][0],
@@ -140,7 +173,7 @@ def train(
         agent.save(os.path.join(out, "last.pt"))
         if writer:
             f.close()
-    return {"episodes": num_episodes, "steps": step, "seconds": time.time() - t0,
+    return {"episodes": num_episodes, "steps": step, "seconds": time.time() - t0, **stats,
             "evals": log_rows}
 
 
@@ -153,11 +186,15 @@ if __name__ == "__main__":
     ap.add_argument("--hidden", type=int, default=256)
     ap.add_argument("--eval-every", type=int, default=1000)
     ap.add_argument("--eval-deals", type=int, default=200)
+    ap.add_argument("--endgame", default="none", choices=["none", "solver"])
+    ap.add_argument("--eg-node-limit", type=int, default=20_000)
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     json.dump(vars(a), open(os.path.join(a.out, "config.json"), "w"), indent=1)
     res = train(num_episodes=a.episodes, opponent=a.opponent, seed=a.seed, lr=a.lr,
                 hidden_dim=a.hidden, eval_every=a.eval_every, eval_deals=a.eval_deals,
-                out=a.out)
-    print(json.dumps({k: v for k, v in res.items() if k != "evals"}))
+                out=a.out, endgame=a.endgame, eg_node_limit=a.eg_node_limit)
+    summary = {k: v for k, v in res.items() if k != "evals"}
+    json.dump(summary, open(os.path.join(a.out, "summary.json"), "w"), indent=1)
+    print(json.dumps(summary))
