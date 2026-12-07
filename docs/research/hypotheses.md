@@ -13,7 +13,8 @@ Compute estimates assume one CPU core per process, 3 processes at once.
 - **Outcomes.** (a) score > 0.5 with CI above 0.5 means exact endgame play is worth a measurable amount against the heuristic. (b) the fraction of games whose outcome differs from the perfect-play value measures how much the heuristic "throws away" in the endgame.
 - **Targeted search.** S66-S80, literature-map section "Targeted search: endgame determination (H1/H2)": (b) fraction decided at exhaustion: gap confirmed; gain from exact endgame play: partly covered (CS229 handicapped agent; larsenbier MCTS, 100 games, transfer variant).
 - **Pilot.** (a) 500 deals: score 0.644 [0.624, 0.663] (`results/pilots/simple_eg_vs_simple_500.json`). (b) 2000 deals: realised result equals perfect-play value in 77.4% [75.6, 79.3] (`results/pilots/endgame_values_simple_simple_2000.json`).
-- **Status.** open; preregistered as Part A, main runs A1/A2 running.
+- **Main results.** A1 (5000 deals, 10,000 games): simple+eg vs simple 0.631 [0.625, 0.637]. A2 (5000 deals): realised result differs from perfect-play value at exhaustion in 20.6% [19.5, 21.7] of solved games.
+- **Status.** supported (both preregistered thresholds met).
 
 Stage 2 note: full-game DQN seed 0 scores 0.222 [0.209, 0.235] vs SimpleAgent (`results/dqn_baseline/dqn_simple_s0_best_vs_simple.json`); it does not clear the bar.
 
