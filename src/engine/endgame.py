@@ -50,6 +50,7 @@ class Solver:
         self.node_limit = node_limit
         # move ordering: non-trumps before trumps, low before high
         self.order_key = [((c // 9) == trump, c % 9) for c in range(36)]
+        self.order = sorted(range(36), key=lambda c: (self.order_key[c], c))
 
     # ----------------------------------------------------------------- transitions
     def _end_bout(self, h, att, defended, table):
@@ -72,31 +73,39 @@ class Solver:
 
     def moves(self, s):
         """List of (action, result) where result is ('terminal', v) or ('state', s')."""
+        return list(self._children(s))
+
+    def _ordered(self, m: int):
+        for c in self.order:
+            if (m >> c) & 1:
+                yield c
+
+    def _children(self, s):
+        """Lazily yield (action, result) in move-ordering order."""
         h0, h1, atk, dfn, phase, att, cap, open_card = s
         h = (h0, h1)
         d = 1 - att
-        out = []
         if phase == PHASE_DEFEND:
-            for c in sorted(_bits(h[d] & self.beaters[open_card]), key=self.order_key.__getitem__):
+            for c in self._ordered(h[d] & self.beaters[open_card]):
                 nh = [h0, h1]
                 nh[d] &= ~(1 << c)
                 ndfn = dfn | (1 << c)
                 if nh[att] == 0 or nh[d] == 0:
-                    out.append((c, self._end_bout(nh, att, True, atk | ndfn)))
+                    yield ((c, self._end_bout(nh, att, True, atk | ndfn)))
                 else:
-                    out.append((c, ("state", (nh[0], nh[1], atk, ndfn, PHASE_ATTACK, att, cap, -1))))
+                    yield ((c, ("state", (nh[0], nh[1], atk, ndfn, PHASE_ATTACK, att, cap, -1))))
             # pick up
             throw = 0 if atk.bit_count() >= cap else h[att] & _rank_cover(atk | dfn)
             if throw:
-                out.append((PICK_UP, ("state", (h0, h1, atk, dfn, 2, att, cap, -1))))
+                yield ((PICK_UP, ("state", (h0, h1, atk, dfn, 2, att, cap, -1))))
             else:
-                out.append((PICK_UP, self._end_bout(h, att, False, atk | dfn)))
-            return out
+                yield ((PICK_UP, self._end_bout(h, att, False, atk | dfn)))
+            return
         if phase == PHASE_ATTACK and atk == 0:
             cand = h[att]
         else:
             cand = 0 if atk.bit_count() >= cap else h[att] & _rank_cover(atk | dfn)
-        for c in sorted(_bits(cand), key=self.order_key.__getitem__):
+        for c in self._ordered(cand):
             nh = [h0, h1]
             nh[att] &= ~(1 << c)
             natk = atk | (1 << c)
@@ -104,14 +113,13 @@ class Solver:
                 if natk.bit_count() >= cap or not (nh[att] & _rank_cover(natk | dfn)):
                     # nothing more can be added: the bout ends (engine requires an
                     # explicit stop; equivalent since stop is then the only move)
-                    out.append((c, self._end_bout(nh, att, False, natk | dfn)))
+                    yield ((c, self._end_bout(nh, att, False, natk | dfn)))
                 else:
-                    out.append((c, ("state", (nh[0], nh[1], natk, dfn, 2, att, cap, -1))))
+                    yield ((c, ("state", (nh[0], nh[1], natk, dfn, 2, att, cap, -1))))
             else:
-                out.append((c, ("state", (nh[0], nh[1], natk, dfn, PHASE_DEFEND, att, cap, c))))
+                yield ((c, ("state", (nh[0], nh[1], natk, dfn, PHASE_DEFEND, att, cap, c))))
         if atk:
-            out.append((STOP, self._end_bout(h, att, phase == PHASE_ATTACK, atk | dfn)))
-        return out
+            yield ((STOP, self._end_bout(h, att, phase == PHASE_ATTACK, atk | dfn)))
 
     # ----------------------------------------------------------------- search
     def value(self, s) -> int:
@@ -126,7 +134,7 @@ class Solver:
         mover = (1 - att) if phase == PHASE_DEFEND else att
         sign = 1 if mover == 0 else -1
         best = -2
-        for _, (kind, x) in self.moves(s):
+        for _, (kind, x) in self._children(s):
             v = x if kind == "terminal" else self.value(x)
             v *= sign
             if v > best:

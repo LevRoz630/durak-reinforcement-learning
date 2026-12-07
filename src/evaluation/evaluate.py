@@ -6,7 +6,7 @@ The 95% CI is over the N per-deal pair means (normal approximation), which respe
 the pairing. Win/draw/loss rates are also reported.
 
 Usage: python -m evaluation.evaluate AGENT_A AGENT_B N_DEALS [SEED0] [OUT_JSON]
-Agent specs: random | simple | dqn:<path to .pt>
+Agent specs: random | simple | dqn:<path to .pt>, any of them with suffix +eg
 """
 
 import json
@@ -21,6 +21,10 @@ from training.env import apply_action
 
 
 def make_agent(spec: str):
+    if spec.endswith("+eg"):
+        from evaluation.agents import EndgameSolverAgent
+
+        return EndgameSolverAgent(make_agent(spec[:-3]))
     if spec == "random":
         return RandomAgent()
     if spec == "simple":

@@ -38,3 +38,47 @@ class SimpleAgent:
         if len(cards):
             return int(min(cards, key=lambda c: (SUIT[c] == trump, RANK[c], SUIT[c])))
         return STOP if mask[STOP] else PICK_UP
+
+
+class EndgameSolverAgent:
+    """Wraps a base agent; once the talon is empty, plays an optimal move from the exact
+    endgame solver (ties broken by the base agent's preference, falling back to the base
+    agent if the solver exceeds its node budget)."""
+
+    def __init__(self, base, node_limit: int = 200_000):
+        self.base = base
+        self.node_limit = node_limit
+        self.name = f"{getattr(base, 'name', 'base')}+eg"
+        self.solver = None
+        self.timeouts = 0
+
+    def reset(self, seed: int) -> None:
+        self.base.reset(seed)
+        self.solver = None
+
+    def act(self, game: FastGame, player: int) -> int:
+        from engine.endgame import Solver, state_from_game
+
+        s = game.state
+        if s.deck:
+            return self.base.act(game, player)
+        if self.solver is None or self.solver.trump != s.trump_suit:
+            self.solver = Solver(s.trump_suit, self.node_limit)
+        self.solver.nodes = 0
+        st = state_from_game(s)
+        pref = self.base.act(game, player)
+        try:
+            v = self.solver.value(st)
+            sign = 1 if player == 0 else -1
+            moves = dict(self.solver.moves(st))
+            order = [pref] + [a for a in moves if a != pref]
+            for a in order:
+                kind, x = moves[a]
+                cv = x if kind == "terminal" else self.solver.value(x)
+                if cv * sign == v * sign:
+                    return int(a)
+        except TimeoutError:
+            pass
+        self.timeouts += 1
+        self.solver.memo.clear()
+        return pref
