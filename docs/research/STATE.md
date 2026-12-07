@@ -17,6 +17,7 @@ Stage 1 done. Stage 2 done (one DQN seed; seeds 1-2 running for completeness). S
 - h2_s1: `python -m training.train --opponent simple+eg --endgame solver --eg-node-limit 200000 --episodes 30000 --seed 1 --eval-every 2000 --eval-deals 200 --out runs/h2_s1`, started 22:22 UTC, pid in runs/h2_s1/pid.
 - h2_s2: same with --seed 2 --out runs/h2_s2, started 22:25 UTC.
 - h2_s3: same with --seed 3 --out runs/h2_s3, started 22:39 UTC.
+- AMENDMENT 3 (23:25 UTC, run 3): replaces the 04:15 'cut all at largest common row' fallback. deadline_kill (scripts/deadline_kill.sh, pid runs/deadline_kill/pid, log runs/deadline_kill/log) sleeps until 04:45 UTC and then stops any h2 training still alive (guarded: only kills a pid whose cmdline contains runs/h2_s<s>). Its watcher then evaluates best.pt; report episodes reached. Projection at 23:25: s1 ~03:05, s2 ~03:15, s3 ~04:15 (s3 rows take ~2160 s; may speed up once s1/s2 evals end ~03:45).
 - Progress is only visible via train_log.csv rows (one per 2000 episodes). py-spy cannot attach (ptrace denied).
 - CUT APPLIED 23:16 (amendment 2): cutters cut_h2_s1..s3 (scripts/cut_h2.sh, runs/cut_h2_s*/log) kill each training run right after its 20000-episode row. Measured ~1700 s per 2000 eps => projected cut times: s1 ~03:05, s2 ~03:15, s3 ~03:25 UTC; then watchers run final evals automatically. If any seed has not reached 20000 by 04:15, cut all at the largest common row (amendment 3).
 - Final eval timing test (23:20, dqn_simple_s0+egfast vs simple+egfast, 20 deals): 49 s incl ~30 s JIT => each B eval (4000 games) ~35 min => B_h2_s1..s3.json expected ~03:40-04:05 UTC. Fallback counts are per move (13/11 in 40 games), report them.
@@ -26,10 +27,10 @@ Stage 1 done. Stage 2 done (one DQN seed; seeds 1-2 running for completeness). S
 
 ## Next action
 1. Nothing to launch until ~03:05: all 3 slots are busy with h2_s1..s3; cutters and watchers are automatic. Each iteration: check `tail runs/h2_s*/train_log.csv`, `cat runs/cut_h2_s*/log runs/after_h2_s*/log`, and that pids are alive. If a training pid dies before 20000, its watcher evaluates best.pt anyway; note it and follow amendment-2 rule (cut all at largest common row).
-2. If by 04:15 any seed lacks the 20000 row: cut all at the largest common row (write amendment 3 first; kill with `kill $(cat runs/h2_s<s>/pid)`, never pkill -f).
+2. Amendment 3 is automatic: at 04:45 deadline_kill stops any seed still training; check runs/deadline_kill/log afterwards and report episodes reached per seed.
 3. When B_h2_s1..s3.json exist: `python scripts/analyze_B.py results/main/B_summary.json`, `python scripts/make_figures.py`, commit results/main/B_*, h2_s*_train_log.csv, figures. Write Part B into findings.md (verdict per preregistered rule, per-seed CIs, solver fallbacks, training curves) and update hypotheses.md H2 status.
 4. When a slot frees after the B evals (~04:00): dqn_simple_s2 (secondary): `scripts/launch.sh dqn_simple_s2 python -m training.train --opponent simple --episodes 30000 --seed 2 --eval-every 2000 --out runs/dqn_simple_s2` (~30 min alone), then `python -m evaluation.evaluate dqn:runs/dqn_simple_s2/best.pt simple 2000 0 results/dqn_baseline/dqn_simple_s2_best_vs_simple.json` (check seed-1 file names in results/dqn_baseline/ and match). Skip if after 05:15.
-5. By 06:40 at latest: finish findings.md, write MORNING-REPORT.md (no em dashes), stop jobs, commit, touch docs/research/DONE.
+5. By 06:40 at latest: finish findings.md, turn docs/research/MORNING-REPORT-draft.md (numbers verified against files at 23:30) into MORNING-REPORT.md (git mv; fill Part B, confidence, unfinished) (no em dashes), stop jobs, commit, touch docs/research/DONE.
 
 ## Decisions (with reasons)
 - Engine pure Python on Python ints with precomputed tables. Reason: DQN updates dominate cost.
@@ -41,9 +42,11 @@ Stage 1 done. Stage 2 done (one DQN seed; seeds 1-2 running for completeness). S
 - Chosen gap: H1 (how decided is the game at talon exhaustion; value of exact endgame play) because the targeted search (S66-S80) found no work measuring it, it is answerable tonight with the exact solver, and the pilot shows a large effect. H2 added because it involves learned agents and is also a confirmed gap.
 - H3 (first-attacker advantage) deprioritised: pilot effect ~1 point and veniamin-ilmer reports +1% already. H4 deprioritised: partly covered (renata-ramil).
 - Launch detached jobs with `scripts/launch.sh NAME CMD...` (plain `setsid nohup ... & echo $!` records the wrong pid). Do not `pkill -f` with patterns that match your own shell (killed my shell once).
+- Amendment 3 (23:25): fallback moved to 04:45 and per-seed (not 'largest common row') because best.pt only keeps the best-so-far checkpoint, so seeds already cut at 20k could not be re-cut at a lower row; wall clock only.
 - Part B cut to 20k episodes (amendment 2, 23:16) because measured ~1700 s/2000 eps made 30k finish ~05:40; cut decided on wall clock only, before any B result.
 - Do not put helper scripts in /tmp: a stray /tmp/inspect.py shadows the stdlib. Use scripts/dev/.
 - No Co-Authored-By trailer (task instruction). Push to origin refused (403): commits stay local.
 
 ## Time check
+23:30 UTC, run 3: all jobs healthy (h2_s1 row 4000, s2 row 2000, s3 row 2000). Wrote amendment 3 + deadline_kill, morning report draft. Nothing else to launch (3 heavy slots busy). Next iterations until ~03:05 are check-only; keep them short.
 23:22 UTC, run 2. Stages 1-4 done; Part A done and in findings.md (plus exploratory breakdown). Part B training on schedule after the cut: training ends ~03:05-03:25, evals ~03:40-04:05, leaving ~2.5 h for write-up before 06:40. Remaining: B results + write-up, dqn_simple_s2 (secondary, optional), MORNING-REPORT.md, DONE.
