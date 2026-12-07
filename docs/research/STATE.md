@@ -18,7 +18,8 @@ Stage 1 done. Stage 2 done (one DQN seed; seeds 1-2 running for completeness). S
 - h2_s2: same with --seed 2 --out runs/h2_s2, started 22:25 UTC.
 - h2_s3: same with --seed 3 --out runs/h2_s3, started 22:39 UTC.
 - Progress is only visible via train_log.csv rows (one per 2000 episodes). py-spy cannot attach (ptrace denied).
-- Speed: h2_s1 row 1 (2000 eps incl. 200-deal eval) at 1374 s => 30k eps ~5.7 h => s1 ~04:05, s2 ~04:10, s3 ~04:25 UTC if rate holds.
+- CUT APPLIED 23:16 (amendment 2): cutters cut_h2_s1..s3 (scripts/cut_h2.sh, runs/cut_h2_s*/log) kill each training run right after its 20000-episode row. Measured ~1700 s per 2000 eps => projected cut times: s1 ~03:05, s2 ~03:15, s3 ~03:25 UTC; then watchers run final evals automatically. If any seed has not reached 20000 by 04:15, cut all at the largest common row (amendment 3).
+- Speed (superseded): h2_s1 row 1 (2000 eps incl. 200-deal eval) at 1374 s => 30k eps ~5.7 h => s1 ~04:05, s2 ~04:10, s3 ~04:25 UTC if rate holds.
 - Watchers after_h2_s1..s3 (scripts/after_h2.sh, pids in runs/after_h2_s*/pid) wait for each training pid to exit, copy train_log/summary to results/main, then run the preregistered final eval -> results/main/B_h2_s<s>.json (log runs/after_h2_s<s>/log). Tested the eval command on 1 deal: works.
 - Finished: A1, A2, dqn_simple_s0/s1, fuzz, pilots (results committed).
 
@@ -29,7 +30,7 @@ Stage 1 done. Stage 2 done (one DQN seed; seeds 1-2 running for completeness). S
 4. dqn_simple_s1 DONE: 0.225 [0.212, 0.238] vs simple (results/dqn_baseline/dqn_simple_s1_*). Still to do: seed 2 (`scripts/launch.sh dqn_simple_s2 python -m training.train --opponent simple --episodes 30000 --seed 2 --eval-every 2000 --out runs/dqn_simple_s2`, ~30 min) after h2_s3 is launched, then eval like seed 1.
 5. When each h2 run finishes: the preregistered final eval `python -m evaluation.evaluate dqn:runs/h2_s<s>/best.pt+egfast simple+egfast 2000 100000 results/main/B_h2_s<s>.json`. Copy train_log.csv and summary.json to results/main/h2_s<s>_*.
 6. Start writing docs/research/findings.md once A1/A2 are in (question, why open with S66-S80, method, results, figures via matplotlib into results/figures/, limitations). Update hypotheses.md statuses.
-7. CUT RULE (decided 22:46): at ~02:30-03:00 UTC, project finish from train_log rows. If any seed projects later than 04:40 UTC, write a dated amendment and kill ALL seeds right after each has written the SAME episode row (e.g. 20000); the watchers then evaluate best.pt. Never per-seed cuts. Original note: if H2 training is too slow to finish all 3 seeds by ~05:00, cut episodes for ALL seeds equally via a dated amendment, never selectively.
+7. (DONE, amendment 2 at 23:16) CUT RULE (decided 22:46): at ~02:30-03:00 UTC, project finish from train_log rows. If any seed projects later than 04:40 UTC, write a dated amendment and kill ALL seeds right after each has written the SAME episode row (e.g. 20000); the watchers then evaluate best.pt. Never per-seed cuts. Original note: if H2 training is too slow to finish all 3 seeds by ~05:00, cut episodes for ALL seeds equally via a dated amendment, never selectively.
 
 ## Decisions (with reasons)
 - Engine pure Python on Python ints with precomputed tables. Reason: DQN updates dominate cost.

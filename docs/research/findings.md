@@ -50,7 +50,7 @@ From the same A2 positions (`results/main/A2_exploratory.json`, figure `results/
 - SimpleAgent is the only heuristic opponent.
 - Solver budgets: positions over budget fall back to the heuristic (counted in the results files).
 - Exact endgame values assume the endgame is played with full information, which holds in 2-player Durak once the talon is empty (every unseen card is in the opponent's hand). They do not apply to games with more players.
-- Part B uses one learner (double DQN, small MLP, 30k episodes per seed or fewer if the cut rule in STATE.md was applied; any cut is recorded as a preregistration amendment) and one training opponent. A negative result there is about this learner and budget, not about learned midgames in general.
+- Part B uses one learner (double DQN, small MLP, 20,000 training episodes per seed after preregistration amendment 2 cut the planned 30,000 for time) and one training opponent. A negative result there is about this learner and budget, not about learned midgames in general.
 - The breakdown by hand size is exploratory: it was not preregistered and the buckets were chosen after seeing the A2 totals.
 
 ## Next steps
