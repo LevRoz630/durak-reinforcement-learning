@@ -1,40 +1,39 @@
 # Overnight research state
 
 ## Stage
-Stage 1 code done (fuzz 100k running). Stage 2 in progress (DQN baseline runs training). Stage 3 literature search running as a background subagent in run 1 (may die with the run; check whether docs/research/search-log.md and literature-map.md exist and are complete).
+Stage 1 done. Stage 2 done (one DQN seed; seeds 1-2 running for completeness). Stage 3 done (literature map + targeted search). Stage 4: H1 chosen as the gap; preregistration Part A committed; Part A main runs (A1, A2) RUNNING. Stage 5 Part B (H2, learned midgame with exact endgame) blocked on solver speed.
 
 ## Done so far
-- Stage 1 DONE 21:26 UTC: fuzz 100,000 random games, every-step checks passed (`results/fuzz100k.txt`: 49928/49857 wins, 215 draws, 219 s).
-- Exact endgame solver `src/engine/endgame.py` (memoised minimax; moves verified against engine in test/test_endgame.py), ~200k nodes/s, most talon-empty positions solve in <0.1 s.
-- Pilot: simple+eg (SimpleAgent + exact endgame play) vs simple, 500 deals: score 0.644 [0.624, 0.663] (`results/pilots/simple_eg_vs_simple_500.json`). First agent here to beat SimpleAgent.
-- Pilot: first-attacker win rate simple vs simple 0.511, random vs random 0.492 (5000 deals, not yet saved to file; rerun with results file before citing).
-- uv venv (.venv, Python 3.12, CPU torch, numba, pytest, pypdf, scipy). `.venv/`, `runs/` ignored.
-- Engine rewritten (`src/engine/fast_game_state.py`): bout cap fixed at bout start, pick-up throw-ins (phase PICKUP), draws, known-card tracking, face-up trump. Rules in `docs/rules.md`.
-- Observation rewritten (229 dims, `src/engine/obs_encode.py`): adds opponent known cards, talon size, face-up trump card, phase incl. PICKUP, remaining bout cap.
-- Fuzz with independent legality oracle: `src/engine/fuzz.py`. Legacy lock-step comparison: `src/engine/compare_legacy.py` -> `results/legacy_compare.json` (3000 games, 0 unexplained mismatches; differences listed in docs/rules.md).
-- Speed: `results/engine_speed.json` (1237 random games/s engine only, 468/s with observation encoding, single process). No njit port needed: DQN updates dominate (~25 training episodes/s).
-- Tests: 29 pass (`pytest`).
-- Stage 2: agents `src/evaluation/agents.py` (RandomAgent, SimpleAgent), seat-swapped harness `src/evaluation/evaluate.py`, baselines `results/baselines/*.json` (5000 deals each): random vs simple score 0.0169 [0.0144, 0.0193] (report: ~1%). simple vs simple draw rate 3.96%.
-- DQN: double DQN, masked targets, Huber, checkpoints, periodic eval vs simple (`src/training/train.py`).
-- Launcher: `scripts/launch.sh NAME CMD...` writes the real pid (plain `setsid nohup ... & echo $!` records the wrong pid because setsid forks).
+- Stage 1 (done 21:26 UTC): engine rewrite (`src/engine/fast_game_state.py`, rules in `docs/rules.md`), observation (229 dims), fuzz 100,000 games with independent oracle (`results/fuzz100k.txt`), legacy comparison (`results/legacy_compare.json`), speed (`results/engine_speed.json`: 1237 games/s engine only). 31 tests pass.
+- Stage 2: RandomAgent, SimpleAgent, seat-swapped harness (`src/evaluation/`). Baselines `results/baselines/*.json` (random vs simple 0.0169 [0.0144, 0.0193]). Full-game DQN seed 0 trained 30k episodes vs simple: best.pt scores 0.222 [0.209, 0.235] vs simple over 2000 deals (`results/dqn_baseline/dqn_simple_s0_best_vs_simple.json`): does NOT clear the bar. Self-play DQN seed 0 collapsed (0.0 vs simple at 6k episodes), stopped (`results/dqn_baseline/dqn_self_s0_train_log_stopped.csv`).
+- Stage 3: `docs/research/search-log.md` (S0-S80), `docs/research/literature-map.md` incl. section "Targeted search: endgame determination (H1/H2)". Verdict: (a) fraction decided at talon exhaustion = gap confirmed; (b) gain from exact endgame play = partly covered (CS229 handicapped agent, larsenbier MCTS 100 games); (c) learned midgame with exact endgame = gap confirmed. Zarlykov 2023 thesis: determinised MCTS beats lowest-card 76-85%, so "beating SimpleAgent" by itself is NOT new.
+- Exact endgame solver `src/engine/endgame.py` (Python, verified vs engine, test/test_endgame.py). `src/engine/endgame_nb.py` = numba port, correct but not faster (experimental, unused).
+- Pilots: simple+eg vs simple 500 deals 0.644 [0.624, 0.663]; endgame values simple vs simple 2000 deals: realised result = perfect-play value in 77.4% [75.6, 79.3] (flip 22.6%), attacker-at-exhaustion theoretical value W/D/L 1197/45/713, 39 over budget (`results/pilots/`).
+- `docs/research/hypotheses.md` H1-H4 (needs status update after A1/A2).
+- `docs/research/preregistration.md` Part A committed before A1/A2 started (21:56 UTC).
 
 ## Running jobs
-- pilot endgame values (simple vs simple, 2000 deals): pid 27353, runs/pilot_egvalues/values.csv, expected ~21:50 UTC.
-- DQN vs simple seed 0: pid 13670, runs/dqn_simple_s0 (train_log.csv, best.pt, last.pt), 30k episodes, expected ~22:00 UTC.
-- DQN self-play seed 0: pid 13711, runs/dqn_self_s0, 30k episodes, expected ~22:00 UTC.
+- A1: `python -m evaluation.evaluate simple+eg simple 5000 100000 results/main/A1_simple_eg_vs_simple.json`, pid in runs/A1/pid (58629), log runs/A1/log. Output only at the end. Estimated finish ~23:30-00:30 UTC (pilot: 500 deals ~10 min under load).
+- A2: `python scripts/pilot_endgame_values.py simple simple 5000 results/main/A2_values.csv 100000`, pid 58680, runs/A2/log; csv grows (buffered). Estimated finish ~23:00-23:30 UTC. Then run `python scripts/analyze_endgame_values.py results/main/A2_values.csv results/main/A2_summary.json`.
+- dqn_simple_s1: full-game DQN seed 1 vs simple, runs/dqn_simple_s1, ~35 min (started ~22:00). After: evaluate best.pt vs simple 2000 deals seeds 0 into results/dqn_baseline/. Optionally seed 2.
 
 ## Next action
-(Literature subagent found: Zarlykov 2023 Charles Univ. thesis (ISMCTS), Ebert 2017 thesis (DDPG), Bonnet 2016, repos with endgame solvers: mildbyte/durak, ami12111/durak. Exact endgame solving as a technique is NOT new; the candidate gap is the measurement: how decided Durak is at talon exhaustion and how much of the skill gap lies in the endgame.)
-1. Collect fuzz result. 2. When DQN runs finish, evaluate best.pt vs simple and random with 2000 deals (`python -m evaluation.evaluate dqn:runs/.../best.pt simple 2000 0 results/...json`). 3. Stage 3/4: literature map + hypotheses. Candidate hypotheses: first-attacker advantage and draw rate under the pagat rules; value of public information (known picked-up cards) for learned agents; endgame (empty talon = perfect information) solvability and how much of the gap to SimpleAgent is endgame play.
+1. Check A1/A2/dqn_s1; when done, summarise into results/main and commit.
+2. Make the solver fast enough for H2 training: in smoke test (`results/pilots/smoke_h2_*`) solver-terminated training with a 20k-node budget overran on 537/1500 episodes (36%), ~4 episodes/s. Plan: numba solver with a custom open-addressing hash table in numpy arrays (key = pack h0,h1 (36 bits each) + atk,dfn + small fields into 3 int64s; or Zobrist-hash to one int64 + store full key for verification) and an explicit-stack or recursive search; target >= 20x. If that fails by ~01:00, fall back to H2 design with budget 20k and SimpleAgent playout on overrun, and state that limitation.
+3. Write preregistration Part B (H2) as a dated amendment BEFORE launching H2 runs: DQN midgame-only (`--endgame solver`), opponent simple+eg, seeds 1,2,3, episodes fixed by speed, final eval dqn+eg vs simple+eg 2000 deals seeds 100000+, threshold: all three seed CIs above 0.5 = supported; all below = rejected; else mixed. Launch by 03:30 UTC.
+4. Draft findings.md from A1/A2 as soon as they finish.
 
 ## Decisions (with reasons)
-- Engine stays pure Python on Python ints with precomputed tables. Reason: numpy int8 scalar arithmetic was slower; DQN updates dominate cost.
-- Rules from pagat (see docs/rules.md): cap min(6, defender hand at bout start); no first-bout 5 limit (pagat: only >3 players); draws per pagat; no trump-6 exchange; one card at a time; lowest trump leads every game.
-- SimpleAgent = lowest legal card, key (is_trump, rank, suit); only stops/picks up when no card is playable (so it always throws in, always beats, always adds after a pick-up). Reason: the report defines it as "choosing the lowest valued card possible to play".
-- Evaluation score: win 1, draw 0.5, loss 0; CI over per-deal pair means (normal approx). Final eval seeds start at 0; in-training eval seeds start at 10^6.
-- DQN choices (former TODO(human)): MLP 2x256 ReLU; lr 2.5e-4; gamma 0.99; Huber; grad clip 10; double DQN with masked next-state argmax; batch 64; train every 2 steps; target sync every 2000 steps; epsilon linear 1.0 -> 0.05 over first 40% of episodes. Draw reward 0.
-- Agent seat randomized each training episode.
-- No Co-Authored-By trailer on commits (task file instruction). Push to origin is refused (403); commits stay local for collection.
+- Engine pure Python on Python ints with precomputed tables. Reason: DQN updates dominate cost.
+- Rules from pagat (docs/rules.md): cap min(6, defender hand at bout start); no first-bout 5 limit (pagat: only >3 players); draws per pagat; no trump-6 exchange; one card at a time; lowest trump leads every game.
+- SimpleAgent = lowest legal card, key (is_trump, rank, suit); stops/picks up only when no card is playable.
+- Evaluation score: win 1, draw 0.5, loss 0; CI over per-deal pair means. Final eval seeds start at 0 (baselines) or 100000 (main); in-training eval seeds >= 10^6.
+- DQN choices (former TODO(human)): MLP 2x256 ReLU; lr 2.5e-4; gamma 0.99; Huber; grad clip 10; double DQN with masked next-state argmax; batch 64; train every 2 steps; target sync 2000 steps; epsilon linear 1.0 -> 0.05 over 40% of episodes; draw reward 0; agent seat random per episode.
+- Chosen gap: H1 (how decided is the game at talon exhaustion; value of exact endgame play) because the targeted search (S66-S80) found no work measuring it, it is answerable tonight with the exact solver, and the pilot shows a large effect. H2 added because it involves learned agents and is also a confirmed gap.
+- H3 (first-attacker advantage) deprioritised: pilot effect ~1 point and veniamin-ilmer reports +1% already. H4 deprioritised: partly covered (renata-ramil).
+- Launch detached jobs with `scripts/launch.sh NAME CMD...` (plain `setsid nohup ... & echo $!` records the wrong pid). Do not `pkill -f` with patterns that match your own shell (killed my shell once).
+- Do not put helper scripts in /tmp: a stray /tmp/inspect.py shadows the stdlib. Use scripts/dev/.
+- No Co-Authored-By trailer (task instruction). Push to origin refused (403): commits stay local.
 
 ## Time check
-21:23 UTC (box clock). Stage 1 nearly done (target 00:00). Stage 2 target 01:00.
+22:00 UTC (box clock). Stage 1 done 21:26 (target 00:00). Stage 2 done ~21:56 (target 01:00). Main runs Part A started 21:56 (target 03:30). Run 1 ends ~22:52.
