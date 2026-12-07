@@ -1,0 +1,16 @@
+{
+ "agent_a": "simple+eg",
+ "agent_b": "simple",
+ "n_deals": 500,
+ "n_games": 1000,
+ "seed0": 0,
+ "score": 0.6435,
+ "score_ci95": [
+  0.6243203194737196,
+  0.6626796805262803
+ ],
+ "win_rate": 0.629,
+ "draw_rate": 0.029,
+ "loss_rate": 0.342,
+ "seat0_win_rate": 0.454
+}

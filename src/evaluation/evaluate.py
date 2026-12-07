@@ -36,9 +36,12 @@ def make_agent(spec: str):
     raise ValueError(spec)
 
 
-def play(game_seed: int, agents: list, agent_seed: int) -> int:
-    """Play one game; agents[p] plays seat p. Returns winner (0, 1 or DRAW)."""
+def play(game_seed: int, agents: list, agent_seed: int, info: dict | None = None) -> int:
+    """Play one game; agents[p] plays seat p. Returns winner (0, 1 or DRAW).
+    If info is given, info['first_attacker'] is set."""
     g = FastGame(seed=game_seed)
+    if info is not None:
+        info["first_attacker"] = g.state.attacker_id
     for i, a in enumerate(agents):
         a.reset(agent_seed * 2 + i)
     while not g.state.done:
@@ -51,12 +54,16 @@ def evaluate(a, b, n_deals: int, seed0: int = 0) -> dict:
     pair_scores = np.empty(n_deals)
     wins = draws = losses = 0
     seat0_wins = 0  # wins by whoever sat in seat 0 (seat bias diagnostic)
+    fa_wins = fa_draws = 0  # results of the first attacker (lowest trump)
     for k in range(n_deals):
         seed = seed0 + k
         s = 0.0
         for a_seat in (0, 1):
             agents = [a, b] if a_seat == 0 else [b, a]
-            w = play(seed, agents, seed * 2 + a_seat)
+            info: dict = {}
+            w = play(seed, agents, seed * 2 + a_seat, info)
+            fa_wins += w == info["first_attacker"]
+            fa_draws += w == DRAW
             if w == DRAW:
                 draws += 1
                 s += 0.5
@@ -80,6 +87,8 @@ def evaluate(a, b, n_deals: int, seed0: int = 0) -> dict:
         "draw_rate": draws / n_games,
         "loss_rate": losses / n_games,
         "seat0_win_rate": seat0_wins / n_games,
+        "first_attacker_win_rate": fa_wins / n_games,
+        "first_attacker_draw_rate": fa_draws / n_games,
     }
 
 

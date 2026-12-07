@@ -4,6 +4,10 @@
 Stage 1 code done (fuzz 100k running). Stage 2 in progress (DQN baseline runs training). Stage 3 literature search running as a background subagent in run 1 (may die with the run; check whether docs/research/search-log.md and literature-map.md exist and are complete).
 
 ## Done so far
+- Stage 1 DONE 21:26 UTC: fuzz 100,000 random games, every-step checks passed (`results/fuzz100k.txt`: 49928/49857 wins, 215 draws, 219 s).
+- Exact endgame solver `src/engine/endgame.py` (memoised minimax; moves verified against engine in test/test_endgame.py), ~200k nodes/s, most talon-empty positions solve in <0.1 s.
+- Pilot: simple+eg (SimpleAgent + exact endgame play) vs simple, 500 deals: score 0.644 [0.624, 0.663] (`results/pilots/simple_eg_vs_simple_500.json`). First agent here to beat SimpleAgent.
+- Pilot: first-attacker win rate simple vs simple 0.511, random vs random 0.492 (5000 deals, not yet saved to file; rerun with results file before citing).
 - uv venv (.venv, Python 3.12, CPU torch, numba, pytest, pypdf, scipy). `.venv/`, `runs/` ignored.
 - Engine rewritten (`src/engine/fast_game_state.py`): bout cap fixed at bout start, pick-up throw-ins (phase PICKUP), draws, known-card tracking, face-up trump. Rules in `docs/rules.md`.
 - Observation rewritten (229 dims, `src/engine/obs_encode.py`): adds opponent known cards, talon size, face-up trump card, phase incl. PICKUP, remaining bout cap.
@@ -15,11 +19,12 @@ Stage 1 code done (fuzz 100k running). Stage 2 in progress (DQN baseline runs tr
 - Launcher: `scripts/launch.sh NAME CMD...` writes the real pid (plain `setsid nohup ... & echo $!` records the wrong pid because setsid forks).
 
 ## Running jobs
-- fuzz 100k: `python -m engine.fuzz 100000 0`, pid 10319, runs/fuzz100k/log (prints one dict at the end), expected ~22:00 UTC. When done: copy result to results/fuzz100k.json and commit.
+- pilot endgame values (simple vs simple, 2000 deals): pid 27353, runs/pilot_egvalues/values.csv, expected ~21:50 UTC.
 - DQN vs simple seed 0: pid 13670, runs/dqn_simple_s0 (train_log.csv, best.pt, last.pt), 30k episodes, expected ~22:00 UTC.
 - DQN self-play seed 0: pid 13711, runs/dqn_self_s0, 30k episodes, expected ~22:00 UTC.
 
 ## Next action
+(Literature subagent found: Zarlykov 2023 Charles Univ. thesis (ISMCTS), Ebert 2017 thesis (DDPG), Bonnet 2016, repos with endgame solvers: mildbyte/durak, ami12111/durak. Exact endgame solving as a technique is NOT new; the candidate gap is the measurement: how decided Durak is at talon exhaustion and how much of the skill gap lies in the endgame.)
 1. Collect fuzz result. 2. When DQN runs finish, evaluate best.pt vs simple and random with 2000 deals (`python -m evaluation.evaluate dqn:runs/.../best.pt simple 2000 0 results/...json`). 3. Stage 3/4: literature map + hypotheses. Candidate hypotheses: first-attacker advantage and draw rate under the pagat rules; value of public information (known picked-up cards) for learned agents; endgame (empty talon = perfect information) solvability and how much of the gap to SimpleAgent is endgame play.
 
 ## Decisions (with reasons)
