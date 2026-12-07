@@ -95,7 +95,10 @@ def evaluate(a, b, n_deals: int, seed0: int = 0) -> dict:
 if __name__ == "__main__":
     sa, sb, n = sys.argv[1], sys.argv[2], int(sys.argv[3])
     seed0 = int(sys.argv[4]) if len(sys.argv) > 4 else 0
-    res = {"agent_a": sa, "agent_b": sb, **evaluate(make_agent(sa), make_agent(sb), n, seed0)}
+    A, B = make_agent(sa), make_agent(sb)
+    res = {"agent_a": sa, "agent_b": sb, **evaluate(A, B, n, seed0)}
+    res["solver_fallbacks_a"] = getattr(A, "timeouts", None)
+    res["solver_fallbacks_b"] = getattr(B, "timeouts", None)
     print(json.dumps(res))
     if len(sys.argv) > 5:
         json.dump(res, open(sys.argv[5], "w"), indent=1)

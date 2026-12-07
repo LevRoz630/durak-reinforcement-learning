@@ -1,0 +1,28 @@
+{
+ "deals": 2000,
+ "ended_before_talon_empty": 6,
+ "reached_talon_empty": 1994,
+ "solver_timeouts": 39,
+ "value_dist_p0": {
+  "win": 950,
+  "draw": 45,
+  "loss": 960
+ },
+ "value_dist_attacker_at_exhaustion": {
+  "win": 1197,
+  "draw": 45,
+  "loss": 713
+ },
+ "actual_equals_perfect_play_value": 1514,
+ "frac_actual_equals_value": 0.7744,
+ "frac_actual_equals_value_ci95": [
+  0.7559,
+  0.793
+ ],
+ "actual_better_for_p0_than_value": 220,
+ "actual_worse_for_p0_than_value": 221,
+ "draw_value_frac": 0.023,
+ "nodes_median": 819,
+ "nodes_p95": 148845,
+ "nodes_max": 2612546
+}

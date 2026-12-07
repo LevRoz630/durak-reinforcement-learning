@@ -382,3 +382,84 @@ read; otherwise the hit is recorded from the search-result listing only.
   S19-S24, S46-S49, S51-S60, S62. GitHub: S30-S41. CyberLeninka: S42 (403), S43-S45 (JSON API works).
   eLibrary.ru: not attempted separately (CyberLeninka and web search covered Russian sources; eLibrary
   requires login for search) - gap.
+
+## Targeted gap search: endgame determination (H1/H2), 2026-12-07
+
+Question: in 2-player Podkidnoy Durak, (a) what fraction of games are already decided (game-theoretic value)
+when the talon runs out, (b) how much does exact endgame play gain over a heuristic such as lowest-card-first,
+(c) does a learned midgame policy add anything once both sides play the endgame exactly?
+
+### S66 - arXiv API, `search_query=all:durak+AND+all:endgame`
+- 0 results. No relevant hits.
+
+### S67 - arXiv API, `search_query=all:"perfect information" AND all:endgame AND all:"card game"`
+- 0 results. No relevant hits.
+
+### S68 - arXiv API, `search_query=abs:"endgame" AND abs:"talon"`
+- 0 results. No relevant hits.
+
+### S69 - Semantic Scholar, `query=durak+endgame`
+- FAILED: HTTP 429 on 5 attempts.
+
+### S70 - Semantic Scholar, `query=card+game+endgame+perfect+information+solver`
+- FAILED: HTTP 429 on 5 attempts.
+
+### S71 - GitHub, `gh search repos "durak endgame"`
+- mklopot/durak_solver (2016, "Solves the Transfer Durak endgame", files durak.py/tree.py, no README, no stats).
+- larsenbier/Durak-Endgame-Monte-Carlo-Tree-Search (2026, README read, verified): 2-player transfer Durak;
+  heuristic early game, determinised MCTS once the talon has fewer than 4 cards ("Hybrid"). Over 100 games per
+  setting: heuristic beats random about 85%; pure MCTS beats heuristic about 70%; **Hybrid beats heuristic
+  85-90%**. MCTS uses sampled determinisations, not exact solving, and starts before the talon is empty.
+
+### S72 - GitHub, `gh search repos "durak solver"`
+- gerdaroot/durak-solver (2026, iOS assistant for 2-player podkidnoy; README read): once no unknown cards
+  remain, it does an exhaustive endgame search ("полный перебор концовки"), capped at 300,000 positions and
+  13 cards in total, with a heuristic fallback otherwise. No statistics.
+- matthewnhorowitz-bot/durak-solver (2026, 3-6 players, 52 cards, odds-based advisor; no endgame stats).
+- eagledb14/durak-solver (2023, course report PDF read): multi-player simplified Durak, alpha-beta/naive agents;
+  win tables vs random/naive only; no endgame analysis.
+
+### S73 - GitHub, `gh search repos "durak minimax"`
+- 0 results.
+
+### S74 - GitHub code search: `durak endgame`, `durak "perfect information"`, `дурак эндшпиль`, `durak minimax endgame`
+- Only AndrasMarro/Betly CHANGELOG.md (unrelated) for the first; 0 results for the others.
+
+### S75 - Web, `durak endgame solver perfect information after deck empty minimax win rate`
+- Only Bonnet 2016 (+ poster), Furtak Skat thesis, unrelated solved-game papers (Collapsi, Nine Men's Morris).
+  No Durak endgame statistics.
+
+### S76 - Web, `durak exact solver statistics "game-theoretic value" deck exhausted`
+- Only Bonnet 2016 and general solved-game papers (Othello solved, arXiv 2310.19387). No relevant hits.
+
+### S77 - Web (Russian), `дурак эндшпиль полная информация перебор минимакс конец колоды`
+- Rules pages (ru.ruwiki, znanierussia, kp.ru), Habr comments on 437346 (claim: a good Durak AI is "90% card
+  counting", opinion only). No relevant hits.
+
+### S78 - Web (Russian), `подкидной дурак решатель концовки "колода закончилась" анализ`
+- Yandex Games app with 30 Durak tactical endgame puzzles (https://yandex.ru/games/app/613711, not opened):
+  evidence that "win the ending in N moves" positions exist, no statistics. pagat rules. No relevant hits.
+
+### S79 - CyberLeninka JSON API: `дурак эндшпиль` (6, none relevant), `карточная игра дурак перебор вариантов`
+  (5; one possibly relevant: "Алгоритмы и программы управления компьютером в азартных играх, созданные на основе
+  теории нечётких множеств", 2006, https://cyberleninka.ru/article/n/algoritmy-i-programmy-upravleniya-kompyuterom-v-azartnyh-igrah-sozdannye-na-osnove-teorii-nechyotkih-mnozhestv
+  - article page 403 to WebFetch, content unverified; title suggests the fuzzy-set line of Lyakhov et al.),
+  `игра дурак минимакс` (0).
+
+### S80 - Re-read of previously found works for endgame statistics (verified sources from S0, S19, S22, S30, S35, S43)
+- CS229 (S0): SimpleHandicappedAgent (lowest-card until talon empty, then **random**) beats SimpleAgent only about
+  15%, i.e. heuristic endgame vs random endgame is about 85:15. Minimax v1/v2 (SimpleAgent midgame + 4-ply
+  minimax with TD-learned evaluation in the endgame) "still do not reach or exceed the performance of
+  SimpleAgent"; exact numbers only in plots. No fraction-decided statistic. No exact solver.
+- Zarlykov 2023 (S22): defines early game/end game at deck depletion; Smart agent uses Bonnet weaknesses only
+  in the endgame; Minimax uses depth limit + heuristic (hand-size weight x15 in endgame). No endgame-specific
+  experiment, no fraction-decided statistic, no exact-endgame ablation.
+- Bonnet 2016 (S19): worst-case complexity only (PSPACE-complete, NP-hard defence); no empirical statistics.
+- veniamin-ilmer/durak-analysis (S30): heuristic endgame rules only ("attack with doubles at the end" +4.5 pp,
+  "give trump Ace first at the end" +0.5 pp); no search, no fraction-decided.
+- mildbyte/durak (S30): exact endgame minimax with caching and canonical forms in code; README reports no
+  statistics; code not run.
+- ami12111/durak (S32): open-card endgame alpha-beta solver + NN; repo has only Elo state files (anchor 1500,
+  anchor_v2 1893.42), no endgame statistics.
+- Lyakhov et al. 2007/2013 (S43): learn bout-level cover/take decisions; no endgame analysis.
+- Ebert 2017 (S35): no endgame component.

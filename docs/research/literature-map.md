@@ -287,3 +287,50 @@ Each item lists the closest existing work and what it leaves open.
   rate-limited (S17, S18, S27, S61). eLibrary.ru was not searched directly. Durak work indexed only there
   (e.g. Russian theses or conference abstracts) may be missing.
 - Numbers marked "abstract" were not checked against full texts. GitHub README claims were not reproduced.
+
+---
+
+## Targeted search: endgame determination (H1/H2)
+
+Question: when the talon runs out in 2-player Podkidnoy Durak the game becomes perfect information.
+- (a) How often is the outcome already decided (game-theoretic value) at that moment?
+- (b) How much does exact endgame play gain over a heuristic such as lowest-card-first?
+- (c) Once both sides play the endgame exactly, does a learned midgame policy add anything?
+
+Searches S66-S80 covered the arXiv API, Semantic Scholar (rate-limited), web search in English and
+Russian, GitHub repo and code search, and the CyberLeninka API. They also included a re-read of all
+earlier Durak sources.
+
+Nearest works:
+1. **Bonnet 2016** (A1; S19, S75, S76). Proves the empty-talon, perfect-information game is
+   PSPACE-complete in general. It is worst-case theory for generalised hands. It gives no statistics on
+   real 36-card endgames: nothing on how often they are won or lost at talon exhaustion, and nothing on how
+   expensive they are to solve. Leaves (a), (b) and (c) open.
+2. **CS229 report, Nguyen & Tovmasyan** (A2; S0, S80). The closest to (b), but in the opposite direction.
+   Replacing the lowest-card endgame with *random* endgame play drops the win rate from 50% to about 15%
+   against SimpleAgent, so endgame play matters a lot. Their endgame minimax was depth-limited (4 ply) with
+   a learned evaluation, not exact, and it did *not* beat SimpleAgent (numbers only in plots). Leaves open
+   exact endgame play vs lowest-card, (a) and (c).
+3. **larsenbier/Durak-Endgame-MCTS** (GitHub, 2026; S71). The closest empirical evidence for (b):
+   heuristic early game plus determinised MCTS from fewer than 4 talon cards beats the pure heuristic
+   85-90%. But this is the transfer variant, uses 100 games per setting with no CIs, uses sampled MCTS
+   rather than exact solving, and starts before perfect information. Leaves (a), (c) and the exact-solver
+   version of (b) open.
+4. **Zarlykov 2023** (A4; S22, S80). Has endgame-aware heuristics (Bonnet weaknesses) and depth-limited
+   minimax, and shows search beating greedy overall. It runs no endgame-isolated experiment and reports no
+   fraction-decided statistic. Leaves (a), (b) and (c) open.
+5. **Exact endgame solvers without statistics**: mildbyte/durak, ami12111/durak and
+   gerdaroot/durak-solver (S30, S32, S72). gerdaroot caps exhaustive search at 300,000 positions and 13
+   cards in total. These show that exact endgame solving is feasible in practice for at least small
+   endgames, but none publishes outcome distributions or win-rate gains. veniamin-ilmer gives small gains
+   for heuristic endgame rules only (+0.5 to +4.5 pp, S80).
+
+No source measures (a), the fraction of games already decided at talon exhaustion, under any policy
+pair. No source compares an exact endgame solver with lowest-card endgame play on equal midgames, which is
+(b) proper. No source tests (c), whether a learned midgame adds value when the endgame is solved exactly.
+Search-based analogues exist for other games, e.g. Schnapsen (S60) and the Skat endgame tables in
+Furtak's thesis (S60), but not for Durak.
+
+**Verdict: gap confirmed for (a) and (c). (b) is partly covered, only by weak or indirect evidence:** the
+CS229 random-endgame ablation and larsenbier's MCTS hybrid (100 games, transfer variant). There is no
+exact-solver measurement for (b).

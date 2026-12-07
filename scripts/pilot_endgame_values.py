@@ -1,7 +1,7 @@
 """Pilot: at the moment the talon is exhausted, solve the endgame exactly and compare
 with the result the agents actually reach.
 
-Usage: python scripts/pilot_endgame_values.py AGENT_A AGENT_B N_DEALS OUT_CSV
+Usage: python scripts/pilot_endgame_values.py AGENT_A AGENT_B N_DEALS OUT_CSV [SEED0]
 Each deal is played once with A in seat 0. Rows: seed, first_attacker, value_for_p0 at
 talon exhaustion (-1/0/1, or 'timeout'), final winner, game ended before talon empty,
 solver nodes, attacker at exhaustion.
@@ -16,12 +16,13 @@ from evaluation.evaluate import make_agent
 from training.env import apply_action
 
 a, b, n, out = sys.argv[1], sys.argv[2], int(sys.argv[3]), sys.argv[4]
+seed0 = int(sys.argv[5]) if len(sys.argv) > 5 else 0
 agents = [make_agent(a), make_agent(b)]
 with open(out, "w", newline="") as f:
     w = csv.writer(f)
     w.writerow(["seed", "first_attacker", "value_p0", "winner", "ended_early", "nodes",
                 "attacker_at_exhaustion", "h0", "h1"])
-    for seed in range(n):
+    for seed in range(seed0, seed0 + n):
         g = FastGame(seed=seed)
         fa = g.state.attacker_id
         for i, ag in enumerate(agents):
