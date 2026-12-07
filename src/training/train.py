@@ -1,71 +1,163 @@
-"""DQN training loop: one agent (player 0) vs random opponent (player 1)."""
+"""DQN training: the learning agent plays a fixed opponent (random, simple) or a
+periodically refreshed frozen copy of itself (self). The agent's seat is random each
+episode; transitions are recorded only at the agent's decisions.
+
+Usage: python -m training.train --opponent simple --episodes 20000 --seed 0 --out runs/x
+"""
+
+import argparse
+import copy
+import csv
+import json
+import os
+import time
+
+import numpy as np
+import torch
 
 from engine.fast_game_state import DRAW, FastGame
-from training.dqn_agent import DQNAgent
-from training.env import apply_action, current_player, get_mask, get_obs
-from training.random_opponent import random_action
+from evaluation.agents import RandomAgent, SimpleAgent
+from evaluation.evaluate import evaluate
+from training.dqn_agent import DQNAgent, GreedyDQNPolicy
+from training.env import apply_action, get_obs
 from training.replay_buffer import ReplayBuffer
 
-AGENT_ID = 0
+
+def _reward(winner: int, me: int) -> float:
+    if winner == DRAW:
+        return 0.0
+    return 1.0 if winner == me else -1.0
 
 
 def train(
     num_episodes: int = 10_000,
-    buffer_capacity: int = 100_000,
+    opponent: str = "random",
+    seed: int = 0,
+    buffer_capacity: int = 200_000,
     batch_size: int = 64,
-    learning_starts: int = 1_000,
-    target_update_freq: int = 500,
-    # TODO(human): tune these — epsilon controls exploration vs exploitation.
-    # High start = explore broadly early; fast decay = commit to learned policy sooner.
+    learning_starts: int = 2_000,
+    train_freq: int = 2,
+    target_update_freq: int = 2_000,
+    # Choice (was TODO(human)): linear epsilon decay from 1.0 to 0.05 over the first
+    # 40% of episodes, then constant. Reason: a per-episode multiplicative 0.995 decay
+    # reaches 0.05 after ~600 episodes, far too early for runs of 10k+ episodes.
     epsilon_start: float = 1.0,
     epsilon_end: float = 0.05,
-    epsilon_decay: float = 0.995,
+    epsilon_frac: float = 0.4,
+    lr: float = 2.5e-4,
+    hidden_dim: int = 256,
+    eval_every: int = 0,
+    eval_deals: int = 200,
+    self_refresh: int = 1_000,
+    out: str | None = None,
+    # legacy keyword kept for old callers/tests
+    epsilon_decay: float | None = None,
 ) -> dict:
-    agent = DQNAgent()
-    buf = ReplayBuffer(capacity=buffer_capacity)
-    epsilon = epsilon_start
+    torch.set_num_threads(1)
+    rng = np.random.default_rng(seed)
+    agent = DQNAgent(lr=lr, hidden_dim=hidden_dim, seed=seed)
+    buf = ReplayBuffer(capacity=buffer_capacity, seed=seed)
+
+    if opponent == "random":
+        opp = RandomAgent(seed + 12345)
+    elif opponent == "simple":
+        opp = SimpleAgent()
+    elif opponent == "self":
+        opp = GreedyDQNPolicy(copy.deepcopy(agent.q_online))
+    else:
+        raise ValueError(opponent)
+
+    log_rows = []
+    writer = None
+    if out:
+        os.makedirs(out, exist_ok=True)
+        f = open(os.path.join(out, "train_log.csv"), "w", newline="")
+        writer = csv.writer(f)
+        writer.writerow(["episode", "steps", "epsilon", "score_vs_simple", "ci_lo", "ci_hi",
+                         "score_vs_random", "seconds"])
+    t0 = time.time()
     step = 0
+    eps_episodes = max(1, int(epsilon_frac * num_episodes))
+    best = -1.0
 
     for episode in range(num_episodes):
-        game = FastGame(num_players=2)
+        epsilon = max(epsilon_end, epsilon_start - (epsilon_start - epsilon_end) * episode / eps_episodes)
+        game = FastGame(seed=int(rng.integers(2**31)))
+        me = int(rng.integers(2))
+        if hasattr(opp, "reset"):
+            opp.reset(int(rng.integers(2**31)))
 
-        # If opponent goes first, auto-step them until it's the agent's turn
-        while current_player(game.state) != AGENT_ID and not game.state.done:
-            opp_mask = get_mask(game)
-            apply_action(game, random_action(opp_mask))
+        def opp_until_my_turn():
+            while not game.state.done and game.state.current_player != me:
+                p = game.state.current_player
+                apply_action(game, opp.act(game, p))
 
-        obs = get_obs(game.state, AGENT_ID)
-        mask = get_mask(game)
-
-        while not game.state.done:
+        opp_until_my_turn()
+        if game.state.done:
+            continue
+        obs, mask = get_obs(game.state, me), game.legal_mask()
+        while True:
             action = agent.select_action(obs, mask, epsilon)
             apply_action(game, action)
-
-            # Opponent plays until it's the agent's turn again (or game ends)
-            while current_player(game.state) != AGENT_ID and not game.state.done:
-                opp_mask = get_mask(game)
-                apply_action(game, random_action(opp_mask))
-
-            next_obs = get_obs(game.state, AGENT_ID)
-            next_mask = get_mask(game)
+            opp_until_my_turn()
             done = game.state.done
-            w = game.state.winner
-            reward = 0.0 if (not done or w == DRAW) else (1.0 if w == AGENT_ID else -1.0)
-
-            buf.push(obs, action, reward, next_obs, done)
+            next_obs = get_obs(game.state, me)
+            next_mask = game.legal_mask() if not done else np.zeros(38, dtype=bool)
+            reward = _reward(game.state.winner, me) if done else 0.0
+            buf.push(obs, action, reward, next_obs, done, next_mask)
             obs, mask = next_obs, next_mask
             step += 1
-
-            # Wait for learning_starts transitions before training — DQN is unstable
-            # when the replay buffer is too small (high correlation, poor targets).
-            if len(buf) >= learning_starts:
-                agent.update(buf.sample(batch_size))
-
-            if step > 0 and step % target_update_freq == 0:
+            # Wait for learning_starts transitions before training: DQN is unstable when
+            # the replay buffer is small (correlated samples, poor targets).
+            if len(buf) >= learning_starts and step % train_freq == 0:
+                agent.update(buf.sample_with_mask(batch_size))
+            if step % target_update_freq == 0:
                 agent.sync_target()
+            if done:
+                break
 
-        # Decay once per episode (not per step) — keeps exploration high during
-        # early episodes when the buffer is sparse.
-        epsilon = max(epsilon_end, epsilon * epsilon_decay)
+        if opponent == "self" and (episode + 1) % self_refresh == 0:
+            opp = GreedyDQNPolicy(copy.deepcopy(agent.q_online))
 
-    return {"episodes": num_episodes, "steps": step}
+        if eval_every and ((episode + 1) % eval_every == 0 or episode + 1 == num_episodes):
+            pol = GreedyDQNPolicy(agent.q_online)
+            # evaluation deals use seeds >= 10^6, disjoint from final-eval seeds (0..)
+            ev_s = evaluate(pol, SimpleAgent(), eval_deals, seed0=10**6)
+            ev_r = evaluate(pol, RandomAgent(), eval_deals, seed0=10**6)
+            agent.q_online.train()
+            row = [episode + 1, step, round(epsilon, 4), ev_s["score"], ev_s["score_ci95"][0],
+                   ev_s["score_ci95"][1], ev_r["score"], round(time.time() - t0, 1)]
+            log_rows.append(row)
+            if writer:
+                writer.writerow(row)
+                f.flush()
+                agent.save(os.path.join(out, "last.pt"))
+                if ev_s["score"] > best:
+                    best = ev_s["score"]
+                    agent.save(os.path.join(out, "best.pt"))
+
+    if out:
+        agent.save(os.path.join(out, "last.pt"))
+        if writer:
+            f.close()
+    return {"episodes": num_episodes, "steps": step, "seconds": time.time() - t0,
+            "evals": log_rows}
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--opponent", default="random")
+    ap.add_argument("--episodes", type=int, default=10_000)
+    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--lr", type=float, default=2.5e-4)
+    ap.add_argument("--hidden", type=int, default=256)
+    ap.add_argument("--eval-every", type=int, default=1000)
+    ap.add_argument("--eval-deals", type=int, default=200)
+    ap.add_argument("--out", required=True)
+    a = ap.parse_args()
+    os.makedirs(a.out, exist_ok=True)
+    json.dump(vars(a), open(os.path.join(a.out, "config.json"), "w"), indent=1)
+    res = train(num_episodes=a.episodes, opponent=a.opponent, seed=a.seed, lr=a.lr,
+                hidden_dim=a.hidden, eval_every=a.eval_every, eval_deals=a.eval_deals,
+                out=a.out)
+    print(json.dumps({k: v for k, v in res.items() if k != "evals"}))
