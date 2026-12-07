@@ -26,3 +26,6 @@ htmlcov/
 
 # Jupyter
 .ipynb_checkpoints/
+
+# Run outputs (summaries committed explicitly)
+runs/
