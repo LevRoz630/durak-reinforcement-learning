@@ -1,0 +1,1 @@
+{'games': 100000, 'seed_offset': 0, 'p0_wins': 49928, 'p1_wins': 49857, 'draws': 215, 'mean_steps': 98.04308, 'seconds': 218.770192861557}
