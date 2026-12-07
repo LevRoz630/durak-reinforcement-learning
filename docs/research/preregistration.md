@@ -66,3 +66,9 @@ With exact endgame play fixed for both players, does a DQN policy trained only o
 ### Secondary (exploratory, labelled as such)
 
 - Full-game DQN baseline (no solver; seeds 0, 1, 2 trained vs simple) evaluated vs simple: does a plain learned agent clear the SimpleAgent bar? Reported with the same harness on deals 0-1999.
+
+## Amendment 2 (7 Dec 2026, 23:16 UTC): training length cut to 20,000 episodes for all three seeds
+
+Why: measured speed with three runs in parallel is about 1,700 s per 2,000 episodes (h2_s1 rows at 1374 s and 3069 s; h2_s2 first row at 1666 s). 30,000 episodes would end around 05:30-05:45 UTC for the later seeds, leaving no time for the final evaluation and write-up before the 06:40 UTC deadline. The decision uses only wall-clock time, not any score; no final evaluation of Part B has been run.
+
+Change: each of seeds 1, 2, 3 is stopped right after it writes its 20,000-episode evaluation row (`scripts/cut_h2.sh`). The runs were launched with `--episodes 30000`, so the exploration schedule (epsilon from 1.0 to 0.05 over the first 40% of 30,000 = 12,000 episodes) is unchanged and is completed before the cut. `best.pt` is then the best in-training checkpoint among episodes 2,000-20,000. Nothing else changes: same final evaluation command, deals, metric and decision rule. If a seed fails to reach 20,000 episodes by 04:15 UTC, all seeds are cut at the largest episode row that every seed has reached, and that is recorded here as a further amendment.
