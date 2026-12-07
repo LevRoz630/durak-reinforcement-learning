@@ -1,0 +1,115 @@
+{
+ "label": "EXPLORATORY, not preregistered",
+ "source": "results/main/A2_values.csv",
+ "n_solved": 4870,
+ "flip_rate_by_total_cards": {
+  "<=8": {
+   "n": 400,
+   "flips": 59,
+   "rate": 0.1475,
+   "ci95": [
+    0.1161,
+    0.1856
+   ]
+  },
+  "9-11": {
+   "n": 862,
+   "flips": 179,
+   "rate": 0.2077,
+   "ci95": [
+    0.1819,
+    0.236
+   ]
+  },
+  "12-14": {
+   "n": 3042,
+   "flips": 634,
+   "rate": 0.2084,
+   "ci95": [
+    0.1944,
+    0.2232
+   ]
+  },
+  ">=15": {
+   "n": 566,
+   "flips": 132,
+   "rate": 0.2332,
+   "ci95": [
+    0.2002,
+    0.2698
+   ]
+  }
+ },
+ "attacker_value_by_hand_diff": {
+  "<=-3": {
+   "n": 935,
+   "forced_win": 635,
+   "forced_draw": 9,
+   "win_rate": 0.6791,
+   "win_ci95": [
+    0.6485,
+    0.7083
+   ]
+  },
+  "-2": {
+   "n": 1299,
+   "forced_win": 764,
+   "forced_draw": 23,
+   "win_rate": 0.5881,
+   "win_ci95": [
+    0.5612,
+    0.6146
+   ]
+  },
+  "-1": {
+   "n": 0,
+   "forced_win": 0,
+   "forced_draw": 0,
+   "win_rate": null,
+   "win_ci95": [
+    null,
+    null
+   ]
+  },
+  "0": {
+   "n": 2145,
+   "forced_win": 1406,
+   "forced_draw": 93,
+   "win_rate": 0.6555,
+   "win_ci95": [
+    0.6351,
+    0.6753
+   ]
+  },
+  "1": {
+   "n": 0,
+   "forced_win": 0,
+   "forced_draw": 0,
+   "win_rate": null,
+   "win_ci95": [
+    null,
+    null
+   ]
+  },
+  "2": {
+   "n": 312,
+   "forced_win": 106,
+   "forced_draw": 6,
+   "win_rate": 0.3397,
+   "win_ci95": [
+    0.2894,
+    0.394
+   ]
+  },
+  ">=3": {
+   "n": 179,
+   "forced_win": 80,
+   "forced_draw": 0,
+   "win_rate": 0.4469,
+   "win_ci95": [
+    0.376,
+    0.5201
+   ]
+  }
+ }
+}
