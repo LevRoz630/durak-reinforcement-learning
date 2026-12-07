@@ -22,12 +22,21 @@ See `docs/research/literature-map.md` (section "Targeted search: endgame determi
 
 ## Results
 
-TODO(next run): fill from results/main/*.json and figures from `python scripts/make_figures.py`.
+### Part A (preregistered, complete)
 
-- A1 (exact endgame play vs heuristic): `results/main/A1_simple_eg_vs_simple.json`.
-- A2 (how decided at talon exhaustion): `results/main/A2_summary.json`.
-- B (learned midgame with exact endgame, 3 seeds): `results/main/B_h2_s{1,2,3}.json`.
-- Secondary: full-game DQN vs SimpleAgent: `results/dqn_baseline/`.
+- **A1: exact endgame play is worth a lot against the heuristic.** SimpleAgent with exact endgame play (simple+eg) against plain SimpleAgent, 5000 deals with seats swapped (10,000 games, seeds 100000-104999): score 0.631, 95% CI [0.625, 0.637]; wins 61.8%, draws 2.6%, losses 35.6% (`results/main/A1_simple_eg_vs_simple.json`). The solver exceeded its 200,000-node budget on 1163 moves in total, where the agent fell back to SimpleAgent's move, so the true value of exact play is if anything slightly larger. Preregistered threshold (CI lower bound > 0.5): met.
+- **A2: a fifth of heuristic games change outcome after the talon runs out.** In 5000 SimpleAgent-vs-SimpleAgent games (seeds 100000-104999), 4987 reached an empty talon; 4870 of those positions were solved exactly (117, 2.3%, over the 3M-node budget). The realised result matched the perfect-play value in 79.4% [78.3, 80.5], so it differed in 20.6% [19.5, 21.7] (`results/main/A2_summary.json`). The differences went both ways about equally (487 better for player 0 than the value, 517 worse). Preregistered threshold (flip-rate CI lower bound > 0.05): met.
+- **Who is ahead at exhaustion.** Of the solved positions, the player attacking when the talon runs out has a forced win in 2991 (61.4%), a forced draw in 131 (2.7%) and a forced loss in 1748 (35.9%).
+- **Solver cost.** Median 688 nodes, 95th percentile 109,239, maximum 2,943,288: real 36-card endgames are cheap to solve despite the worst-case PSPACE-completeness (Bonnet 2016).
+
+Figures: `results/figures/scores.png`, `results/figures/A2_value_vs_result.png`.
+
+### Part B (preregistered, running)
+- B (learned midgame with exact endgame, 3 seeds): `results/main/B_h2_s{1,2,3}.json` (pending).
+
+### Secondary (exploratory)
+
+- Full-game DQN (no solver) against SimpleAgent, 2000 deals: seed 0 0.222 [0.209, 0.235], seed 1 0.225 [0.212, 0.238] (`results/dqn_baseline/`); seed 2 pending. Like the CS229 agents, it does not reach SimpleAgent.
 
 ## Limitations
 
