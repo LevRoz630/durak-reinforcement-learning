@@ -1,0 +1,20 @@
+{
+ "agent_a": "simple+eg",
+ "agent_b": "simple",
+ "n_deals": 5000,
+ "n_games": 10000,
+ "seed0": 100000,
+ "score": 0.631,
+ "score_ci95": [
+  0.6250907973282986,
+  0.6369092026717014
+ ],
+ "win_rate": 0.6178,
+ "draw_rate": 0.0264,
+ "loss_rate": 0.3558,
+ "seat0_win_rate": 0.4866,
+ "first_attacker_win_rate": 0.5124,
+ "first_attacker_draw_rate": 0.0264,
+ "solver_fallbacks_a": 1163,
+ "solver_fallbacks_b": null
+}
