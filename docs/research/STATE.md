@@ -48,6 +48,7 @@ Stage 1 done. Stage 2 done (one DQN seed; seeds 1-2 running for completeness). S
 - No Co-Authored-By trailer (task instruction). Push to origin refused (403): commits stay local.
 
 ## Time check
+00:04 UTC, run 6 (check only): all 3 trainings, cutters, watchers and deadline_kill alive. Rows: s1 6000 (4775 s), s2 6000 (5733 s; ~1500 s/row lately), s3 4000 (4268 s; ~2100 s/row). Memory ~2.5 GB available, load 3.1. Projections unchanged: s1 ~03:00, s2 ~03:50, s3 ~04:30-04:45. No action needed.
 23:49 UTC, run 5 (check only): all 3 trainings, cutters, watchers and deadline_kill alive. Rows: s1 6000 (4775 s, ~1700 s/row), s2 4000 (4232 s; 2nd row took 2566 s), s3 2000 (2160 s; row 4000 not yet at 4124 s). Memory 3.0 GB available, load 3.0. Projections at current rates: s1 ~03:00, s2 ~04:00-04:20, s3 ~04:30-04:50 (may hit the 04:45 amendment-3 stop; that is preregistered). No action needed.
 23:35 UTC, run 4 (check only): all 3 trainings, 3 cutters, 3 watchers and deadline_kill alive; rows: s1 4000 (3069 s), s2 2000 (1666 s), s3 2000 (2160 s). Memory 3.2 GB available. At s3's current 2160 s/row it reaches 20000 at ~04:40, just inside the 04:45 stop; amendment 3 covers it if not. No action needed.
 23:30 UTC, run 3: all jobs healthy (h2_s1 row 4000, s2 row 2000, s3 row 2000). Wrote amendment 3 + deadline_kill, morning report draft. Nothing else to launch (3 heavy slots busy). Next iterations until ~03:05 are check-only; keep them short.
