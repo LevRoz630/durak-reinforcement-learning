@@ -50,3 +50,7 @@ No hyperparameter was tuned on the smoke tests; they were only used to check tha
 ## Amendments
 
 (none yet)
+
+### Amendment 1 (2026-12-08 09:20 UTC)
+
+Clerical only: the header says "Written about 09:30 UTC"; it was written between about 09:00 and 09:15 UTC and committed at 09:16:01 UTC (commit 58a8408), a few seconds before the first main run was launched. Nothing else changes.
