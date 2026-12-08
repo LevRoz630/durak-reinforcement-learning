@@ -1,6 +1,6 @@
 # Morning report: learner comparison on 2-player Durak
 
-DRAFT written at 15:45 UTC on 8 Dec while seed 3 and the DQN control were still running. The final run replaces it with the three-seed numbers. Every number here comes from `results/learners/`.
+DRAFT written at 15:35 UTC on 8 Dec while seed 3 and the DQN control were still running. The final run replaces it with the three-seed numbers. Every number here comes from `results/learners/`.
 
 ## What was built
 
