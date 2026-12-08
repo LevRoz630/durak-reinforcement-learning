@@ -16,6 +16,7 @@ Stage 1 done. Stage 2 done (one DQN seed; seeds 1-2 running for completeness). S
 - `docs/research/preregistration.md` Part A committed before A1/A2 started (21:56 UTC).
 
 ## Running jobs
+- Path note (added on branch research/simplify): `scripts/after_h2.sh`, `scripts/cut_h2.sh`, `scripts/deadline_kill.sh`, `scripts/eval_hard_stop.sh` and `scripts/dev/` named below were removed after the run; they are in git history at commit b37fa36. `training.env.apply_action` is now `FastGame.step`.
 - (run 15) B final evals: children of after_h2_s1..s3 (pids runs/after_h2_s*/pid), writing results/main/B_h2_s{1,2,3}.json, ETA ~05:25/05:50/05:55.
 - (run 15) eval_hard_stop (scripts/eval_hard_stop.sh, pid runs/eval_hard_stop/pid, log runs/eval_hard_stop/log): sleeps until 06:10 UTC, then kills any B eval child still running (amendment 4). Automatic: no manual kill needed.
 - h2_s1: `python -m training.train --opponent simple+eg --endgame solver --eg-node-limit 200000 --episodes 30000 --seed 1 --eval-every 2000 --eval-deals 200 --out runs/h2_s1`, started 22:22 UTC, pid in runs/h2_s1/pid.
