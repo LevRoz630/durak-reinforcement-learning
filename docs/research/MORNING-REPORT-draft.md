@@ -29,7 +29,7 @@ Part A: high for this rule set and this heuristic. The intervals are tight, the 
 
 ## Where things are
 
-`docs/research/findings.md` (short paper), `docs/research/preregistration.md` (with dated amendments 1 to 3), `docs/research/STATE.md` (decisions and reasons), `results/` (all numbers), `results/figures/`.
+`docs/research/findings.md` (short paper), `docs/research/preregistration.md` (with dated amendments 1 to 4), `docs/research/STATE.md` (decisions and reasons), `results/` (all numbers), `results/figures/`.
 
 ## Unfinished
 

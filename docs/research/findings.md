@@ -43,7 +43,7 @@ From the same A2 positions (`results/main/A2_exploratory.json`, figure `results/
 
 ### Secondary (exploratory)
 
-- Full-game DQN (no solver) against SimpleAgent, 2000 deals: seed 0 0.222 [0.209, 0.235], seed 1 0.225 [0.212, 0.238] (`results/dqn_baseline/`); seed 2 pending. Like the CS229 agents, it does not reach SimpleAgent.
+- Full-game DQN (no solver) against SimpleAgent, 2000 deals: seed 0 0.222 [0.209, 0.235], seed 1 0.225 [0.212, 0.238] (`results/dqn_baseline/`); seed 2 was not run (no free process slot before the deadline). Like the CS229 agents, it does not reach SimpleAgent.
 
 ## Limitations
 
