@@ -38,7 +38,8 @@ From the same A2 positions (`results/main/A2_exploratory.json`, figure `results/
 - The hand-size difference at exhaustion is always even in these games. The attacker has a forced win in 65.6% [63.5, 67.5] of positions with equal hands, and in 67.9% [64.9, 70.8] when the attacker holds 3 or more cards fewer, but only 34.0% [28.9, 39.4] when holding 2 more cards than the defender.
 
 ### Part B (preregistered, running)
-- B (learned midgame with exact endgame, 3 seeds): `results/main/B_h2_s{1,2,3}.json` (pending).
+- B (learned midgame with exact endgame, 3 seeds): `results/main/B_h2_s{1,2,3}.json` (pending; the final evaluations started 02:25, 02:49 and 02:54 UTC and take about 3 hours each, see preregistration amendment 4).
+- Training (all three seeds reached and were cut at 20,000 episodes per amendment 2; logs `results/main/h2_s{1,2,3}_train_log.csv`, figure `results/figures/training_curves.png`). The in-training evaluation (200 deals against simple+eg with the 200k-node Python solver, so not the final metric) stayed between about 0.15 and 0.26 for all three seeds. Best rows, which are the checkpoints saved as best.pt and evaluated: seed 1 0.250 [0.209, 0.291] at 14,000 episodes, seed 2 0.259 [0.214, 0.304] at 18,000, seed 3 0.254 [0.211, 0.297] at 16,000. The figure also shows the full-game DQN baselines without solver (dqn_simple_s0/s1), but those curves are scored against plain simple, not simple+eg, so the two sets of curves are not directly comparable; the like-for-like comparison is the final evaluation. Selecting best.pt by the maximum of noisy 200-deal estimates biases those in-training numbers upward; the final 2,000-deal evaluation on fresh deals does not have this bias.
 
 ### Secondary (exploratory)
 
