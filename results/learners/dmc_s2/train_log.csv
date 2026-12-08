@@ -1,0 +1,2 @@
+games,score_vs_simple,ci_lo,ci_hi,win_rate,draw_rate,train_seconds,eval_seconds,diag
+0,0.0035,-2.3622088881056647e-05,0.007023622088881057,0.003,0.001,0.0,1.0,{}
