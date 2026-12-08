@@ -11,13 +11,13 @@
 | PPO | 3 | 0.704 [0.689, 0.718] | 0.684 / 0.040 / 0.277 | 20,096 / 40,064 / 60,032 | 0.630 | 193 |
 | DMC | 1 | 0.605 [0.590, 0.620] | 0.583 / 0.045 / 0.372 | 20,032 / 180,032 / 280,000 | 0.440 | 271 |
 | DMC | 2 | 0.601 [0.586, 0.615] | 0.577 / 0.048 / 0.376 | 60,032 / 160,000 / 260,032 | 0.443 | 280 |
-| DMC | 3 | running (last checkpoint 360,000) | - | 20,032 / 140,032 / 240,000 | - | 274 |
+| DMC | 3 | 0.573 [0.558, 0.588] | 0.550 / 0.045 / 0.405 | 20,032 / 140,032 / 240,000 | 0.452 | 278 |
 | Clone SimpleAgent, then PPO | 1 | 0.692 [0.678, 0.706] | 0.669 / 0.045 / 0.285 | 5,000 / 5,000 / 20,104 | 0.657 | 186 |
 | Clone SimpleAgent, then PPO | 2 | 0.705 [0.691, 0.719] | 0.686 / 0.038 / 0.276 | 5,000 / 5,000 / 12,040 | 0.655 | 186 |
-| Clone SimpleAgent, then PPO | 3 | running (last checkpoint 5,000) | - | 5,000 / 5,000 / - | - | - |
+| Clone SimpleAgent, then PPO | 3 | running (last checkpoint 20,104) | - | 5,000 / 5,000 / 12,040 | - | 206 |
 
 - DQN control (vs SimpleAgent): not decided, mean final score over finished seeds 0.510
 - NFSP (average policy): loses to SimpleAgent, mean final score over finished seeds 0.230
 - PPO: beats SimpleAgent, mean final score over finished seeds 0.702
-- DMC: beats SimpleAgent, mean final score over finished seeds 0.603
+- DMC: beats SimpleAgent, mean final score over finished seeds 0.593
 - Clone SimpleAgent, then PPO: beats SimpleAgent, mean final score over finished seeds 0.699
