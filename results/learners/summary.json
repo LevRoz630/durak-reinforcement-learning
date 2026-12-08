@@ -36,17 +36,25 @@
     "final_loss_rate": 0.455
    },
    "3": {
-    "last_checkpoint_games": 380000,
-    "finished": false,
+    "last_checkpoint_games": 400000,
+    "finished": true,
     "games_to_0.3": 100000,
     "games_to_0.4": 140000,
     "games_to_0.5": null,
-    "auc": null,
-    "games_per_second": 14.742052869656977
+    "auc": 0.34799968000000003,
+    "games_per_second": 14.707450426699907,
+    "final_score": 0.4115,
+    "final_ci95": [
+     0.39637877022213475,
+     0.4266212297778652
+    ],
+    "final_win_rate": 0.39175,
+    "final_draw_rate": 0.0395,
+    "final_loss_rate": 0.56875
    }
   },
   "verdict": "not decided",
-  "mean_final_score": 0.5104375
+  "mean_final_score": 0.4774583333333333
  },
  "nfsp": {
   "seeds": {
