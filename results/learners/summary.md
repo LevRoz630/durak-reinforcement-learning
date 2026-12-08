@@ -1,9 +1,9 @@
 | Learner | Seed | Final score [95% CI] | Win / draw / loss | Games to 0.3 / 0.4 / 0.5 | AUC | Games/s |
 |---|---|---|---|---|---|---|
-| DQN control (vs SimpleAgent) | 1 | running (last checkpoint 120,000) | - | 80,000 / - / - | - | 16 |
-| DQN control (vs SimpleAgent) | 2 | running (last checkpoint 12,000) | - | - / - / - | - | 22 |
+| DQN control (vs SimpleAgent) | 1 | running (last checkpoint 180,000) | - | 80,000 / 140,000 / - | - | 15 |
+| DQN control (vs SimpleAgent) | 2 | running (last checkpoint 80,000) | - | - / - / - | - | 17 |
 | NFSP (average policy) | 1 | 0.219 [0.207, 0.232] | 0.210 / 0.019 / 0.771 | - / - / - | 0.185 | 52 |
-| NFSP (average policy) | 2 | running (last checkpoint 448) | - | - / - / - | - | 73 |
+| NFSP (average policy) | 2 | running (last checkpoint 260,032) | - | - / - / - | - | 58 |
 | PPO | 1 | 0.709 [0.696, 0.723] | 0.689 / 0.041 / 0.271 | 20,096 / 20,096 / 40,064 | 0.638 | 189 |
 | DMC | 1 | 0.605 [0.590, 0.620] | 0.583 / 0.045 / 0.372 | 20,032 / 180,032 / 280,000 | 0.440 | 271 |
 | Clone SimpleAgent, then PPO | 1 | 0.692 [0.678, 0.706] | 0.669 / 0.045 / 0.285 | 5,000 / 5,000 / 20,104 | 0.657 | 186 |

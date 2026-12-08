@@ -2,22 +2,22 @@
  "dqn": {
   "seeds": {
    "1": {
-    "last_checkpoint_games": 120000,
+    "last_checkpoint_games": 180000,
     "finished": false,
     "games_to_0.3": 80000,
-    "games_to_0.4": null,
+    "games_to_0.4": 140000,
     "games_to_0.5": null,
     "auc": null,
-    "games_per_second": 15.978269553407367
+    "games_per_second": 15.211567552036238
    },
    "2": {
-    "last_checkpoint_games": 12000,
+    "last_checkpoint_games": 80000,
     "finished": false,
     "games_to_0.3": null,
     "games_to_0.4": null,
     "games_to_0.5": null,
     "auc": null,
-    "games_per_second": 22.006235099944988
+    "games_per_second": 17.30777551815153
    }
   },
   "verdict": "no finished seed",
@@ -43,13 +43,13 @@
     "final_loss_rate": 0.771
    },
    "2": {
-    "last_checkpoint_games": 448,
+    "last_checkpoint_games": 260032,
     "finished": false,
     "games_to_0.3": null,
     "games_to_0.4": null,
     "games_to_0.5": null,
     "auc": null,
-    "games_per_second": 73.44262295081968
+    "games_per_second": 57.589085996500785
    }
   },
   "verdict": "loses to SimpleAgent",
