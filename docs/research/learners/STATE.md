@@ -29,7 +29,7 @@ Stage 3: main runs running (queue started 09:16 UTC 8 Dec). Preregistration comm
 
 - 20:04 (run 11): bcppo_s3 done (final 0.698 [0.684, 0.712]). Collected, findings/MORNING-REPORT result lines updated. 14 of 15 done; only dqn_s3 left (240k at 19:31, ~22:30). Queue process will exit after it.
 
-- 20:30 (run 12): findings.md rewritten to final three-seed form (9d9ae60): Results table + per-learner sections, Exploratory NFSP, Comparison, Limitations. DQN seed 3 entries marked '(pending)' (grep for 'pending'). MORNING-REPORT draft updated likewise (d7cdb2e).
+- 20:07 (run 12): findings.md rewritten to final three-seed form (9d9ae60): Results table + per-learner sections, Exploratory NFSP, Comparison, Limitations. DQN seed 3 entries marked '(pending)' (grep for 'pending'). MORNING-REPORT draft updated likewise (d7cdb2e).
 
 ## Running jobs (command, pid, run folder, expected finish)
 - Queue: `setsid nohup .venv/bin/python scripts/run_queue.py 400000 3 > runs/queue/log`, pid in runs/queue/pid (296644). It launches `nice -n 10 .venv/bin/python -m training.learn --learner L --seed S --budget 400000 --bc-games 5000 --eval-deals 500 --final-deals 2000 --out runs/main_L_sS` in order seed 1 (dqn, nfsp, ppo, dmc, bcppo), then seed 2, then seed 3, max 3 at once; each run's pid in runs/main_L_sS/pid; a run is done when final_eval.json exists. Restart-safe (skips done runs, leaves alive ones). To stop launching new runs: touch runs/queue/STOP.
@@ -53,7 +53,7 @@ If dqn_s3 fails: read runs/main_dqn_s3/log; rerun only if before ~23:00; otherwi
 - Stochastic policies (PPO, BC+PPO, NFSP average policy) are evaluated as they are, by sampling (fixed sampling seed per evaluation); DQN and DMC greedy.
 
 ## Time check
-- 20:35 (run 12): 14 of 15 done; dqn_s3 at 260k (0.37), final ~22:45. Write-up done except DQN seed 3. Well ahead of 05:00.
+- 20:08 (run 12): 14 of 15 done; dqn_s3 at 260k (0.37; 260k checkpoint written 19:43, ~24 min per 20k), final ~22:35-22:50. Write-up done except DQN seed 3. Well ahead of 05:00.
 - 20:05 (run 11): 14 of 15 done. dqn_s3 at 240k (score 0.36), final eval ~22:30. Well ahead of 05:00; write-up can start now.
 - 18:32 (run 11): 10 of 15 done, all three jobs alive. dqn_s2 380k at 18:29 (final ~19:00), nfsp_s3 280k (~19:15), dqn_s3 180k at 18:08 (~23 min per 20k, so ~22:30). On track for 05:00. (The run-10 entry labelled 18:30 was written at about 18:00.)
 - 18:30 (run 10): 10 of 15 done, all three jobs alive. dqn_s2 380k (curve 0.48; final eval ~18:55), nfsp_s3 260k (~19:10), dqn_s3 180k (0.40; ~13 g/s, so ~23:00-23:30). ppo/dmc/bcppo s3 start ~19:00-19:10, done by ~21:30. On track for 05:00.

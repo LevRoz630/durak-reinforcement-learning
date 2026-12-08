@@ -1,6 +1,6 @@
 # Morning report: learner comparison on 2-player Durak
 
-DRAFT (20:30 UTC, 8 Dec): 14 of the 15 runs have finished; DQN control seed 3 is still running and is marked (pending). Every number here comes from `results/learners/`.
+DRAFT (20:10 UTC, 8 Dec): 14 of the 15 runs have finished; DQN control seed 3 is still running and is marked (pending). Every number here comes from `results/learners/`.
 
 ## What was built
 
