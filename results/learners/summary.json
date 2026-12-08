@@ -19,26 +19,34 @@
     "final_loss_rate": 0.4735
    },
    "2": {
-    "last_checkpoint_games": 300000,
-    "finished": false,
+    "last_checkpoint_games": 400000,
+    "finished": true,
     "games_to_0.3": 100000,
     "games_to_0.4": 180000,
-    "games_to_0.5": null,
-    "auc": null,
-    "games_per_second": 14.890110980960513
+    "games_to_0.5": 400000,
+    "auc": 0.36862328,
+    "games_per_second": 14.49469675282556,
+    "final_score": 0.5175,
+    "final_ci95": [
+     0.50207826469038,
+     0.53292173530962
+    ],
+    "final_win_rate": 0.49,
+    "final_draw_rate": 0.055,
+    "final_loss_rate": 0.455
    },
    "3": {
-    "last_checkpoint_games": 120000,
+    "last_checkpoint_games": 200000,
     "finished": false,
     "games_to_0.3": 100000,
-    "games_to_0.4": null,
+    "games_to_0.4": 140000,
     "games_to_0.5": null,
     "auc": null,
-    "games_per_second": 16.56726308813784
+    "games_per_second": 15.629395767559627
    }
   },
   "verdict": "not decided",
-  "mean_final_score": 0.503375
+  "mean_final_score": 0.5104375
  },
  "nfsp": {
   "seeds": {
@@ -75,6 +83,15 @@
     "final_win_rate": 0.2005,
     "final_draw_rate": 0.015,
     "final_loss_rate": 0.7845
+   },
+   "3": {
+    "last_checkpoint_games": 340032,
+    "finished": false,
+    "games_to_0.3": null,
+    "games_to_0.4": null,
+    "games_to_0.5": null,
+    "auc": null,
+    "games_per_second": 57.89552543758088
    }
   },
   "verdict": "loses to SimpleAgent",
