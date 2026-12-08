@@ -48,7 +48,10 @@ def load():
     for d in sorted(glob.glob(os.path.join(RES, "*_s*"))):
         name = os.path.basename(d)
         learner, seed = name.rsplit("_s", 1)
-        rows = list(csv.DictReader(open(os.path.join(d, "train_log.csv"))))
+        log = os.path.join(d, "train_log.csv")
+        rows = list(csv.DictReader(open(log))) if os.path.exists(log) else []
+        if not rows:  # run just started, no checkpoint yet
+            continue
         games = np.array([int(r["games"]) for r in rows])
         score = np.array([float(r["score_vs_simple"]) for r in rows])
         tsec = np.array([float(r["train_seconds"]) for r in rows])
