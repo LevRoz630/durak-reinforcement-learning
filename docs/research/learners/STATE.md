@@ -1,20 +1,22 @@
 # Learner comparison: state
 
 ## Stage
-Stage 1/2: runner and learners written and committed (52bc36f); longer smoke tests running for throughput. Run 1 started 2026-12-08 08:57 UTC.
+Stage 3: main runs running (queue started 09:16 UTC 8 Dec). Preregistration committed in 58a8408 (09:16:01), before the first run started.
 
 ## Done so far
 - Stage 0: on research/simplify, pytest 32 passed (runs/learners_stage0/pytest.log) and scripts/check_behaviour.py printed SNAPSHOT IDENTICAL (runs/learners_stage0/check.log). Branch research/learners created from research/simplify.
-- Batched runner src/training/runner.py (play_games, evaluate_batch, BatchSimple, encode_batch); test/test_runner.py checks game-by-game equality with the unbatched code (SimpleAgent vs SimpleAgent, fixed greedy network vs SimpleAgent via evaluate()), observation/mask equality, recorded trajectories.
-- Learners: src/training/dqn_control.py, dmc.py, ppo.py, bc.py (+ PPO fine-tune = learner "bcppo"), nfsp.py; driver common.run_training; CLI training/learn.py.
-- First smoke tests (runs/smoke_*): all five run and their scores against SimpleAgent rise (PPO 0.02 -> 0.27 in 3000 games, DMC 0.02 -> 0.22-0.25 in 3000, NFSP 0.0 -> 0.09 in 5000, DQN 0 -> 0.04 at 1760 games with epsilon still 0.7, clone 0.4975 with 3000 SimpleAgent games).
-- Rough throughput under load (games/s per process, training only): PPO ~145, DMC ~310, BC+PPO ~200, NFSP ~60, DQN ~23 (gradient steps dominate: 0.5 per agent decision).
+- Stage 1: batched runner src/training/runner.py (play_games, evaluate_batch, BatchSimple, encode_batch); test/test_runner.py checks game-by-game equality with the unbatched code (SimpleAgent vs SimpleAgent, fixed greedy network vs SimpleAgent through evaluation.evaluate), observation and mask equality, recorded trajectories. Throughput of play only: SimpleAgent vs SimpleAgent 800 g/s batched vs 630 unbatched; network vs SimpleAgent 820 g/s batched vs 135 unbatched.
+- Stage 2: learners src/training/dqn_control.py, dmc.py, ppo.py, bc.py (+ PPO fine-tune = learner "bcppo"), nfsp.py; driver common.run_training (checkpoints + eval); CLI training/learn.py (incl. final 2000-deal eval -> final_eval.json).
+- Smoke tests (runs/smoke_*, runs/smoke2_*, 3 processes at once): DQN 20 g/s (score 0.15 at 4.5k games, epsilon still high), NFSP ~70 g/s (0.17 at 20k), PPO ~160 g/s (0.45 at 30k), DMC ~290 g/s (0.31 at 36k), BC+PPO ~220 g/s (clone 0.4975 from 3000 games; 0.58 at 28k).
+- Stage 3: preregistration docs/research/learners/preregistration.md (400,000 games per run, seeds 1-3 in rounds, curve 500 deals from seed 10^6, final 2000 deals seeds 0-1999), amendment 1 is clerical (write time). Queue scripts/run_queue.py started.
 
 ## Running jobs (command, pid, run folder, expected finish)
-- smoke2: `python -m training.learn --learner {dqn 10000, nfsp 20000, ppo 30000} --seed 1 --eval-deals 300 --out runs/smoke2_<L>` started 09:08, expected done by ~09:20. (pid files are off by one because of setsid; find with `ps aux | grep training.learn`.)
+- Queue: `setsid nohup .venv/bin/python scripts/run_queue.py 400000 3 > runs/queue/log`, pid in runs/queue/pid (296644). It launches `nice -n 10 .venv/bin/python -m training.learn --learner L --seed S --budget 400000 --bc-games 5000 --eval-deals 500 --final-deals 2000 --out runs/main_L_sS` in order seed 1 (dqn, nfsp, ppo, dmc, bcppo), then seed 2, then seed 3, max 3 at once; each run's pid in runs/main_L_sS/pid; a run is done when final_eval.json exists. Restart-safe (skips done runs, leaves alive ones). To stop launching new runs: touch runs/queue/STOP.
+- Started 09:16: main_dqn_s1 (pid 296651), main_nfsp_s1 (296721), main_ppo_s1 (296795).
+- Expected: dqn runs ~5.6 h each at 20 g/s, others 0.4-1.5 h. Whole queue ~10.5 h of wall time if speeds hold, so roughly 20:00-02:00 UTC.
 
 ## Next action
-Collect smoke2 throughput (train_seconds column in runs/smoke2_*/train_log.csv), run smoke2 for dmc and bcppo, size the budget, write and commit preregistration.md, write launcher (queue of 15 runs in rounds, max 3 at once), start main runs.
+Every run: check runs/queue/log and the runs (tail runs/main_*/train_log.csv, ps). Copy finished runs' train_log.csv, final_eval.json, config.json to results/learners/<learner>_s<seed>/ and commit. Meanwhile write scripts/analyze_learners.py (summary table per the preregistered analysis + curve figures into results/learners/figures/) and draft the parts of findings.md that need no numbers (how each learner learns). If a run fails (queue log says failed): read its log, fix, record the decision, delete its folder so the queue relaunches it (restart the queue if it has exited).
 
 ## Decisions (with reasons)
 - Base branch research/simplify: tests and behaviour snapshot both passed.
@@ -27,5 +29,5 @@ Collect smoke2 throughput (train_seconds column in runs/smoke2_*/train_log.csv),
 - Stochastic policies (PPO, BC+PPO, NFSP average policy) are evaluated as they are, by sampling (fixed sampling seed per evaluation); DQN and DMC greedy.
 
 ## Time check
-- Stage targets: Stage 1 done by ~12:00 UTC; main runs start by 16:00 UTC; all runs finish by 05:00 UTC; DONE by 06:40 UTC.
-- 09:10: Stage 1 essentially done (well ahead). Stage 2 smoke tests in progress.
+- Stage targets: Stage 1 by ~12:00 UTC; main runs start by 16:00 UTC; all runs finish by 05:00 UTC; DONE by 06:40 UTC.
+- 09:17: Stages 1-2 done, main runs started (well ahead of 16:00).
