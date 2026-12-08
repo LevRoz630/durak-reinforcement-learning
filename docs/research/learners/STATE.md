@@ -13,6 +13,8 @@ Stage 3: main runs running (queue started 09:16 UTC 8 Dec). Preregistration comm
 
 - 09:35 PPO seed 1 crashed at ~180k games (NaN from a 1-sample minibatch). Fixed in ppo.py, amendment 2 in the preregistration, crashed folder moved to runs/crashed_ppo_s1, partial log in results/learners/crashed/. Queue relaunches main_ppo_s1 when a slot frees.
 
+- 11:40 (run 3): exploratory NFSP diagnostic (scripts/nfsp_diagnostic.py, results/learners/exploratory/): at 400k games, NFSP s1 average policy sampled 0.214, average greedy 0.434, best-response Q greedy 0.557. Paragraph added to findings.md (marked exploratory).
+
 ## Running jobs (command, pid, run folder, expected finish)
 - Queue: `setsid nohup .venv/bin/python scripts/run_queue.py 400000 3 > runs/queue/log`, pid in runs/queue/pid (296644). It launches `nice -n 10 .venv/bin/python -m training.learn --learner L --seed S --budget 400000 --bc-games 5000 --eval-deals 500 --final-deals 2000 --out runs/main_L_sS` in order seed 1 (dqn, nfsp, ppo, dmc, bcppo), then seed 2, then seed 3, max 3 at once; each run's pid in runs/main_L_sS/pid; a run is done when final_eval.json exists. Restart-safe (skips done runs, leaves alive ones). To stop launching new runs: touch runs/queue/STOP.
 - Started 09:16: main_dqn_s1 (pid 296651), main_nfsp_s1 (296721). 09:35-10:00 main_dmc_s1 done (final eval written, pipeline verified end to end). 10:00 main_ppo_s1 rerun started (pid 355274), done 10:36 (final 0.709, collected and committed). 10:36 main_bcppo_s1 started (pid 357907), done 11:13. nfsp_s1 done 11:24. 11:13 main_dqn_s2 started (pid 361365), 11:24 main_nfsp_s2 started (pid 362101).
@@ -20,9 +22,11 @@ Stage 3: main runs running (queue started 09:16 UTC 8 Dec). Preregistration comm
 - Expected: dqn runs ~5.6 h each at 20 g/s, others 0.4-1.5 h. Whole queue ~10.5 h of wall time if speeds hold, so roughly 20:00-02:00 UTC.
 
 ## Next action
+When nfsp_s2 / nfsp_s3 finish, run the NFSP diagnostic on their ckpt_400000.pt too (`cd src && nice -n 10 ../.venv/bin/python ../scripts/nfsp_diagnostic.py ../runs/main_nfsp_sS/ckpt_400000.pt ../results/learners/exploratory/nfsp_sS_components_400000.json 1000`, ~1 min) and update the exploratory paragraph in findings.md with all seeds.
 Every run: check runs/queue/log and the runs (tail runs/main_*/train_log.csv, ps). Copy finished runs' train_log.csv, final_eval.json, config.json to results/learners/<learner>_s<seed>/ and commit. To collect and analyse: `.venv/bin/python scripts/analyze_learners.py --collect`, then commit results/learners. When all 15 runs are done (or by ~05:00 UTC), fill the Results, Comparison, Limitations sections of findings.md from results/learners/summary.md, then MORNING-REPORT.md and DONE. If a run fails (queue log says failed): read its log, fix, record the decision, delete its folder so the queue relaunches it (restart the queue if it has exited).
 
 ## Decisions (with reasons)
+- Run 3: exploratory NFSP component diagnostic (average sampled / average greedy / best-response greedy, 1000 deals from seed 2*10^6, disjoint from curve and final deals). Reason: NFSP s1 scored 0.22, and the write-up needs to say whether NFSP learned nothing or whether its average policy lags its best response. Not a new learner, opponent or experiment: it re-evaluates NFSP's own components; labelled exploratory, preregistration untouched. No code bug found in nfsp.py on review.
 - Base branch research/simplify: tests and behaviour snapshot both passed.
 - All learners use the DQN control's body (2 hidden layers of 256, ReLU) and the same 229-dim observation and 38-action mask. Reason: the comparison should be about the learning algorithm, not network size; the CPU budget also rules out DouZero's 6x512 network.
 - PPO self-play against the current policy in both seats (no snapshot pool). Reason: PPO is on-policy, so both seats' data is usable (twice the data per game); snapshot opponents would make half of each game off-policy. Risk: cycling, visible in the curve.
@@ -33,6 +37,7 @@ Every run: check runs/queue/log and the runs (tail runs/main_*/train_log.csv, ps
 - Stochastic policies (PPO, BC+PPO, NFSP average policy) are evaluated as they are, by sampling (fixed sampling seed per evaluation); DQN and DMC greedy.
 
 ## Time check
+- 11:45 (run 3): 5 of 15 done. Running: dqn_s1 at 120k (16 g/s, ~16:30), dqn_s2 at 12k (~18:30), nfsp_s2 just started (~13:30). Queue order next: ppo_s2, dmc_s2, bcppo_s2 (~40 min each), then seed 3. dqn runs are the bottleneck (~7 h each); dqn_s3 starts after nfsp_s2/ppo/dmc/bcppo s2 free a slot (~15:30), ends ~22:30. On track for 05:00.
 - Stage targets: Stage 1 by ~12:00 UTC; main runs start by 16:00 UTC; all runs finish by 05:00 UTC; DONE by 06:40 UTC.
 - 11:25 (run 2): 4 of 15 done (dmc, ppo, bcppo, nfsp seed 1; collected and committed). Running: dqn_s1 at 120k (~16 g/s, done ~16:30), dqn_s2 (done ~16:30), nfsp_s2 (done ~13:30). Then ppo/dmc/bcppo s2 (~40 min each), seed 3 from ~15:00; dqn_s3 starts when a dqn slot frees (~16:30), so last run ends ~22:00. On track.
 - 10:40 (run 2): 2 of 15 done (dmc_s1, ppo_s1). nfsp_s1 at 240k, expected ~11:25; dqn_s1 at 80k (~17 g/s, so ~5 h more, ~16:00). Fixed analyze_learners.py crash on a just-started run folder without train_log.csv.
