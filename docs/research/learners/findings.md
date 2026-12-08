@@ -22,6 +22,20 @@ Five learners trained on 2-player Podkidnoy Durak (rules in `docs/rules.md`) for
 
 Summary table: `results/learners/summary.md`. Figures: `results/learners/figures/curves_log.png`, `curves_linear.png`, `final_scores.png`.
 
+### Interim: seed 1 (written while seeds 2 and 3 run)
+
+This subsection describes seed 1 only, from `results/learners/<learner>_s1/train_log.csv` and `final_eval.json`, so that a write-up exists even if later runs are cut short. It will be replaced by the three-seed results.
+
+PPO seed 1 finished at 0.709 [0.696, 0.723] on the 2,000 final deals. Its curve rose fast: 0.41 at about 20,000 games and 0.58 at about 40,000, passed 0.6 by 60,000 games, then flattened and crept up to between 0.68 and 0.70 over the remaining 340,000 games. Almost all of its gain happened in the first 15% of the budget.
+
+Clone then PPO seed 1 finished at 0.692 [0.678, 0.706]. The clone alone scored 0.4865 on the first curve point (5,000 games, all of them cloning games), close to the 0.5 a perfect copy of SimpleAgent would get. Self-play PPO then took it to 0.61 by about 40,000 games and to about 0.69 at the end, the same level PPO from scratch reached. With one seed each, the two are indistinguishable at the end; the clone's head start shows only in the first 40,000 games.
+
+DMC seed 1 finished at 0.605 [0.590, 0.620]. Its curve has a different shape: a quick rise to about 0.3 by 20,000 games, a long plateau around 0.3 that lasted until about 140,000 games, a second rise to about 0.49 by 200,000 games, and a slower climb to 0.55 to 0.60 by the end. It was still improving when the budget ran out.
+
+NFSP seed 1 finished at 0.219 [0.207, 0.232] with its average policy sampled, the preregistered metric, so it loses clearly to SimpleAgent. Its curve rose slowly and unevenly, from about 0.14 at 20,000 games to between 0.20 and 0.24 at the end. The exploratory check below shows that this understates what NFSP's networks learned.
+
+The DQN control seed 1 was still running at the time of writing; its last curve point was at 120,000 games.
+
 ### Exploratory: which part of NFSP plays well (not preregistered)
 
 NFSP seed 1 finished with a low preregistered score, so after the run I evaluated three policies taken from the same NFSP checkpoints against SimpleAgent, on 1,000 fresh deals with the seats swapped (`results/learners/exploratory/nfsp_s1_components_<games>.json`, made by `scripts/nfsp_diagnostic.py`). At 400,000 games the average policy, sampled as in the main runs, scores 0.214 [0.196, 0.232]. The same average policy played greedily, always taking its most likely move, scores 0.434 [0.411, 0.456]. The best-response network played greedily scores 0.557 [0.536, 0.578], which beats SimpleAgent. At 40,000 games the three scores were 0.145, 0.155 and 0.300, and at 200,000 games 0.196, 0.316 and 0.461, so all three were still improving when the budget ran out.
