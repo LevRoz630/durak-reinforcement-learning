@@ -11,9 +11,11 @@ Stage 3: main runs running (queue started 09:16 UTC 8 Dec). Preregistration comm
 - Analysis script scripts/analyze_learners.py (--collect copies runs/main_* logs to results/learners/, writes summary.md/json and figures; palette validated with the dataviz validator). Draft findings.md with the 'how each learner learns' sections (no numbers yet).
 - Stage 3: preregistration docs/research/learners/preregistration.md (400,000 games per run, seeds 1-3 in rounds, curve 500 deals from seed 10^6, final 2000 deals seeds 0-1999), amendment 1 is clerical (write time). Queue scripts/run_queue.py started.
 
+- 09:35 PPO seed 1 crashed at ~180k games (NaN from a 1-sample minibatch). Fixed in ppo.py, amendment 2 in the preregistration, crashed folder moved to runs/crashed_ppo_s1, partial log in results/learners/crashed/. Queue relaunches main_ppo_s1 when a slot frees.
+
 ## Running jobs (command, pid, run folder, expected finish)
 - Queue: `setsid nohup .venv/bin/python scripts/run_queue.py 400000 3 > runs/queue/log`, pid in runs/queue/pid (296644). It launches `nice -n 10 .venv/bin/python -m training.learn --learner L --seed S --budget 400000 --bc-games 5000 --eval-deals 500 --final-deals 2000 --out runs/main_L_sS` in order seed 1 (dqn, nfsp, ppo, dmc, bcppo), then seed 2, then seed 3, max 3 at once; each run's pid in runs/main_L_sS/pid; a run is done when final_eval.json exists. Restart-safe (skips done runs, leaves alive ones). To stop launching new runs: touch runs/queue/STOP.
-- Started 09:16: main_dqn_s1 (pid 296651), main_nfsp_s1 (296721), main_ppo_s1 (296795).
+- Started 09:16: main_dqn_s1 (pid 296651), main_nfsp_s1 (296721); 09:35 main_dmc_s1 (353226); main_ppo_s1 rerun queued next.
 - Expected: dqn runs ~5.6 h each at 20 g/s, others 0.4-1.5 h. Whole queue ~10.5 h of wall time if speeds hold, so roughly 20:00-02:00 UTC.
 
 ## Next action
