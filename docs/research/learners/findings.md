@@ -1,0 +1,23 @@
+# Findings: which learners beat SimpleAgent on 2-player Durak
+
+DRAFT. The main runs are still running; sections marked (pending) are filled in from committed results files once the runs finish. No number in this file comes from anywhere other than `results/learners/`.
+
+## The experiment in one paragraph
+
+Five learners trained on 2-player Podkidnoy Durak (rules in `docs/rules.md`) for 400,000 games each, three seeds each, with the same observation (229 numbers describing the player's view, no move history), the same 38 masked actions and the same network size (two hidden layers of 256 units). Every learning curve point plays the learner against the lowest-card SimpleAgent on 500 deals, each deal twice with the seats swapped; the final score uses 2,000 fresh deals. A score of 0.5 means level with SimpleAgent. The plan, written before the runs, is `docs/research/learners/preregistration.md`.
+
+## How each learner learns
+
+**DQN control.** This is last night's learner with its settings unchanged. It plays against SimpleAgent and learns a value for each of the 38 actions in a state: how much reward it expects if it plays that action and then plays its best afterwards. Its target for a move is the reward of the next step plus the discounted value that a slowly updated copy of its own network gives to the next state it sees, so it learns from its own estimates (bootstrapping). It learns off-policy: it samples old moves from a replay memory of the last 200,000 decisions, which were made while it was still exploring at random part of the time. Its policy is deterministic: it plays the action with the highest value. Because it only ever meets SimpleAgent, it learns to exploit that one opponent.
+
+**DMC (Deep Monte Carlo).** DMC also learns a value for a state and an action, but the action is given to the network as an input, and the target is simply how the game ended for the player who made the move (win +1, draw 0, loss -1). There is no bootstrapping: every move of a won game is pushed towards +1 and every move of a lost game towards -1, and the average over many games sorts good moves from bad ones. It plays against itself, both seats with the current network, and almost always picks its best-valued move (1% random). Each game's moves are used once, soon after they are played, so it is nearly on-policy; its policy is deterministic.
+
+**PPO.** PPO learns a policy directly: a probability for each legal move, plus a value estimate of the position. It plays against itself, with the current policy in both seats, and uses both seats' moves. After a batch of 128 games it raises the probability of moves that turned out better than the value estimate expected and lowers the others, but limits how far one update can move the policy (the clipping). It is on-policy: it learns only from games played by the current policy, then throws them away. Its policy is stochastic, and it is evaluated as such, by sampling moves.
+
+**Clone SimpleAgent, then PPO.** First the PPO network is taught to copy SimpleAgent: 5,000 SimpleAgent-against-SimpleAgent games give about 300,000 positions with SimpleAgent's move, and the network learns to predict that move (supervised learning), while its value output learns to predict who won. Then it is trained with exactly the same self-play PPO as the PPO learner. So it starts as a copy of the opponent it is measured against and the question is whether RL can improve on that start. The 5,000 cloning games count toward its 400,000-game budget.
+
+**NFSP (Neural Fictitious Self-Play).** NFSP keeps two networks. The first is a DQN that learns a best response to how NFSP currently plays (off-policy, bootstrapped, deterministic). The second, the average policy, learns by supervised learning to copy what the best-response network did, from a reservoir that holds a uniform sample of all its best-response moves since the start; so it represents the average of all past best responses. In each game each seat uses the best response with probability 0.1 and the average policy otherwise. NFSP's output is the average policy, which is stochastic and is evaluated by sampling. NFSP aims for an approximate Nash equilibrium, a strategy that cannot be exploited by any opponent, not for the strategy that beats SimpleAgent most. A score against a single fixed opponent therefore understates what it learned: an equilibrium strategy only guarantees not to lose on average, and it does not exploit the weaknesses of a particular opponent.
+
+## Results (pending)
+
+Summary table: `results/learners/summary.md`. Figures: `results/learners/figures/curves_log.png`, `curves_linear.png`, `final_scores.png`.
