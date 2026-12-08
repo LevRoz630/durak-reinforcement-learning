@@ -52,6 +52,7 @@ Stage 1 done. Stage 2 done (one DQN seed; seeds 1-2 running for completeness). S
 - No Co-Authored-By trailer (task instruction). Push to origin refused (403): commits stay local.
 
 ## Time check
+04:20 UTC, run 18: B_h2_s3.json DONE at 04:13 (score 0.2289 [0.2154, 0.2423] vs simple+egfast; fallbacks 3445/3128), committed. s1/s2 evals alive (elapsed 113/89 min). Waiting in this run for them, then Next action 00.
 04:03 UTC, run 17 (check only): 3 B evals alive (elapsed 98/74/69 min, 99.8% CPU each), eval_hard_stop alive (fires 06:10). No B json yet. Memory 3 GB available, load 3.0. analyze_B.py handles missing seed files. Next run: same check; from ~05:25 follow Next action 00.
 03:48 UTC, run 16 (check only): 3 B evals alive (children 89301/91855/92048 of after_h2_s1..s3), eval_hard_stop alive (fires 06:10). No B json yet. Memory 3.6 GB available, load 3.0. findings.md and morning draft only lack B numbers. Next run: same check; from ~05:25 follow Next action 00.
 03:40 UTC, run 15: 3 B evals alive (elapsed 66/42/37 min). Launched eval_hard_stop (06:10). Added scripts/write_B_section.py (tested on a fake summary in runs/dev, deleted). findings.md: dqn_simple_s2 marked not run. Morning draft: amendments 1 to 4.
