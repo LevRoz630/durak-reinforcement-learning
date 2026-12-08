@@ -8,6 +8,7 @@ Stage 3: main runs running (queue started 09:16 UTC 8 Dec). Preregistration comm
 - Stage 1: batched runner src/training/runner.py (play_games, evaluate_batch, BatchSimple, encode_batch); test/test_runner.py checks game-by-game equality with the unbatched code (SimpleAgent vs SimpleAgent, fixed greedy network vs SimpleAgent through evaluation.evaluate), observation and mask equality, recorded trajectories. Throughput of play only: SimpleAgent vs SimpleAgent 800 g/s batched vs 630 unbatched; network vs SimpleAgent 820 g/s batched vs 135 unbatched.
 - Stage 2: learners src/training/dqn_control.py, dmc.py, ppo.py, bc.py (+ PPO fine-tune = learner "bcppo"), nfsp.py; driver common.run_training (checkpoints + eval); CLI training/learn.py (incl. final 2000-deal eval -> final_eval.json).
 - Smoke tests (runs/smoke_*, runs/smoke2_*, 3 processes at once): DQN 20 g/s (score 0.15 at 4.5k games, epsilon still high), NFSP ~70 g/s (0.17 at 20k), PPO ~160 g/s (0.45 at 30k), DMC ~290 g/s (0.31 at 36k), BC+PPO ~220 g/s (clone 0.4975 from 3000 games; 0.58 at 28k).
+- Analysis script scripts/analyze_learners.py (--collect copies runs/main_* logs to results/learners/, writes summary.md/json and figures; palette validated with the dataviz validator). Draft findings.md with the 'how each learner learns' sections (no numbers yet).
 - Stage 3: preregistration docs/research/learners/preregistration.md (400,000 games per run, seeds 1-3 in rounds, curve 500 deals from seed 10^6, final 2000 deals seeds 0-1999), amendment 1 is clerical (write time). Queue scripts/run_queue.py started.
 
 ## Running jobs (command, pid, run folder, expected finish)
@@ -16,7 +17,7 @@ Stage 3: main runs running (queue started 09:16 UTC 8 Dec). Preregistration comm
 - Expected: dqn runs ~5.6 h each at 20 g/s, others 0.4-1.5 h. Whole queue ~10.5 h of wall time if speeds hold, so roughly 20:00-02:00 UTC.
 
 ## Next action
-Every run: check runs/queue/log and the runs (tail runs/main_*/train_log.csv, ps). Copy finished runs' train_log.csv, final_eval.json, config.json to results/learners/<learner>_s<seed>/ and commit. Meanwhile write scripts/analyze_learners.py (summary table per the preregistered analysis + curve figures into results/learners/figures/) and draft the parts of findings.md that need no numbers (how each learner learns). If a run fails (queue log says failed): read its log, fix, record the decision, delete its folder so the queue relaunches it (restart the queue if it has exited).
+Every run: check runs/queue/log and the runs (tail runs/main_*/train_log.csv, ps). Copy finished runs' train_log.csv, final_eval.json, config.json to results/learners/<learner>_s<seed>/ and commit. To collect and analyse: `.venv/bin/python scripts/analyze_learners.py --collect`, then commit results/learners. When all 15 runs are done (or by ~05:00 UTC), fill the Results, Comparison, Limitations sections of findings.md from results/learners/summary.md, then MORNING-REPORT.md and DONE. If a run fails (queue log says failed): read its log, fix, record the decision, delete its folder so the queue relaunches it (restart the queue if it has exited).
 
 ## Decisions (with reasons)
 - Base branch research/simplify: tests and behaviour snapshot both passed.
