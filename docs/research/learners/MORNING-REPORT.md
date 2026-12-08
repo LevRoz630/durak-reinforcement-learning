@@ -1,6 +1,6 @@
 # Morning report: learner comparison on 2-player Durak
 
-DRAFT written at 15:35 UTC on 8 Dec (DQN seeds 1 and 2 added at 17:15 and 19:00) while seed 3 and the DQN control were still running. The final run replaces it with the three-seed numbers. Every number here comes from `results/learners/`.
+DRAFT written at 15:35 UTC on 8 Dec (DQN seeds 1 and 2 and NFSP seed 3 added by 19:15) while seed 3 and the DQN control were still running. The final run replaces it with the three-seed numbers. Every number here comes from `results/learners/`.
 
 ## What was built
 
@@ -18,12 +18,12 @@ Final score against the lowest-card SimpleAgent on 2,000 seat-swapped deals, wit
 - PPO by self-play: 0.709 [0.696, 0.723] and 0.693 [0.679, 0.707].
 - Clone SimpleAgent, then PPO: 0.692 [0.678, 0.706] and 0.705 [0.691, 0.719].
 - DMC by self-play: 0.605 [0.590, 0.620] and 0.601 [0.586, 0.615].
-- NFSP, average policy sampled: 0.219 [0.207, 0.232] and 0.208 [0.195, 0.221].
+- NFSP, average policy sampled: 0.219 [0.207, 0.232], 0.208 [0.195, 0.221] and 0.264 [0.250, 0.277] (seeds 1 to 3).
 - DQN control against SimpleAgent: seed 1 finished at 0.503 [0.488, 0.519], level with SimpleAgent; its curve peaked at 0.597 at 340,000 games and fell back to about 0.47 to 0.49 over the last 60,000 games. Seed 2 finished at 0.517 [0.502, 0.533], just above SimpleAgent, with its best curve point at the end. Seed 3 was still running at the time of writing.
 
 ## What the experiment shows
 
-PPO, clone then PPO and DMC all beat SimpleAgent clearly. PPO learned by far the fastest per game: both PPO learners passed 0.5 within about 40,000 games, while DMC needed about 270,000. Cloning gave PPO a head start of about 20,000 to 40,000 games and made no difference at the end. NFSP's sampled average policy, its preregistered output, loses clearly to SimpleAgent. An exploratory check, not preregistered, found that NFSP's best-response network scores about 0.51 to 0.56. So NFSP did learn to play, but its average policy lags behind its best response. NFSP aims for a strategy that cannot be exploited, so a score against a single opponent understates what it learned.
+PPO, clone then PPO and DMC all beat SimpleAgent clearly. PPO learned by far the fastest per game: both PPO learners passed 0.5 within about 40,000 games, while DMC needed about 270,000. Cloning gave PPO a head start of about 20,000 to 40,000 games and made no difference at the end. NFSP's sampled average policy, its preregistered output, loses clearly to SimpleAgent. An exploratory check, not preregistered, found that NFSP's best-response network, played greedily, scores between 0.51 and 0.56 on all three seeds. So NFSP did learn to play, but its average policy lags behind its best response. NFSP aims for a strategy that cannot be exploited, so a score against a single opponent understates what it learned.
 
 ## How confident this is
 
