@@ -52,6 +52,7 @@ Stage 1 done. Stage 2 done (one DQN seed; seeds 1-2 running for completeness). S
 - No Co-Authored-By trailer (task instruction). Push to origin refused (403): commits stay local.
 
 ## Time check
+03:48 UTC, run 16 (check only): 3 B evals alive (children 89301/91855/92048 of after_h2_s1..s3), eval_hard_stop alive (fires 06:10). No B json yet. Memory 3.6 GB available, load 3.0. findings.md and morning draft only lack B numbers. Next run: same check; from ~05:25 follow Next action 00.
 03:40 UTC, run 15: 3 B evals alive (elapsed 66/42/37 min). Launched eval_hard_stop (06:10). Added scripts/write_B_section.py (tested on a fake summary in runs/dev, deleted). findings.md: dqn_simple_s2 marked not run. Morning draft: amendments 1 to 4.
 03:31 UTC, run 14 end: findings.md Part B training paragraph written (best rows per seed, note that baseline curves are vs plain simple and not comparable); training_curves.png regenerated; morning draft notes amendment 4 and skipped dqn_simple_s2. Evals alive. Next run: write the rest of findings.md around B placeholders, then check evals.
 03:29 UTC, run 14: all 3 seeds cut at 20000 (02:24, 02:49, 02:53); B evals running since 02:25/02:49/02:54 (children of after_h2_s*). 20-deal timing probe at ~03:27 took 140 s (~5.5 s/deal incl. JIT) => evals ~3 h each, ETA ~05:25, ~05:50, ~05:55. Amendment 4 written: hard stop 06:10. Probe score not used anywhere.
