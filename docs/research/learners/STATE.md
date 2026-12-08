@@ -34,5 +34,6 @@ Every run: check runs/queue/log and the runs (tail runs/main_*/train_log.csv, ps
 
 ## Time check
 - Stage targets: Stage 1 by ~12:00 UTC; main runs start by 16:00 UTC; all runs finish by 05:00 UTC; DONE by 06:40 UTC.
+- 10:05 (run 2): queue, dqn_s1 (40k), nfsp_s1 (140k), ppo_s1 (20k) alive; RSS ~0.8 GB each for dqn/nfsp (buffers already full, so stable). Plan for run 2: wait for ppo_s1 and nfsp_s1, collect, commit.
 - 10:03: 1 of 15 runs done; queue on track (estimate all done ~20:00-01:00 UTC).
 - 09:17: Stages 1-2 done, main runs started (well ahead of 16:00).
