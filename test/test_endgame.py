@@ -2,23 +2,25 @@ import copy
 import random
 import unittest
 
-from engine.endgame import Solver, state_from_game
+from engine.endgame import Solver, moves, state_from_game
 from engine.fast_game_state import PHASE_PICKUP, FastGame
-from training.env import apply_action
+
+
+def legal_actions(g):
+    return [i for i in range(38) if g.legal_mask()[i]]
 
 
 def random_until_talon_empty(seed):
     rng = random.Random(seed)
     g = FastGame(seed=seed)
     while not g.state.done and g.state.deck:
-        legal = [i for i in range(38) if g.legal_mask()[i]]
-        apply_action(g, rng.choice(legal))
+        g.step(rng.choice(legal_actions(g)))
     return g, rng
 
 
 def engine_after(g, a):
     g2 = copy.deepcopy(g)
-    apply_action(g2, a)
+    g2.step(a)
     s = g2.state
     # solver auto-ends a pick-up bout when nothing more can be added
     if not s.done and s.phase == PHASE_PICKUP and not s.throwable():
@@ -32,12 +34,11 @@ class TestEndgameSolver(unittest.TestCase):
         for seed in range(150):
             g, rng = random_until_talon_empty(seed)
             while not g.state.done:
-                sv = Solver(g.state.trump_suit)
                 st = state_from_game(g.state)
-                moves = dict(sv.moves(st))
-                legal = {i for i in range(38) if g.legal_mask()[i]}
-                self.assertEqual(set(moves), legal, f"seed {seed}")
-                for a, (kind, x) in moves.items():
+                results = dict(moves(st, g.state.trump_suit))
+                legal = set(legal_actions(g))
+                self.assertEqual(set(results), legal, f"seed {seed}")
+                for a, (kind, x) in results.items():
                     g2 = engine_after(g, a)
                     if kind == "terminal":
                         self.assertTrue(g2.state.done)
@@ -47,7 +48,7 @@ class TestEndgameSolver(unittest.TestCase):
                         self.assertFalse(g2.state.done)
                         self.assertEqual(state_from_game(g2.state), x)
                     checked += 1
-                apply_action(g, rng.choice(sorted(legal)))
+                g.step(rng.choice(sorted(legal)))
         self.assertGreater(checked, 1000)
 
     def test_optimal_play_realises_value(self):
@@ -69,7 +70,7 @@ class TestEndgameSolver(unittest.TestCase):
                 except TimeoutError:
                     ok = False
                     break
-                apply_action(g, rng.choice(acts))
+                g.step(rng.choice(acts))
                 if g.state.phase == PHASE_PICKUP and not g.state.done and not g.state.throwable():
                     g.stop()
             if not ok:
@@ -96,6 +97,5 @@ class TestNumbaSolver(unittest.TestCase):
                 if v1 is not None:
                     self.assertEqual(FastSolver(g.state.trump_suit).value(st), v1)
                     n += 1
-                legal = [i for i in range(38) if g.legal_mask()[i]]
-                apply_action(g, rng.choice(legal))
+                g.step(rng.choice(legal_actions(g)))
         self.assertGreater(n, 100)

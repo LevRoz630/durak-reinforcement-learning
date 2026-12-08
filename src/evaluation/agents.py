@@ -1,16 +1,18 @@
-"""Baseline agents. Interface: agent.act(game, player) -> flat action index (0-37)."""
+"""Baseline agents. Interface: agent.reset(seed) before each game, then
+agent.act(game, player) -> flat action index (0-37)."""
 
 import numpy as np
 
-from engine.fast_game_state import RANK, SUIT, FastGame
-from engine.obs_encode import PICK_UP, STOP
+from engine.endgame import Solver, moves, state_from_game
+from engine.endgame_nb import FastSolver
+from engine.fast_game_state import PICK_UP, RANK, STOP, SUIT, FastGame
 
 
 class RandomAgent:
     name = "random"
 
     def __init__(self, seed: int = 0):
-        self.rng = np.random.default_rng(seed)
+        self.reset(seed)
 
     def reset(self, seed: int) -> None:
         self.rng = np.random.default_rng(seed)
@@ -43,45 +45,38 @@ class SimpleAgent:
 class EndgameSolverAgent:
     """Wraps a base agent; once the talon is empty, plays an optimal move from the exact
     endgame solver (ties broken by the base agent's preference, falling back to the base
-    agent if the solver exceeds its node budget)."""
+    agent if the solver exceeds its node budget; fallbacks are counted in `timeouts`).
+
+    fast=False: Python solver, budget per move, memo kept for the game.
+    fast=True: numba solver (engine/endgame_nb.py), budget per solved position."""
 
     def __init__(self, base, node_limit: int = 200_000, fast: bool = False):
         self.base = base
         self.node_limit = node_limit
-        self.name = f"{getattr(base, 'name', 'base')}+eg"
+        self.fast = fast
+        self.name = f"{base.name}+eg"
         self.solver = None
         self.timeouts = 0
-        self.fast = fast  # use the numba solver (engine/endgame_nb.py)
 
     def reset(self, seed: int) -> None:
         self.base.reset(seed)
         self.solver = None
 
     def act(self, game: FastGame, player: int) -> int:
-        from engine.endgame import Solver, state_from_game
-
         s = game.state
+        pref = self.base.act(game, player)
         if s.deck:
-            return self.base.act(game, player)
+            return pref
         if self.solver is None or self.solver.trump != s.trump_suit:
-            if self.fast:
-                from engine.endgame_nb import FastSolver
-
-                self.solver = FastSolver(s.trump_suit, self.node_limit)
-            else:
-                self.solver = Solver(s.trump_suit, self.node_limit)
+            self.solver = (FastSolver if self.fast else Solver)(s.trump_suit, self.node_limit)
         self.solver.nodes = 0
         st = state_from_game(s)
-        pref = self.base.act(game, player)
         try:
             v = self.solver.value(st)
-            sign = 1 if player == 0 else -1
-            moves = dict(self.solver.moves(st))
-            order = [pref] + [a for a in moves if a != pref]
-            for a in order:
-                kind, x = moves[a]
-                cv = x if kind == "terminal" else self.solver.value(x)
-                if cv * sign == v * sign:
+            results = dict(moves(st, s.trump_suit))
+            for a in [pref] + [a for a in results if a != pref]:
+                kind, x = results[a]
+                if (x if kind == "terminal" else self.solver.value(x)) == v:
                     return int(a)
         except TimeoutError:
             pass

@@ -13,7 +13,6 @@ import sys
 from engine.endgame import Solver, state_from_game
 from engine.fast_game_state import DRAW, FastGame
 from evaluation.evaluate import make_agent
-from training.env import apply_action
 
 a, b, n, out = sys.argv[1], sys.argv[2], int(sys.argv[3]), sys.argv[4]
 seed0 = int(sys.argv[5]) if len(sys.argv) > 5 else 0
@@ -42,6 +41,6 @@ with open(out, "w", newline="") as f:
                     value = "timeout"
                 nodes = sv.nodes
             p = g.state.current_player
-            apply_action(g, agents[p].act(g, p))
+            g.step(agents[p].act(g, p))
         win = "draw" if g.state.winner == DRAW else g.state.winner
         w.writerow([seed, fa, value, win, int(not solved), nodes, att, *sizes])

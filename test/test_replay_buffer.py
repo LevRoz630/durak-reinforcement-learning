@@ -26,7 +26,7 @@ class TestReplayBuffer(unittest.TestCase):
         for _ in range(20):
             buf.push(obs, 3, 0.0, obs, False)
         batch = buf.sample(8)
-        obs_b, act_b, rew_b, nobs_b, done_b = batch
+        obs_b, act_b, rew_b, nobs_b, done_b, mask_b = batch
         self.assertEqual(obs_b.shape, (8, 150))
         self.assertEqual(act_b.shape, (8,))
         self.assertEqual(rew_b.shape, (8,))

@@ -74,18 +74,11 @@ def oracle_actions(s, bout_start_def_size: int) -> set:
     return acts
 
 
-def apply(game: FastGame, act) -> None:
-    kind = act[0]
-    if kind == "attack":
-        game.attack(act[1])
-    elif kind == "throw_in":
-        game.throw_in(act[1])
-    elif kind == "defend":
-        game.defend(act[1], act[2])
-    elif kind == "stop":
-        game.stop()
-    else:
-        game.pick_up()
+def apply(game, act, card=lambda c: c) -> None:
+    """Apply a tuple action from get_legal_actions: call the method of that name with
+    the tuple's cards (-1 is a placeholder). `card` converts card ids for other engines."""
+    kind, *cards = act
+    getattr(game, kind)(*(card(c) for c in cards if c != -1))
 
 
 def fuzz_game(seed: int) -> tuple[int, int]:

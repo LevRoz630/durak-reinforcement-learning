@@ -42,6 +42,7 @@ class TestDQNAgent(unittest.TestCase):
             np.zeros(8, dtype=np.float32),
             np.zeros((8, 229), dtype=np.float32),
             np.zeros(8, dtype=np.float32),
+            np.ones((8, 38), dtype=bool),
         )
         loss = agent.update(batch)
         self.assertIsInstance(loss, float)

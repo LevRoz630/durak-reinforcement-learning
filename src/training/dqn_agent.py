@@ -2,7 +2,8 @@ import numpy as np
 import torch
 import torch.nn as nn
 
-from engine.obs_encode import ACTION_DIM, OBS_DIM, encode_observation
+from engine.fast_game_state import ACTION_DIM
+from engine.obs_encode import OBS_DIM, encode_observation
 
 
 class QNetwork(nn.Module):
@@ -22,6 +23,14 @@ class QNetwork(nn.Module):
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         return self.net(x)
+
+
+def greedy_action(net: QNetwork, obs: np.ndarray, mask: np.ndarray) -> int:
+    """Legal action with the highest Q-value."""
+    with torch.no_grad():
+        q = net(torch.from_numpy(obs).unsqueeze(0)).squeeze(0).numpy()
+    q[~mask] = -np.inf
+    return int(np.argmax(q))
 
 
 class DQNAgent:
@@ -49,24 +58,12 @@ class DQNAgent:
         """Epsilon-greedy action selection with illegal action masking."""
         if self.rng.random() < epsilon:
             return int(self.rng.choice(np.flatnonzero(mask)))
-        with torch.no_grad():
-            q = self.q_online(torch.from_numpy(obs).unsqueeze(0)).squeeze(0).numpy()
-        q[~mask] = -np.inf
-        return int(np.argmax(q))
+        return greedy_action(self.q_online, obs, mask)
 
     def update(self, batch: tuple) -> float:
-        """One gradient step. batch = (obs, act, rew, next_obs, done[, next_mask])."""
-        if len(batch) == 6:
-            obs, actions, rewards, next_obs, dones, next_mask = batch
-        else:
-            obs, actions, rewards, next_obs, dones = batch
-            next_mask = np.ones((len(actions), self.q_online.net[-1].out_features), dtype=bool)
-        obs_t = torch.from_numpy(obs)
-        act_t = torch.from_numpy(actions)
-        rew_t = torch.from_numpy(rewards)
-        nobs_t = torch.from_numpy(next_obs)
-        done_t = torch.from_numpy(dones)
-        nmask_t = torch.from_numpy(next_mask)
+        """One gradient step on a ReplayBuffer.sample() batch
+        (obs, actions, rewards, next_obs, dones, next_masks)."""
+        obs_t, act_t, rew_t, nobs_t, done_t, nmask_t = (torch.from_numpy(x) for x in batch)
 
         q_vals = self.q_online(obs_t).gather(1, act_t.unsqueeze(1)).squeeze(1)
         with torch.no_grad():
@@ -107,9 +104,4 @@ class GreedyDQNPolicy:
         pass
 
     def act(self, game, player: int) -> int:
-        obs = encode_observation(game.state, player)
-        mask = game.legal_mask()
-        with torch.no_grad():
-            q = self.net(torch.from_numpy(obs).unsqueeze(0)).squeeze(0).numpy()
-        q[~mask] = -np.inf
-        return int(np.argmax(q))
+        return greedy_action(self.net, encode_observation(game.state, player), game.legal_mask())

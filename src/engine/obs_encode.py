@@ -17,7 +17,7 @@ Observation vector layout (OBS_DIM = 229 float32):
     [227]     attack cards still allowed this bout / 6
     [228]     1 if a defence has succeeded already this game
 
-Action space (38 integers):
+The action space (38 flat indices) is defined in engine/fast_game_state.py:
     0-35   play card with that card id (lead / throw in / add after pick-up / beat)
     36     stop (end bout after a defence, or finish adding cards after a pick-up)
     37     pick up
@@ -28,9 +28,6 @@ import numpy as np
 from engine.fast_game_state import FastGameState
 
 OBS_DIM = 229
-ACTION_DIM = 38
-STOP = 36
-PICK_UP = 37
 
 
 def _unpack(mask: int) -> np.ndarray:

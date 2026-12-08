@@ -13,7 +13,6 @@ class TestTrainSmoke(unittest.TestCase):
             target_update_freq=50,
             epsilon_start=1.0,
             epsilon_end=0.1,
-            epsilon_decay=0.99,
         )
         self.assertIn("episodes", stats)
         self.assertEqual(stats["episodes"], 5)

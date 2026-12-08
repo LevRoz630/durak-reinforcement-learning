@@ -20,6 +20,8 @@ import sys
 from collections import Counter
 
 from engine.fast_game_state import PHASE_PICKUP, FastGame
+from engine.fuzz import apply
+from engine.legacy.card import Card, Rank, Suit
 from engine.legacy.game import Game
 
 
@@ -39,37 +41,8 @@ def legacy_actions(game: Game) -> set:
     return out
 
 
-def apply_legacy(game: Game, act) -> None:
-    from engine.legacy.card import Card, Rank, Suit
-
-    def card(c):
-        return Card(Suit(c // 9), Rank(c % 9 + 6))
-
-    kind = act[0]
-    if kind == "attack":
-        game.attack(card(act[1]))
-    elif kind == "throw_in":
-        game.throw_in(card(act[1]))
-    elif kind == "defend":
-        game.defend(card(act[1]), card(act[2]))
-    elif kind == "stop":
-        game.stop()
-    else:
-        game.pick_up()
-
-
-def apply_new(game: FastGame, act) -> None:
-    kind = act[0]
-    if kind == "attack":
-        game.attack(act[1])
-    elif kind == "throw_in":
-        game.throw_in(act[1])
-    elif kind == "defend":
-        game.defend(act[1], act[2])
-    elif kind == "stop":
-        game.stop()
-    else:
-        game.pick_up()
+def legacy_card(c: int) -> Card:
+    return Card(Suit(c // 9), Rank(c % 9 + 6))
 
 
 def same_state(old: Game, new: FastGame) -> bool:
@@ -113,8 +86,8 @@ def compare_game(seed: int) -> tuple[str, int]:
                 return "cap", steps
             return f"mismatch:actions {sorted(lo ^ nw)}", steps
         act = rng.choice(sorted(lo))
-        apply_legacy(old, act)
-        apply_new(new, act)
+        apply(old, act, legacy_card)
+        apply(new, act)
         if new.state.phase == PHASE_PICKUP and not new.state.done:
             new.stop()  # bridge: attacker adds nothing, as in the legacy rules
         steps += 1

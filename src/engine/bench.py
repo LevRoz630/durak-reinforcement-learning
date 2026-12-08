@@ -8,7 +8,6 @@ import numpy as np
 
 from engine.fast_game_state import FastGame
 from engine.obs_encode import encode_observation
-from training.env import apply_action
 
 
 def bench(n: int, with_obs: bool) -> float:
@@ -20,7 +19,7 @@ def bench(n: int, with_obs: bool) -> float:
             if with_obs:
                 encode_observation(g.state, g.state.current_player)
             legal = np.flatnonzero(g.legal_mask())
-            apply_action(g, int(legal[rng.integers(len(legal))]))
+            g.step(int(legal[rng.integers(len(legal))]))
     return n / (time.perf_counter() - t0)
 
 

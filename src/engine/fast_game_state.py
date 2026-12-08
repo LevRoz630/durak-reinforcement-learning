@@ -36,6 +36,10 @@ PHASE_DEFEND = 1  # defender to beat the uncovered card or pick up
 PHASE_PICKUP = 2  # defender has chosen to pick up; attacker may add cards, then stop
 NO_WINNER = -1
 DRAW = 2
+# Flat action space: 0-35 play that card id, 36 stop, 37 pick up.
+ACTION_DIM = 38
+STOP = 36
+PICK_UP = 37
 
 # Precomputed tables (pure Python lookups are faster than njit calls from Python).
 RANK = [card_rank(c) for c in range(NUM_CARDS)]
@@ -62,8 +66,13 @@ def bits(mask: int) -> list[int]:
     return out
 
 
-def popcount(mask: int) -> int:
-    return mask.bit_count()
+def rank_cover(mask: int) -> int:
+    """Bitmask of all cards whose rank appears in mask."""
+    out = 0
+    for rank_mask in RANK_MASK:
+        if mask & rank_mask:
+            out |= rank_mask
+    return out
 
 
 class FastGameState:
@@ -81,9 +90,9 @@ class FastGameState:
         self.trump_card = deck[0]
         self.trump_suit = SUIT[deck[0]]
 
-        self.hands = [0] * num_players
+        self.hands = [0, 0]
         pos = NUM_CARDS - 1
-        for player in range(num_players):
+        for player in range(2):
             for _ in range(HAND_SIZE):
                 self.hands[player] |= 1 << deck[pos]
                 pos -= 1
@@ -91,27 +100,26 @@ class FastGameState:
 
         lowest_rank = 999
         attacker = -1
-        for player in range(num_players):
+        for player in range(2):
             for cid in bits(self.hands[player]):
                 if SUIT[cid] == self.trump_suit and RANK[cid] < lowest_rank:
                     lowest_rank = RANK[cid]
                     attacker = player
         if attacker == -1:
-            attacker = rng.randint(0, num_players - 1)
+            attacker = rng.randint(0, 1)
 
-        self.num_players = num_players
         self.attacker_id = attacker
-        self.defender_id = (attacker + 1) % num_players
+        self.defender_id = 1 - attacker
         self.phase = PHASE_ATTACK
         self.table_atk = 0
         self.table_def = 0
         self.table_def_for = [-1] * NUM_CARDS
         self.discard = 0
-        self.known = [0] * num_players
+        self.known = [0, 0]
         self.first_defense_completed = 0
-        self.bout_cap = min(MAX_BOUT_CARDS, popcount(self.hands[self.defender_id]))
+        # Max attack cards allowed on the table this bout (fixed at bout start).
+        self.bout_cap = min(MAX_BOUT_CARDS, self.hands[self.defender_id].bit_count())
         self.winner = NO_WINNER
-        self.num_bouts = 0
 
     @property
     def done(self) -> bool:
@@ -130,29 +138,11 @@ class FastGameState:
                 result |= 1 << cid
         return result
 
-    @property
-    def table_ranks(self) -> int:
-        """Rank bitmask: bit (rank-6) set if that rank is on the table."""
-        rank_bits = 0
-        for cid in bits(self.table_atk | self.table_def):
-            rank_bits |= 1 << (RANK[cid] - 6)
-        return rank_bits
-
-    @property
-    def throw_in_limit(self) -> int:
-        """Max attack cards allowed on the table this bout (fixed at bout start)."""
-        return self.bout_cap
-
     def throwable(self) -> int:
         """Bitmask of attacker cards that may be thrown in now (ignores phase)."""
-        if popcount(self.table_atk) >= self.bout_cap:
+        if self.table_atk.bit_count() >= self.bout_cap:
             return 0
-        on_table = self.table_atk | self.table_def
-        allowed = 0
-        for r in range(9):
-            if on_table & RANK_MASK[r]:
-                allowed |= RANK_MASK[r]
-        return self.hands[self.attacker_id] & allowed
+        return self.hands[self.attacker_id] & rank_cover(self.table_atk | self.table_def)
 
 
 class FastGame:
@@ -182,8 +172,8 @@ class FastGame:
         return legal
 
     def legal_mask(self) -> np.ndarray:
-        """bool[38] mask over flat actions: 0-35 card, 36 stop, 37 pick up."""
-        mask = np.zeros(38, dtype=np.bool_)
+        """bool[ACTION_DIM] mask over flat actions: 0-35 card, 36 stop, 37 pick up."""
+        mask = np.zeros(ACTION_DIM, dtype=np.bool_)
         s = self.state
         if s.done:
             return mask
@@ -193,17 +183,32 @@ class FastGame:
                 beat |= BEATERS[s.trump_suit][atk]
             for c in bits(s.hands[s.defender_id] & beat):
                 mask[c] = True
-            mask[37] = True
+            mask[PICK_UP] = True
         elif not s.table_atk:
             for c in bits(s.hands[s.attacker_id]):
                 mask[c] = True
         else:
             for c in bits(s.throwable()):
                 mask[c] = True
-            mask[36] = True
+            mask[STOP] = True
         return mask
 
     # ------------------------------------------------------------------ actions
+    def step(self, action: int) -> None:
+        """Apply a flat action index (see legal_mask)."""
+        s = self.state
+        if action == PICK_UP:
+            self.pick_up()
+        elif action == STOP:
+            self.stop()
+        elif s.phase == PHASE_DEFEND:
+            # One card at a time: exactly one uncovered attack card in DEFEND phase.
+            self.defend(s.uncovered_atk.bit_length() - 1, action)
+        elif s.table_atk:
+            self.throw_in(action)
+        else:
+            self.attack(action)
+
     def _play_attack_card(self, cid: int) -> None:
         s = self.state
         if not (s.hands[s.attacker_id] >> cid) & 1:
@@ -230,9 +235,9 @@ class FastGame:
         if not s.table_atk:
             raise ValueError("Table empty: use attack.")
         if not (s.throwable() >> cid) & 1:
-            if not (s.table_ranks >> (RANK[cid] - 6)) & 1:
+            if not (s.table_atk | s.table_def) & RANK_MASK[RANK[cid] - 6]:
                 raise ValueError("Card rank must match a rank on the table.")
-            if popcount(s.table_atk) >= s.bout_cap:
+            if s.table_atk.bit_count() >= s.bout_cap:
                 raise ValueError("Throw-in limit reached.")
             raise ValueError(f"Card {cid} not in attacker's hand.")
         self._play_attack_card(cid)
@@ -295,7 +300,6 @@ class FastGame:
         s.table_def = 0
         s.table_def_for = [-1] * NUM_CARDS
         s.phase = PHASE_ATTACK
-        s.num_bouts += 1
 
         self._draw_phase()
 
@@ -314,13 +318,13 @@ class FastGame:
 
         if defended:
             s.attacker_id, s.defender_id = s.defender_id, s.attacker_id
-        s.bout_cap = min(MAX_BOUT_CARDS, popcount(s.hands[s.defender_id]))
+        s.bout_cap = min(MAX_BOUT_CARDS, s.hands[s.defender_id].bit_count())
 
     def _draw_phase(self) -> None:
         """Draw up to HAND_SIZE: attacker first, then defender."""
         s = self.state
         for player in (s.attacker_id, s.defender_id):
-            while s.deck and popcount(s.hands[player]) < HAND_SIZE:
+            while s.deck and s.hands[player].bit_count() < HAND_SIZE:
                 c = s.deck.pop()
                 s.hands[player] |= 1 << c
                 if c == s.trump_card:

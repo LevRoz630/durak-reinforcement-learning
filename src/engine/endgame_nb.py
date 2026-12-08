@@ -2,6 +2,11 @@
 memoised minimax over {-1, 0, +1} for player 0, cut-off when the mover finds a win,
 same move ordering). Checked against the Python solver in test/test_endgame.py.
 
+Both solvers are kept on purpose. The Python one is the readable reference, provides
+the move generator, and produced the committed A1/A2 results; this one produced Part B.
+Their node counts differ (different memo), so swapping one for the other changes which
+positions run over budget.
+
 Memo: a fixed-size replacement hash table in a numpy array, one per trump suit, shared
 across positions (keys do not include the trump). ~13x faster than the Python solver
 after a one-time JIT compile of ~30 s per process. `cache=True` is not used: it
@@ -11,20 +16,12 @@ segfaulted with this recursive function.
 import numpy as np
 from numba import njit
 
+from engine.endgame import ORDER
 from engine.fast_game_state import BEATERS, RANK_MASK
 
 _BEATERS = np.array(BEATERS, dtype=np.int64)  # [trump][atk]
 _RANK_MASK = np.array(RANK_MASK, dtype=np.int64)
-
-
-def _orders():
-    out = np.zeros((4, 36), dtype=np.int64)
-    for t in range(4):
-        out[t] = sorted(range(36), key=lambda c: ((c // 9) == t, c % 9, c))
-    return out
-
-
-_ORDER = _orders()
+_ORDER = np.array(ORDER, dtype=np.int64)  # [trump][i]
 
 
 @njit
@@ -196,36 +193,24 @@ def _value(h0, h1, atk, dfn, phase, att, cap, open_card, beaters, rank_mask, ord
     return best
 
 
-def new_memo():
-    m = np.zeros((5, 1 << TABLE_BITS), dtype=np.int64)
-    m[4, :] = _EMPTY
-    return m
-
-
 class FastSolver:
-    """Drop-in replacement for engine.endgame.Solver.value (same state tuples)."""
+    """Drop-in replacement for engine.endgame.Solver.value (same state tuples), except
+    that the node budget applies to each value() call separately."""
 
     def __init__(self, trump: int, node_limit: int = 20_000_000):
         self.trump = trump
         self.node_limit = node_limit
         if trump not in _TABLES:
-            _TABLES[trump] = new_memo()
+            _TABLES[trump] = np.zeros((5, 1 << TABLE_BITS), dtype=np.int64)
+            _TABLES[trump][4, :] = _EMPTY
         self.memo = _TABLES[trump]
-        self.counter = np.zeros(1, dtype=np.int64)
         self.nodes = 0
 
-    def moves(self, s):
-        from engine.endgame import Solver
-
-        if not hasattr(self, "_py"):
-            self._py = Solver(self.trump)
-        return self._py.moves(s)
-
     def value(self, s) -> int:
-        self.counter[0] = 0
+        counter = np.zeros(1, dtype=np.int64)
         v = _value(*[int(x) for x in s], _BEATERS[self.trump], _RANK_MASK, _ORDER[self.trump],
-                   self.memo, self.counter, self.node_limit)
-        self.nodes = int(self.counter[0])
+                   self.memo, counter, self.node_limit)
+        self.nodes = int(counter[0])
         if v == -9:
             raise TimeoutError("node limit")
         return int(v)

@@ -16,42 +16,36 @@ import sys
 import numpy as np
 
 from engine.fast_game_state import DRAW, FastGame
-from evaluation.agents import RandomAgent, SimpleAgent
-from training.env import apply_action
+from evaluation.agents import EndgameSolverAgent, RandomAgent, SimpleAgent
 
 
 def make_agent(spec: str):
     if spec.endswith("+egfast"):
-        from evaluation.agents import EndgameSolverAgent
-
         return EndgameSolverAgent(make_agent(spec[:-7]), node_limit=2_000_000, fast=True)
     if spec.endswith("+eg"):
-        from evaluation.agents import EndgameSolverAgent
-
         return EndgameSolverAgent(make_agent(spec[:-3]))
     if spec == "random":
         return RandomAgent()
     if spec == "simple":
         return SimpleAgent()
     if spec.startswith("dqn:"):
-        from training.dqn_agent import GreedyDQNPolicy
+        from training.dqn_agent import GreedyDQNPolicy  # imports torch, only when needed
 
         return GreedyDQNPolicy.load(spec[4:])
     raise ValueError(spec)
 
 
-def play(game_seed: int, agents: list, agent_seed: int, info: dict | None = None) -> int:
-    """Play one game; agents[p] plays seat p. Returns winner (0, 1 or DRAW).
-    If info is given, info['first_attacker'] is set."""
+def play(game_seed: int, agents: list, agent_seed: int) -> tuple[int, int]:
+    """Play one game; agents[p] plays seat p. Returns (winner, first attacker); the
+    winner is 0, 1 or DRAW."""
     g = FastGame(seed=game_seed)
-    if info is not None:
-        info["first_attacker"] = g.state.attacker_id
+    first_attacker = g.state.attacker_id
     for i, a in enumerate(agents):
         a.reset(agent_seed * 2 + i)
     while not g.state.done:
         p = g.state.current_player
-        apply_action(g, agents[p].act(g, p))
-    return g.state.winner
+        g.step(agents[p].act(g, p))
+    return g.state.winner, first_attacker
 
 
 def evaluate(a, b, n_deals: int, seed0: int = 0) -> dict:
@@ -64,9 +58,8 @@ def evaluate(a, b, n_deals: int, seed0: int = 0) -> dict:
         s = 0.0
         for a_seat in (0, 1):
             agents = [a, b] if a_seat == 0 else [b, a]
-            info: dict = {}
-            w = play(seed, agents, seed * 2 + a_seat, info)
-            fa_wins += w == info["first_attacker"]
+            w, first_attacker = play(seed, agents, seed * 2 + a_seat)
+            fa_wins += w == first_attacker
             fa_draws += w == DRAW
             if w == DRAW:
                 draws += 1

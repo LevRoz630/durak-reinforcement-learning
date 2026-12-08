@@ -1,10 +1,15 @@
 import numpy as np
 
+from engine.fast_game_state import ACTION_DIM
+from engine.obs_encode import OBS_DIM
+
 
 class ReplayBuffer:
-    """Circular replay buffer of (obs, action, reward, next_obs, done, next_mask)."""
+    """Circular replay buffer of (obs, action, reward, next_obs, done, next_mask).
+    next_mask is the legal-action mask in next_obs (all legal if not given)."""
 
-    def __init__(self, capacity: int, obs_dim: int = 229, action_dim: int = 38, seed: int = 0):
+    def __init__(self, capacity: int, obs_dim: int = OBS_DIM, action_dim: int = ACTION_DIM,
+                 seed: int = 0):
         self.capacity = capacity
         self._pos = 0
         self._size = 0
@@ -27,18 +32,11 @@ class ReplayBuffer:
         self._pos = (self._pos + 1) % self.capacity
         self._size = min(self._size + 1, self.capacity)
 
-    def _idx(self, batch_size: int) -> np.ndarray:
+    def sample(self, batch_size: int) -> tuple:
+        """Uniform batch (obs, actions, rewards, next_obs, dones, next_masks)."""
         if batch_size > self._size:
             raise ValueError(f"Not enough data: have {self._size}, need {batch_size}")
-        return self.rng.integers(0, self._size, size=batch_size)
-
-    def sample(self, batch_size: int):
-        idx = self._idx(batch_size)
-        return (self.obs[idx], self.actions[idx], self.rewards[idx],
-                self.next_obs[idx], self.dones[idx])
-
-    def sample_with_mask(self, batch_size: int):
-        idx = self._idx(batch_size)
+        idx = self.rng.integers(0, self._size, size=batch_size)
         return (self.obs[idx], self.actions[idx], self.rewards[idx],
                 self.next_obs[idx], self.dones[idx], self.next_masks[idx])
 

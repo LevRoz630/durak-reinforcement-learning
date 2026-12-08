@@ -15,20 +15,55 @@ import time
 import numpy as np
 import torch
 
-from engine.fast_game_state import DRAW, FastGame
 from engine.endgame import state_from_game
 from engine.endgame_nb import FastSolver
+from engine.fast_game_state import ACTION_DIM, DRAW, FastGame
+from engine.obs_encode import encode_observation
 from evaluation.agents import EndgameSolverAgent, RandomAgent, SimpleAgent
-from evaluation.evaluate import evaluate
+from evaluation.evaluate import evaluate, make_agent
 from training.dqn_agent import DQNAgent, GreedyDQNPolicy
-from training.env import apply_action, get_obs
 from training.replay_buffer import ReplayBuffer
 
+# --opponent name -> evaluation.evaluate.make_agent spec. Note that the training
+# opponent "simple+eg" uses the numba solver with a 2M-node budget ("simple+egfast").
+OPPONENTS = {"random": "random", "simple": "simple", "simple+eg": "simple+egfast"}
 
-def _reward(winner: int, me: int) -> float:
-    if winner == DRAW:
+
+def episode_reward(game: FastGame, me: int, endgame: str, eg_node_limit: int, stats: dict) -> float | None:
+    """Reward for player `me` if the episode is over, else None.
+
+    endgame == "none": the episode ends with the game (win +1, draw 0, loss -1).
+    endgame == "solver": the episode ends when the talon is exhausted and the reward is
+    the exact endgame value from the numba solver (engine/endgame_nb.py); if the solver
+    exceeds its node budget the game is played out by SimpleAgent on both sides
+    (counted in stats["eg_timeouts"])."""
+    s = game.state
+    if not s.done:
+        if endgame != "solver" or s.deck:
+            return None
+        try:
+            v = FastSolver(s.trump_suit, eg_node_limit).value(state_from_game(s))
+            return float(v if me == 0 else -v)
+        except TimeoutError:
+            stats["eg_timeouts"] += 1
+            simple = SimpleAgent()
+            while not s.done:
+                game.step(simple.act(game, s.current_player))
+    if s.winner == DRAW:
         return 0.0
-    return 1.0 if winner == me else -1.0
+    return 1.0 if s.winner == me else -1.0
+
+
+def in_training_eval(agent: DQNAgent, endgame: str, eval_deals: int) -> tuple[dict, dict]:
+    """Greedy policy against simple (both with the numba solver if endgame == "solver")
+    and against random. Deals use seeds >= 10^6, disjoint from final-eval seeds (0..)."""
+    pol, reference = GreedyDQNPolicy(agent.q_online), "simple"
+    if endgame == "solver":
+        pol, reference = EndgameSolverAgent(pol, node_limit=2_000_000, fast=True), "simple+egfast"
+    ev_simple = evaluate(pol, make_agent(reference), eval_deals, seed0=10**6)
+    ev_random = evaluate(pol, RandomAgent(), eval_deals, seed0=10**6)
+    agent.q_online.train()
+    return ev_simple, ev_random
 
 
 def train(
@@ -52,37 +87,30 @@ def train(
     eval_deals: int = 200,
     self_refresh: int = 1_000,
     out: str | None = None,
-    # "none": play to the end. "solver": the episode ends when the talon is exhausted and
-    # the reward is the exact endgame value (src/engine/endgame.py); if the solver
-    # exceeds its node budget the game is played out by SimpleAgent on both sides
-    # (counted in eg_timeouts). Uses the numba solver (engine/endgame_nb.py).
-    endgame: str = "none",
+    endgame: str = "none",  # "none" or "solver", see episode_reward
     eg_node_limit: int = 2_000_000,
-    # legacy keyword kept for old callers/tests
-    epsilon_decay: float | None = None,
 ) -> dict:
     torch.set_num_threads(1)
     rng = np.random.default_rng(seed)
     agent = DQNAgent(lr=lr, hidden_dim=hidden_dim, seed=seed)
     buf = ReplayBuffer(capacity=buffer_capacity, seed=seed)
 
-    if opponent == "random":
-        opp = RandomAgent(seed + 12345)
-    elif opponent == "simple":
-        opp = SimpleAgent()
-    elif opponent == "simple+eg":
-        opp = EndgameSolverAgent(SimpleAgent(), node_limit=2_000_000, fast=True)
-    elif opponent == "self":
-        opp = GreedyDQNPolicy(copy.deepcopy(agent.q_online))
+    def frozen_self():
+        return GreedyDQNPolicy(copy.deepcopy(agent.q_online))
+
+    if opponent == "self":
+        opp = frozen_self()
+    elif opponent in OPPONENTS:
+        opp = make_agent(OPPONENTS[opponent])
     else:
         raise ValueError(opponent)
 
     log_rows = []
-    writer = None
+    log_file = writer = None
     if out:
         os.makedirs(out, exist_ok=True)
-        f = open(os.path.join(out, "train_log.csv"), "w", newline="")
-        writer = csv.writer(f)
+        log_file = open(os.path.join(out, "train_log.csv"), "w", newline="")
+        writer = csv.writer(log_file)
         writer.writerow(["episode", "steps", "epsilon", "score_vs_simple", "ci_lo", "ci_hi",
                          "score_vs_random", "seconds"])
     t0 = time.time()
@@ -95,78 +123,50 @@ def train(
         epsilon = max(epsilon_end, epsilon_start - (epsilon_start - epsilon_end) * episode / eps_episodes)
         game = FastGame(seed=int(rng.integers(2**31)))
         me = int(rng.integers(2))
-        if hasattr(opp, "reset"):
-            opp.reset(int(rng.integers(2**31)))
+        opp.reset(int(rng.integers(2**31)))
 
-        result = {}
+        def opponent_moves() -> float | None:
+            """Let the opponent play until it is the agent's turn or the episode ends.
+            Returns the episode reward if it ended, else None."""
+            while True:
+                reward = episode_reward(game, me, endgame, eg_node_limit, stats)
+                if reward is not None or game.state.current_player == me:
+                    return reward
+                game.step(opp.act(game, game.state.current_player))
 
-        def finished() -> bool:
-            if game.state.done:
-                result["r"] = _reward(game.state.winner, me)
-                return True
-            if endgame == "solver" and not game.state.deck:
-                sv = FastSolver(game.state.trump_suit, eg_node_limit)
-                try:
-                    v = sv.value(state_from_game(game.state))
-                    result["r"] = float(v if me == 0 else -v)
-                except TimeoutError:
-                    simple = SimpleAgent()
-                    while not game.state.done:
-                        apply_action(game, simple.act(game, game.state.current_player))
-                    result["r"] = _reward(game.state.winner, me)
-                    stats["eg_timeouts"] += 1
-                return True
-            return False
-
-        def opp_until_my_turn():
-            while not finished() and game.state.current_player != me:
-                p = game.state.current_player
-                apply_action(game, opp.act(game, p))
-
-        opp_until_my_turn()
-        if "r" in result:
-            continue
-        obs, mask = get_obs(game.state, me), game.legal_mask()
-        while True:
+        # The agent always gets to move before the talon can run out, so the episode
+        # cannot end here.
+        opponent_moves()
+        obs, mask = encode_observation(game.state, me), game.legal_mask()
+        done = False
+        while not done:
             action = agent.select_action(obs, mask, epsilon)
-            apply_action(game, action)
-            opp_until_my_turn()
-            done = "r" in result
-            next_obs = get_obs(game.state, me)
-            next_mask = game.legal_mask() if not done else np.zeros(38, dtype=bool)
-            reward = result["r"] if done else 0.0
-            buf.push(obs, action, reward, next_obs, done, next_mask)
+            game.step(action)
+            reward = opponent_moves()
+            done = reward is not None
+            next_obs = encode_observation(game.state, me)
+            next_mask = np.zeros(ACTION_DIM, dtype=bool) if done else game.legal_mask()
+            buf.push(obs, action, reward if done else 0.0, next_obs, done, next_mask)
             obs, mask = next_obs, next_mask
             step += 1
             # Wait for learning_starts transitions before training: DQN is unstable when
             # the replay buffer is small (correlated samples, poor targets).
             if len(buf) >= learning_starts and step % train_freq == 0:
-                agent.update(buf.sample_with_mask(batch_size))
+                agent.update(buf.sample(batch_size))
             if step % target_update_freq == 0:
                 agent.sync_target()
-            if done:
-                break
 
         if opponent == "self" and (episode + 1) % self_refresh == 0:
-            opp = GreedyDQNPolicy(copy.deepcopy(agent.q_online))
+            opp = frozen_self()
 
         if eval_every and ((episode + 1) % eval_every == 0 or episode + 1 == num_episodes):
-            pol = GreedyDQNPolicy(agent.q_online)
-            # evaluation deals use seeds >= 10^6, disjoint from final-eval seeds (0..)
-            if endgame == "solver":
-                pol = EndgameSolverAgent(pol, node_limit=2_000_000, fast=True)
-                ev_s = evaluate(pol, EndgameSolverAgent(SimpleAgent(), node_limit=2_000_000, fast=True),
-                                eval_deals, seed0=10**6)
-            else:
-                ev_s = evaluate(pol, SimpleAgent(), eval_deals, seed0=10**6)
-            ev_r = evaluate(pol, RandomAgent(), eval_deals, seed0=10**6)
-            agent.q_online.train()
+            ev_s, ev_r = in_training_eval(agent, endgame, eval_deals)
             row = [episode + 1, step, round(epsilon, 4), ev_s["score"], ev_s["score_ci95"][0],
                    ev_s["score_ci95"][1], ev_r["score"], round(time.time() - t0, 1)]
             log_rows.append(row)
-            if writer:
+            if out:
                 writer.writerow(row)
-                f.flush()
+                log_file.flush()
                 agent.save(os.path.join(out, "last.pt"))
                 if ev_s["score"] > best:
                     best = ev_s["score"]
@@ -174,8 +174,7 @@ def train(
 
     if out:
         agent.save(os.path.join(out, "last.pt"))
-        if writer:
-            f.close()
+        log_file.close()
     return {"episodes": num_episodes, "steps": step, "seconds": time.time() - t0, **stats,
             "evals": log_rows}
 
