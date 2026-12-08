@@ -1,0 +1,48 @@
+{
+ "checkpoint": "../runs/main_nfsp_s2/ckpt_40000.pt",
+ "games": 40000,
+ "deals": 1000,
+ "seed0": 2000000,
+ "average_sampled": {
+  "n_deals": 1000,
+  "n_games": 2000,
+  "seed0": 2000000,
+  "score": 0.127,
+  "score_ci95": [
+   0.11217921428232332,
+   0.1418207857176767
+  ],
+  "win_rate": 0.1235,
+  "draw_rate": 0.007,
+  "loss_rate": 0.8695,
+  "seconds": 1.578782558441162
+ },
+ "average_greedy": {
+  "n_deals": 1000,
+  "n_games": 2000,
+  "seed0": 2000000,
+  "score": 0.10125,
+  "score_ci95": [
+   0.08720317078800661,
+   0.1152968292119934
+  ],
+  "win_rate": 0.1,
+  "draw_rate": 0.0025,
+  "loss_rate": 0.8975,
+  "seconds": 1.076941967010498
+ },
+ "best_response_greedy": {
+  "n_deals": 1000,
+  "n_games": 2000,
+  "seed0": 2000000,
+  "score": 0.0695,
+  "score_ci95": [
+   0.05772680503347882,
+   0.08127319496652119
+  ],
+  "win_rate": 0.069,
+  "draw_rate": 0.001,
+  "loss_rate": 0.93,
+  "seconds": 1.0339338779449463
+ }
+}

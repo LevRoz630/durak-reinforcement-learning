@@ -1,0 +1,18 @@
+{
+ "n_deals": 2000,
+ "n_games": 4000,
+ "seed0": 0,
+ "score": 0.208,
+ "score_ci95": [
+  0.19520143717422916,
+  0.22079856282577082
+ ],
+ "win_rate": 0.2005,
+ "draw_rate": 0.015,
+ "loss_rate": 0.7845,
+ "learner": "nfsp",
+ "seed": 2,
+ "games_trained": 400000,
+ "budget": 400000,
+ "seconds": 3.178934335708618
+}
