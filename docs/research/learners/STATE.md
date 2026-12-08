@@ -43,6 +43,7 @@ If a run fails (queue log says failed): read its log, fix, record the decision, 
 - Stochastic policies (PPO, BC+PPO, NFSP average policy) are evaluated as they are, by sampling (fixed sampling seed per evaluation); DQN and DMC greedy.
 
 ## Time check
+- 18:30 (run 10): 10 of 15 done, all three jobs alive. dqn_s2 380k (curve 0.48; final eval ~18:55), nfsp_s3 260k (~19:10), dqn_s3 180k (0.40; ~13 g/s, so ~23:00-23:30). ppo/dmc/bcppo s3 start ~19:00-19:10, done by ~21:30. On track for 05:00.
 - 17:15 (run 10): 10 of 15 done. dqn_s2 300k (~19:00), dqn_s3 ~140k (~22:30), nfsp_s3 started 17:10 (~19:10); then ppo/dmc/bcppo s3 (~21:30). On track for 05:00.
 - 16:50 (run 9): 9 of 15 done. dqn_s1 360k at ~16:20 (~25 min per 20k, so final eval written ~17:10-17:15, after run 9 ends), dqn_s2 280k (~19:00), dqn_s3 ~60k. Interim collect committed. On track for 05:00.
 - 15:35 (run 9): 9 of 15 done. dqn_s1 320k (~14 g/s, done ~17:10), dqn_s2 220k (~18:45), dqn_s3 40k (~22:30). On track for 05:00.
