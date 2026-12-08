@@ -1,6 +1,8 @@
 # Overnight research state
 
 ## Stage
+FINISHED (run 18, ~05:20 UTC). Part B complete: H2 rejected (all 3 seeds CI < 0.5). findings.md final, MORNING-REPORT.md written, DONE created. No jobs running.
+
 Stage 1 done. Stage 2 done (one DQN seed; seeds 1-2 running for completeness). Stage 3 done (literature map + targeted search). Stage 4: H1 chosen as the gap; preregistration Part A committed; A1 DONE (H1a supported), A2 DONE (H1b supported). Stage 5 Part B (H2) preregistered (amendment 1, committed ~22:22 UTC); seeds 1, 2, 3 RUNNING.
 
 ## Done so far
@@ -28,6 +30,8 @@ Stage 1 done. Stage 2 done (one DQN seed; seeds 1-2 running for completeness). S
 - Finished: A1, A2, dqn_simple_s0/s1, fuzz, pilots (results committed).
 
 ## Next action
+None: night finished, DONE created. (Items below are historical.)
+
 00. (run 15, supersedes 0) findings.md and morning draft are complete except Part B numbers. Remaining recipe once B files exist (or after 06:10): `source .venv/bin/activate; python scripts/analyze_B.py results/main/B_summary.json; python scripts/write_B_section.py results/main/B_summary.json` -> paste output into findings.md Part B (replace the 'pending' bullet, retitle section from 'running' to result), add a 2-3 sentence interpretation (compare to A1 0.631 and training best rows; note best.pt selection bias), update hypotheses.md H2 status, `python scripts/make_figures.py`, fill MORNING-REPORT (Part B, confidence, unfinished: list any seed not evaluated, check runs/eval_hard_stop/log), git mv draft -> MORNING-REPORT.md, remove DRAFT from findings title, commit, touch docs/research/DONE, commit. Until ~05:25 iterations are check-only.
 0. (run 14 update, supersedes 1-3 timing below) B evals finish ~05:25-05:55, NOT ~03:40. Next iterations: (a) write findings.md fully NOW with Part B placeholders (method of B, training curves from results/main/h2_s*_train_log.csv via make_figures.py, limitations, next steps), and turn MORNING-REPORT-draft.md into a near-final version, so only B numbers need filling after 05:55; (b) check evals alive; (c) at 06:10 kill any eval still running (kill the python child of after_h2_s*, check cmdline contains B_h2_s) per amendment 4; (d) analyze_B.py, fill numbers, finish by 06:40. Do NOT launch dqn_simple_s2 (no free slot before 05:25; skip it, note as unfinished).
 1. Nothing to launch until ~03:05: all 3 slots are busy with h2_s1..s3; cutters and watchers are automatic. Each iteration: check `tail runs/h2_s*/train_log.csv`, `cat runs/cut_h2_s*/log runs/after_h2_s*/log`, and that pids are alive. If a training pid dies before 20000, its watcher evaluates best.pt anyway; note it and follow amendment-2 rule (cut all at largest common row).
@@ -52,6 +56,7 @@ Stage 1 done. Stage 2 done (one DQN seed; seeds 1-2 running for completeness). S
 - No Co-Authored-By trailer (task instruction). Push to origin refused (403): commits stay local.
 
 ## Time check
+05:20 UTC, run 18: B_h2_s2.json done 05:12 (0.2538 [0.2395, 0.2680]). analyze_B.py verdict: rejected, mean 0.239. Stopped eval_hard_stop (no evals left). findings.md, hypotheses.md H2, figures, MORNING-REPORT.md finished.
 05:05 UTC, run 18: s2 eval still alive (~2h20m elapsed). s1, s3 committed. If run 18 is killed before s2 ends, next run: wait for s2 (or 06:10 hard stop), then Next action 00.
 04:36 UTC, run 18: B_h2_s1.json DONE 04:25 (0.2353 [0.2215, 0.2490]; fallbacks 5429/4771), committed. s2 eval alive. Waiting for s2, then Next action 00.
 04:20 UTC, run 18: B_h2_s3.json DONE at 04:13 (score 0.2289 [0.2154, 0.2423] vs simple+egfast; fallbacks 3445/3128), committed. s1/s2 evals alive (elapsed 113/89 min). Waiting in this run for them, then Next action 00.
