@@ -53,6 +53,7 @@ If dqn_s3 fails: read runs/main_dqn_s3/log; rerun only if before ~23:00; otherwi
 - Stochastic policies (PPO, BC+PPO, NFSP average policy) are evaluated as they are, by sampling (fixed sampling seed per evaluation); DQN and DMC greedy.
 
 ## Time check
+- 22:12 (run 15): dqn_s3 at 380k, alive; waiting for final_eval.json (expected ~22:35-22:50), then finish per Next action.
 - 22:10 (run 14): dqn_s3 at 380k (curve 0.42; 320k-380k: 0.41, 0.44, 0.36, 0.42), final eval expected ~22:35-22:50. Interim collect committed; findings.md seed 3 curve sentence goes to 380k (pending: 400k point and final score).
 - 20:40 (run 14): 14 of 15 done; dqn_s3 at 300k (0.44, checkpoint ~20:30, ~24 min per 20k), final eval expected ~22:30-22:45, after run 14 ends (22:17). Interim collect committed; findings.md seed 3 curve sentence now goes to 300k (pending from 320k).
 - 20:25 (run 13): 14 of 15 done; dqn_s3 at 280k (0.41, checkpoint 20:06, ~24 min per 20k), final eval expected ~22:30-22:45, after run 13 ends. Interim collect committed; findings.md DQN seed 3 curve sentence now goes to 280k (pending from 300k). Nothing else to do until it finishes.
