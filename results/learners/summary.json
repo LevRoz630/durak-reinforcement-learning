@@ -2,31 +2,31 @@
  "dqn": {
   "seeds": {
    "1": {
-    "last_checkpoint_games": 280000,
+    "last_checkpoint_games": 300000,
     "finished": false,
     "games_to_0.3": 80000,
     "games_to_0.4": 140000,
     "games_to_0.5": 200000,
     "auc": null,
-    "games_per_second": 14.500859693824705
+    "games_per_second": 14.394357411894537
    },
    "2": {
-    "last_checkpoint_games": 200000,
+    "last_checkpoint_games": 220000,
     "finished": false,
     "games_to_0.3": 100000,
     "games_to_0.4": 180000,
     "games_to_0.5": null,
     "auc": null,
-    "games_per_second": 15.54726368159204
+    "games_per_second": 15.37730310062348
    },
    "3": {
-    "last_checkpoint_games": 2016,
+    "last_checkpoint_games": 20000,
     "finished": false,
     "games_to_0.3": null,
     "games_to_0.4": null,
     "games_to_0.5": null,
     "auc": null,
-    "games_per_second": 23.387470997679813
+    "games_per_second": 22.007042253521128
    }
   },
   "verdict": "no finished seed",
