@@ -54,3 +54,7 @@ No hyperparameter was tuned on the smoke tests; they were only used to check tha
 ### Amendment 1 (2026-12-08 09:20 UTC)
 
 Clerical only: the header says "Written about 09:30 UTC"; it was written between about 09:00 and 09:15 UTC and committed at 09:16:01 UTC (commit 58a8408), a few seconds before the first main run was launched. Nothing else changes.
+
+### Amendment 2 (2026-12-08 09:45 UTC)
+
+The first PPO seed-1 run crashed at about 180,000 games (09:35 UTC): when the number of decisions in an iteration left a final minibatch of a single sample, the per-minibatch advantage standard deviation was NaN, the weights became NaN and sampling failed. Fix (`src/training/ppo.py`): each epoch's shuffled decisions are now split into near-equal minibatches of at most 1,024 (`np.array_split`), so no minibatch is tiny. Nothing else changes; the hyperparameters are as preregistered. The crashed run is not used in any result; its partial curve is kept for the record in `results/learners/crashed/ppo_s1_first_attempt_train_log.csv`. PPO seed 1 is rerun from scratch with the fixed code; clone-then-PPO had not started yet, so all its runs use the fixed code. The rerun goes back into the queue ahead of the remaining seed-1 runs, so the rounds order holds.

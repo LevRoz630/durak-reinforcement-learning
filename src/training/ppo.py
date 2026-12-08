@@ -88,9 +88,11 @@ class PPO:
         N = len(acts)
         stats = {"pg_loss": [], "v_loss": [], "entropy": [], "approx_kl": [], "clipfrac": []}
         for _ in range(self.epochs):
-            perm = torch.from_numpy(self.rng.permutation(N))
-            for s in range(0, N, self.minibatch):
-                idx = perm[s:s + self.minibatch]
+            # Near-equal minibatches of at most `minibatch` (a leftover minibatch of one
+            # sample would make the advantage std NaN; amendment 2).
+            n_mb = -(-N // self.minibatch)
+            for idx in np.array_split(self.rng.permutation(N), n_mb):
+                idx = torch.from_numpy(idx)
                 out = self.net(obs[idx])
                 logits = masked_logits(out[:, :ACTION_DIM], masks[idx])
                 logp_all = torch.log_softmax(logits, 1)
