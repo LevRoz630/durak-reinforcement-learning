@@ -36,13 +36,13 @@
     "final_loss_rate": 0.455
    },
    "3": {
-    "last_checkpoint_games": 300000,
+    "last_checkpoint_games": 380000,
     "finished": false,
     "games_to_0.3": 100000,
     "games_to_0.4": 140000,
     "games_to_0.5": null,
     "auc": null,
-    "games_per_second": 15.045210858630183
+    "games_per_second": 14.742052869656977
    }
   },
   "verdict": "not decided",
