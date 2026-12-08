@@ -49,6 +49,7 @@ Stage 1 done. Stage 2 done (one DQN seed; seeds 1-2 running for completeness). S
 - No Co-Authored-By trailer (task instruction). Push to origin refused (403): commits stay local.
 
 ## Time check
+03:31 UTC, run 14 end: findings.md Part B training paragraph written (best rows per seed, note that baseline curves are vs plain simple and not comparable); training_curves.png regenerated; morning draft notes amendment 4 and skipped dqn_simple_s2. Evals alive. Next run: write the rest of findings.md around B placeholders, then check evals.
 03:29 UTC, run 14: all 3 seeds cut at 20000 (02:24, 02:49, 02:53); B evals running since 02:25/02:49/02:54 (children of after_h2_s*). 20-deal timing probe at ~03:27 took 140 s (~5.5 s/deal incl. JIT) => evals ~3 h each, ETA ~05:25, ~05:50, ~05:55. Amendment 4 written: hard stop 06:10. Probe score not used anywhere.
 02:28 UTC, run 14: h2_s1 cut at 20000 (02:24:51, row at 14535 s); watcher started B eval 02:25:28 (pid child of after_h2_s1), expected done ~03:00-03:10. No summary.json for cut runs (expected; only train_log copied). s2/s3 still training.
 02:07 UTC, run 14: all 3 trainings, cutters, watchers and deadline_kill alive. Rows: s1 18000 (12908 s), s2 16000 (12489 s), s3 16000 (12089 s). Memory 2 GB available, load 3.15. s1 cut expected ~02:20; waiting in this run to confirm cutter -> watcher handoff.

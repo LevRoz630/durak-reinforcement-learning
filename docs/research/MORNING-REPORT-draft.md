@@ -33,4 +33,4 @@ Part A: high for this rule set and this heuristic. The intervals are tight, the 
 
 ## Unfinished
 
-TO FILL. Known so far: the C++ port was out of scope; Part B training was cut from 30,000 to 20,000 episodes for time (amendment 2); pushing to origin was refused (403), so the commits are only local on the box.
+TO FILL. Known so far: the C++ port was out of scope; Part B training was cut from 30,000 to 20,000 episodes for time (amendment 2); pushing to origin was refused (403), so the commits are only local on the box. The Part B final evaluations took about 3 hours each, not the 35 minutes first estimated, so amendment 4 set a hard stop at 06:10 UTC. The secondary third seed of the plain DQN baseline (dqn_simple_s2) was not run because no process slot was free.
