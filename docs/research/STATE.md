@@ -48,6 +48,7 @@ Stage 1 done. Stage 2 done (one DQN seed; seeds 1-2 running for completeness). S
 - No Co-Authored-By trailer (task instruction). Push to origin refused (403): commits stay local.
 
 ## Time check
+00:50 UTC, run 9 (check only): all 3 trainings, cutters, watchers and deadline_kill alive. Rows: s1 12000 (8861 s; last row 1245 s), s2 8000 (7266 s), s3 8000 (7673 s; last row 1191 s, faster). Memory 2.6 GB available, load 3.5. Projections: s1 ~02:40-03:00, s2 ~03:20-04:15, s3 ~03:15-04:30. No action needed.
 00:37 UTC, run 8 (check only): all 3 trainings, cutters, watchers and deadline_kill alive. Rows: s1 10000 (7616 s; last row 1019 s), s2 8000 (7266 s), s3 6000 (6482 s; ~2200 s/row). Memory 2.6 GB available, load 3.1. Re-checked scripts/analyze_B.py against the preregistered rule and evaluate.py output keys: they match. Projections: s1 ~02:40-03:00, s2 ~03:05-03:30, s3 ~04:20-04:45. No action needed.
 00:19 UTC, run 7 (check only): all 3 trainings, cutters, watchers and deadline_kill alive. Rows: s1 8000 (6596 s; ~1820 s/row), s2 6000 (5733 s), s3 4000 (4268 s). Memory 2.75 GB available, load 3.2. Projections unchanged: s1 ~03:05, s2 ~03:50, s3 ~04:30-04:45. No action needed.
 00:04 UTC, run 6 (check only): all 3 trainings, cutters, watchers and deadline_kill alive. Rows: s1 6000 (4775 s), s2 6000 (5733 s; ~1500 s/row lately), s3 4000 (4268 s; ~2100 s/row). Memory ~2.5 GB available, load 3.1. Projections unchanged: s1 ~03:00, s2 ~03:50, s3 ~04:30-04:45. No action needed.
