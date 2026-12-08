@@ -37,6 +37,7 @@ Every run: check runs/queue/log and the runs (tail runs/main_*/train_log.csv, ps
 - Stochastic policies (PPO, BC+PPO, NFSP average policy) are evaluated as they are, by sampling (fixed sampling seed per evaluation); DQN and DMC greedy.
 
 ## Time check
+- 11:50 (run 4): 5 of 15 done. dqn_s1 at 120k (~14 g/s, ~17:15), dqn_s2 at 20k (~12 g/s, ~20:30), nfsp_s2 at 60k (~60 g/s, ~13:15). Seed 3 queue order starts with dqn_s3 (after bcppo_s2, ~15:00, so ~23:00). All runs expected by ~23:30, well before 05:00. Added interim seed-1 results subsection to findings.md (fallback write-up).
 - 11:45 (run 3): 5 of 15 done. Running: dqn_s1 at 120k (16 g/s, ~16:30), dqn_s2 at 12k (~18:30), nfsp_s2 just started (~13:30). Queue order next: ppo_s2, dmc_s2, bcppo_s2 (~40 min each), then seed 3. dqn runs are the bottleneck (~7 h each); dqn_s3 starts after nfsp_s2/ppo/dmc/bcppo s2 free a slot (~15:30), ends ~22:30. On track for 05:00.
 - Stage targets: Stage 1 by ~12:00 UTC; main runs start by 16:00 UTC; all runs finish by 05:00 UTC; DONE by 06:40 UTC.
 - 11:25 (run 2): 4 of 15 done (dmc, ppo, bcppo, nfsp seed 1; collected and committed). Running: dqn_s1 at 120k (~16 g/s, done ~16:30), dqn_s2 (done ~16:30), nfsp_s2 (done ~13:30). Then ppo/dmc/bcppo s2 (~40 min each), seed 3 from ~15:00; dqn_s3 starts when a dqn slot frees (~16:30), so last run ends ~22:00. On track.
