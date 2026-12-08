@@ -10,7 +10,7 @@ Stage 1 done. Stage 2 done (one DQN seed; seeds 1-2 running for completeness). S
 - Exact endgame solver `src/engine/endgame.py` (Python, verified vs engine, test/test_endgame.py). `src/engine/endgame_nb.py` = numba solver with numpy hash-table memo: ~13x faster than Python after a ~30 s JIT compile per process (cache=True segfaults, do not use). Verified equal to the Python solver (test_endgame.py::TestNumbaSolver). Agent suffix `+egfast` uses it (2M-node budget per move).
 - Smoke tests for H2 training: `results/pilots/smoke_h2_*` (Python solver, 20k budget: 36% overruns) and `smoke_h2fast_*` (numba, 2M budget: 17% overruns, ~3 episodes/s under load).
 - Pilots: simple+eg vs simple 500 deals 0.644 [0.624, 0.663]; endgame values simple vs simple 2000 deals: realised result = perfect-play value in 77.4% [75.6, 79.3] (flip 22.6%), attacker-at-exhaustion theoretical value W/D/L 1197/45/713, 39 over budget (`results/pilots/`).
-- `docs/research/hypotheses.md` H1-H4 (needs status update after A1/A2).
+- `docs/research/hypotheses.md` H1-H4 (statuses current as of run 10).
 - `docs/research/preregistration.md` Part A committed before A1/A2 started (21:56 UTC).
 
 ## Running jobs
@@ -48,6 +48,7 @@ Stage 1 done. Stage 2 done (one DQN seed; seeds 1-2 running for completeness). S
 - No Co-Authored-By trailer (task instruction). Push to origin refused (403): commits stay local.
 
 ## Time check
+01:06 UTC, run 10 (check only): all 3 trainings, cutters, watchers and deadline_kill alive. Rows: s1 12000 (8861 s), s2 10000 (8961 s; last row 1695 s), s3 8000 (7673 s). Memory 2.5 GB available, load 3.0. Projections: s1 ~02:40-03:00, s2 ~03:15-03:30, s3 ~04:00-04:30. No action needed.
 00:50 UTC, run 9 (check only): all 3 trainings, cutters, watchers and deadline_kill alive. Rows: s1 12000 (8861 s; last row 1245 s), s2 8000 (7266 s), s3 8000 (7673 s; last row 1191 s, faster). Memory 2.6 GB available, load 3.5. Projections: s1 ~02:40-03:00, s2 ~03:20-04:15, s3 ~03:15-04:30. No action needed.
 00:37 UTC, run 8 (check only): all 3 trainings, cutters, watchers and deadline_kill alive. Rows: s1 10000 (7616 s; last row 1019 s), s2 8000 (7266 s), s3 6000 (6482 s; ~2200 s/row). Memory 2.6 GB available, load 3.1. Re-checked scripts/analyze_B.py against the preregistered rule and evaluate.py output keys: they match. Projections: s1 ~02:40-03:00, s2 ~03:05-03:30, s3 ~04:20-04:45. No action needed.
 00:19 UTC, run 7 (check only): all 3 trainings, cutters, watchers and deadline_kill alive. Rows: s1 8000 (6596 s; ~1820 s/row), s2 6000 (5733 s), s3 4000 (4268 s). Memory 2.75 GB available, load 3.2. Projections unchanged: s1 ~03:05, s2 ~03:50, s3 ~04:30-04:45. No action needed.
