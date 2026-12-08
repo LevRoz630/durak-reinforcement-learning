@@ -1,0 +1,20 @@
+{
+ "agent_a": "dqn:runs/h2_s2/best.pt+egfast",
+ "agent_b": "simple+egfast",
+ "n_deals": 2000,
+ "n_games": 4000,
+ "seed0": 100000,
+ "score": 0.25375,
+ "score_ci95": [
+  0.23951206657818408,
+  0.26798793342181587
+ ],
+ "win_rate": 0.24775,
+ "draw_rate": 0.012,
+ "loss_rate": 0.74025,
+ "seat0_win_rate": 0.4995,
+ "first_attacker_win_rate": 0.49025,
+ "first_attacker_draw_rate": 0.012,
+ "solver_fallbacks_a": 6522,
+ "solver_fallbacks_b": 5860
+}

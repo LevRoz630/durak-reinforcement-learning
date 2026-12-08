@@ -1,0 +1,50 @@
+{
+ "seeds_present": [
+  1,
+  2,
+  3
+ ],
+ "per_seed": {
+  "1": {
+   "score": 0.23525,
+   "ci95": [
+    0.22151554975575083,
+    0.24898445024424914
+   ],
+   "win": 0.22875,
+   "draw": 0.013,
+   "loss": 0.75825,
+   "solver_fallbacks_a": 5429,
+   "solver_fallbacks_b": 4771,
+   "train_summary": null
+  },
+  "2": {
+   "score": 0.25375,
+   "ci95": [
+    0.23951206657818408,
+    0.26798793342181587
+   ],
+   "win": 0.24775,
+   "draw": 0.012,
+   "loss": 0.74025,
+   "solver_fallbacks_a": 6522,
+   "solver_fallbacks_b": 5860,
+   "train_summary": null
+  },
+  "3": {
+   "score": 0.228875,
+   "ci95": [
+    0.21541509017215246,
+    0.24233490982784753
+   ],
+   "win": 0.2225,
+   "draw": 0.01275,
+   "loss": 0.76475,
+   "solver_fallbacks_a": 3445,
+   "solver_fallbacks_b": 3128,
+   "train_summary": null
+  }
+ },
+ "mean_score_over_seeds": 0.2393,
+ "verdict": "rejected"
+}

@@ -27,7 +27,9 @@ Stage 2 note: full-game DQN seed 0 scores 0.222 [0.209, 0.235] vs SimpleAgent (`
 - **Compute.** ~1.5-3 h per seed (numba solver).
 - **Outcomes.** Score CI above 0.5 for all seeds: supported. CI below 0.5: rejected for this learner (the heuristic midgame is strong). Mixed: inconclusive.
 - **Targeted search.** sub-question (c), gap confirmed (S66-S80).
-- **Status.** open; preregistered as Part B (amendment 1); seeds 1-3 training since 22:22-22:39 UTC, cut to 20,000 episodes by amendment 2 (time only), with a 04:45 UTC per-seed stop by amendment 3; final evals run automatically after the cut.
+- **Status history.** preregistered as Part B (amendment 1); trained 22:22-02:53 UTC, cut at 20,000 episodes (amendment 2); final evals finished 04:13-05:12 UTC.
+- **Main result.** 3 seeds, 2000 seat-swapped deals each, dqn+egfast vs simple+egfast: 0.235 [0.222, 0.249], 0.254 [0.240, 0.268], 0.229 [0.215, 0.242] (`results/main/B_h2_s*.json`, `results/main/B_summary.json`).
+- **Status.** rejected (for this learner and budget: double DQN, 20,000 episodes; every seed's CI upper bound < 0.5).
 
 ## H3. First-attacker advantage under pagat rules
 
