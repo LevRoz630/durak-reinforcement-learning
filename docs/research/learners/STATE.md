@@ -38,6 +38,7 @@ Every run: check runs/queue/log and the runs (tail runs/main_*/train_log.csv, ps
 - Stochastic policies (PPO, BC+PPO, NFSP average policy) are evaluated as they are, by sampling (fixed sampling seed per evaluation); DQN and DMC greedy.
 
 ## Time check
+- 14:25 (run 6): 8 of 15 done, all three jobs alive (dqn_s1 260k, dqn_s2 160k, bcppo_s2 12k). Waiting for bcppo_s2 (~15:00) to collect it.
 - 14:25 (run 5): 8 of 15 done (ppo_s2 0.693, dmc_s2 0.601 collected and committed). dqn_s1 at 260k (~15 g/s, done ~17:00), dqn_s2 at 160k (done ~19:00). bcppo_s2 next (~15:00), then dqn_s3 (~15:00 to ~23:00). On track for 05:00.
 - 13:30 (run 5): 6 of 15 done (nfsp_s2 0.208). Running: dqn_s1 at ~220k (~14 g/s, done ~17:00), dqn_s2 at ~120k (done ~19:00), ppo_s2 (started 13:22, ~14:00). Then dmc_s2, bcppo_s2 (~15:10), dqn_s3 from ~15:10 (done ~23:00-00:00), nfsp_s3 when dqn_s1 frees (~17:00-19:00), then ppo/dmc/bcppo s3. All expected by ~00:00, before 05:00.
 - 12:42 (run 4): still 5 of 15 done. dqn_s1 at 180k (score 0.48), dqn_s2 at 80k, nfsp_s2 at 260k (expected done ~13:35, after this run ends, so the nfsp_s2 diagnostic is for run 5). Interim logs collected and committed. On track.
