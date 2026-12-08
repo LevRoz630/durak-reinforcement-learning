@@ -1,8 +1,8 @@
 | Learner | Seed | Final score [95% CI] | Win / draw / loss | Games to 0.3 / 0.4 / 0.5 | AUC | Games/s |
 |---|---|---|---|---|---|---|
-| DQN control (vs SimpleAgent) | 1 | running (last checkpoint 320,000) | - | 80,000 / 140,000 / 200,000 | - | 14 |
-| DQN control (vs SimpleAgent) | 2 | running (last checkpoint 220,000) | - | 100,000 / 180,000 / - | - | 15 |
-| DQN control (vs SimpleAgent) | 3 | running (last checkpoint 40,000) | - | - / - / - | - | 20 |
+| DQN control (vs SimpleAgent) | 1 | running (last checkpoint 360,000) | - | 80,000 / 140,000 / 200,000 | - | 14 |
+| DQN control (vs SimpleAgent) | 2 | running (last checkpoint 280,000) | - | 100,000 / 180,000 / - | - | 15 |
+| DQN control (vs SimpleAgent) | 3 | running (last checkpoint 100,000) | - | 100,000 / - / - | - | 17 |
 | NFSP (average policy) | 1 | 0.219 [0.207, 0.232] | 0.210 / 0.019 / 0.771 | - / - / - | 0.185 | 52 |
 | NFSP (average policy) | 2 | 0.208 [0.195, 0.221] | 0.201 / 0.015 / 0.784 | - / - / - | 0.187 | 57 |
 | PPO | 1 | 0.709 [0.696, 0.723] | 0.689 / 0.041 / 0.271 | 20,096 / 20,096 / 40,064 | 0.638 | 189 |
