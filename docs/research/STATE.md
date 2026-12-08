@@ -26,6 +26,7 @@ Stage 1 done. Stage 2 done (one DQN seed; seeds 1-2 running for completeness). S
 - Finished: A1, A2, dqn_simple_s0/s1, fuzz, pilots (results committed).
 
 ## Next action
+0. (run 14 update, supersedes 1-3 timing below) B evals finish ~05:25-05:55, NOT ~03:40. Next iterations: (a) write findings.md fully NOW with Part B placeholders (method of B, training curves from results/main/h2_s*_train_log.csv via make_figures.py, limitations, next steps), and turn MORNING-REPORT-draft.md into a near-final version, so only B numbers need filling after 05:55; (b) check evals alive; (c) at 06:10 kill any eval still running (kill the python child of after_h2_s*, check cmdline contains B_h2_s) per amendment 4; (d) analyze_B.py, fill numbers, finish by 06:40. Do NOT launch dqn_simple_s2 (no free slot before 05:25; skip it, note as unfinished).
 1. Nothing to launch until ~03:05: all 3 slots are busy with h2_s1..s3; cutters and watchers are automatic. Each iteration: check `tail runs/h2_s*/train_log.csv`, `cat runs/cut_h2_s*/log runs/after_h2_s*/log`, and that pids are alive. If a training pid dies before 20000, its watcher evaluates best.pt anyway; note it and follow amendment-2 rule (cut all at largest common row).
 2. Amendment 3 is automatic: at 04:45 deadline_kill stops any seed still training; check runs/deadline_kill/log afterwards and report episodes reached per seed.
 3. When B_h2_s1..s3.json exist: `python scripts/analyze_B.py results/main/B_summary.json`, `python scripts/make_figures.py`, commit results/main/B_*, h2_s*_train_log.csv, figures. Write Part B into findings.md (verdict per preregistered rule, per-seed CIs, solver fallbacks, training curves) and update hypotheses.md H2 status.
@@ -48,6 +49,7 @@ Stage 1 done. Stage 2 done (one DQN seed; seeds 1-2 running for completeness). S
 - No Co-Authored-By trailer (task instruction). Push to origin refused (403): commits stay local.
 
 ## Time check
+03:35 UTC, run 14: all 3 seeds cut at 20000 (02:24, 02:49, 02:53); B evals running since 02:25/02:49/02:54 (children of after_h2_s*). 20-deal timing probe at 03:30 took 140 s (~5.5 s/deal incl. JIT) => evals ~3 h each, ETA ~05:25, ~05:50, ~05:55. Amendment 4 written: hard stop 06:10. Probe score not used anywhere.
 02:28 UTC, run 14: h2_s1 cut at 20000 (02:24:51, row at 14535 s); watcher started B eval 02:25:28 (pid child of after_h2_s1), expected done ~03:00-03:10. No summary.json for cut runs (expected; only train_log copied). s2/s3 still training.
 02:07 UTC, run 14: all 3 trainings, cutters, watchers and deadline_kill alive. Rows: s1 18000 (12908 s), s2 16000 (12489 s), s3 16000 (12089 s). Memory 2 GB available, load 3.15. s1 cut expected ~02:20; waiting in this run to confirm cutter -> watcher handoff.
 01:52 UTC, run 13 (check only): all 3 trainings, cutters, watchers and deadline_kill alive. Rows: s1 16000 (11374 s), s2 16000 (12489 s), s3 14000 (11184 s); recent rows ~1100-1300 s. Memory 2.4 GB available, load 3.3. Projections: s1 ~02:15-02:25, s2 ~02:35-02:50, s3 ~02:55-03:10; B evals ~35 min each after. No action needed.
