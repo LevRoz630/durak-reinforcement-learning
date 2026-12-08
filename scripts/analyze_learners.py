@@ -101,6 +101,7 @@ def figures(runs) -> None:
     os.makedirs(os.path.join(RES, "figures"), exist_ok=True)
     for xscale in ("log", "linear"):
         fig, ax = plt.subplots(figsize=(8, 5))
+        ends = []  # (x, y, label) of each curve's end, labelled after all curves are drawn
         for lr in LEARNERS:
             seeds = sorted(s for (l2, s) in runs if l2 == lr)
             if not seeds:
@@ -113,8 +114,15 @@ def figures(runs) -> None:
             ax.plot(x, ys.mean(0), color=COLOR[lr], lw=2, label=f"{LABEL[lr]} ({len(seeds)} seed{'s' * (len(seeds) > 1)})")
             if len(seeds) > 1:
                 ax.fill_between(x, ys.min(0), ys.max(0), color=COLOR[lr], alpha=0.18, lw=0)
-            ax.annotate(SHORT[lr], (x[-1], ys.mean(0)[-1]), xytext=(4, 0), textcoords="offset points",
-                        va="center", fontsize=9, color="#333333")
+            ends.append([x[-1], ys.mean(0)[-1], SHORT[lr]])
+        # Spread end labels apart vertically so curves ending close together stay readable.
+        ends.sort(key=lambda e: e[1])
+        label_y = [e[1] for e in ends]
+        for i in range(1, len(label_y)):
+            label_y[i] = max(label_y[i], label_y[i - 1] + 0.035)
+        for (ex, ey, name), ly in zip(ends, label_y):
+            ax.annotate(name, (ex, ey), xytext=(ex * 1.015, ly), textcoords="data", xycoords="data",
+                        ha="left", va="center", fontsize=9, color="#333333")
         ax.axhline(0.5, color="#888888", lw=1, ls="--")
         ax.text(ax.get_xlim()[0], 0.505, " level with SimpleAgent", fontsize=8, color="#555555", va="bottom")
         ax.set_xscale(xscale)
