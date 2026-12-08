@@ -1,6 +1,6 @@
 # Morning report: learner comparison on 2-player Durak
 
-DRAFT written at 15:35 UTC on 8 Dec while seed 3 and the DQN control were still running. The final run replaces it with the three-seed numbers. Every number here comes from `results/learners/`.
+DRAFT written at 15:35 UTC on 8 Dec (DQN seed 1 added at 17:15) while seed 3 and the DQN control were still running. The final run replaces it with the three-seed numbers. Every number here comes from `results/learners/`.
 
 ## What was built
 
@@ -19,7 +19,7 @@ Final score against the lowest-card SimpleAgent on 2,000 seat-swapped deals, wit
 - Clone SimpleAgent, then PPO: 0.692 [0.678, 0.706] and 0.705 [0.691, 0.719].
 - DMC by self-play: 0.605 [0.590, 0.620] and 0.601 [0.586, 0.615].
 - NFSP, average policy sampled: 0.219 [0.207, 0.232] and 0.208 [0.195, 0.221].
-- DQN control against SimpleAgent: still running at the time of writing.
+- DQN control against SimpleAgent: seed 1 finished at 0.503 [0.488, 0.519], level with SimpleAgent; its curve peaked at 0.597 at 340,000 games and fell back to about 0.47 to 0.49 over the last 60,000 games. Seeds 2 and 3 were still running at the time of writing.
 
 ## What the experiment shows
 
