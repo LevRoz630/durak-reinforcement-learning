@@ -49,7 +49,7 @@ Stage 1 done. Stage 2 done (one DQN seed; seeds 1-2 running for completeness). S
 - No Co-Authored-By trailer (task instruction). Push to origin refused (403): commits stay local.
 
 ## Time check
-03:35 UTC, run 14: all 3 seeds cut at 20000 (02:24, 02:49, 02:53); B evals running since 02:25/02:49/02:54 (children of after_h2_s*). 20-deal timing probe at 03:30 took 140 s (~5.5 s/deal incl. JIT) => evals ~3 h each, ETA ~05:25, ~05:50, ~05:55. Amendment 4 written: hard stop 06:10. Probe score not used anywhere.
+03:29 UTC, run 14: all 3 seeds cut at 20000 (02:24, 02:49, 02:53); B evals running since 02:25/02:49/02:54 (children of after_h2_s*). 20-deal timing probe at ~03:27 took 140 s (~5.5 s/deal incl. JIT) => evals ~3 h each, ETA ~05:25, ~05:50, ~05:55. Amendment 4 written: hard stop 06:10. Probe score not used anywhere.
 02:28 UTC, run 14: h2_s1 cut at 20000 (02:24:51, row at 14535 s); watcher started B eval 02:25:28 (pid child of after_h2_s1), expected done ~03:00-03:10. No summary.json for cut runs (expected; only train_log copied). s2/s3 still training.
 02:07 UTC, run 14: all 3 trainings, cutters, watchers and deadline_kill alive. Rows: s1 18000 (12908 s), s2 16000 (12489 s), s3 16000 (12089 s). Memory 2 GB available, load 3.15. s1 cut expected ~02:20; waiting in this run to confirm cutter -> watcher handoff.
 01:52 UTC, run 13 (check only): all 3 trainings, cutters, watchers and deadline_kill alive. Rows: s1 16000 (11374 s), s2 16000 (12489 s), s3 14000 (11184 s); recent rows ~1100-1300 s. Memory 2.4 GB available, load 3.3. Projections: s1 ~02:15-02:25, s2 ~02:35-02:50, s3 ~02:55-03:10; B evals ~35 min each after. No action needed.
