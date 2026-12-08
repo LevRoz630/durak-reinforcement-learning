@@ -1,0 +1,43 @@
+# Morning report: learner comparison on 2-player Durak
+
+DRAFT written at 15:45 UTC on 8 Dec while seed 3 and the DQN control were still running. The final run replaces it with the three-seed numbers. Every number here comes from `results/learners/`.
+
+## What was built
+
+The work is on the branch `research/learners`, which starts from `research/simplify`. On that branch the tests passed and the behaviour snapshot was identical.
+
+- `src/training/runner.py` is a batched game runner. It steps hundreds of games at once and makes one network call per step for all games where it is that network's turn. `test/test_runner.py` checks that it gives the same outcome game by game as the old unbatched code. The network against SimpleAgent runs at about 820 games per second, against 135 unbatched.
+- Four new learners sit next to the DQN control in `src/training/`: `dmc.py`, `ppo.py`, `bc.py` (cloning, then PPO fine-tuning) and `nfsp.py`. They share the network body, the masking, the runner and the evaluation. `training/learn.py` is the command line entry point.
+- `scripts/run_queue.py` runs the 15 main runs (5 learners, 3 seeds, 400,000 games each), at most 3 at a time and in seed rounds. `scripts/analyze_learners.py` collects the results and draws the figures.
+- The preregistration in `docs/research/learners/preregistration.md` was committed before the first run. It has two amendments: one clerical, and one for a PPO crash fix (a NaN from a minibatch of one sample).
+
+## What each learner scored (seeds 1 and 2; seed 3 pending)
+
+Final score against the lowest-card SimpleAgent on 2,000 seat-swapped deals, with 95% confidence intervals:
+
+- PPO by self-play: 0.709 [0.696, 0.723] and 0.693 [0.679, 0.707].
+- Clone SimpleAgent, then PPO: 0.692 [0.678, 0.706] and 0.705 [0.691, 0.719].
+- DMC by self-play: 0.605 [0.590, 0.620] and 0.601 [0.586, 0.615].
+- NFSP, average policy sampled: 0.219 [0.207, 0.232] and 0.208 [0.195, 0.221].
+- DQN control against SimpleAgent: still running at the time of writing.
+
+## What the experiment shows
+
+PPO, clone then PPO and DMC all beat SimpleAgent clearly. PPO learned by far the fastest per game: both PPO learners passed 0.5 within about 40,000 games, while DMC needed about 270,000. Cloning gave PPO a head start of about 20,000 to 40,000 games and made no difference at the end. NFSP's sampled average policy, its preregistered output, loses clearly to SimpleAgent. An exploratory check, not preregistered, found that NFSP's best-response network scores about 0.51 to 0.56. So NFSP did learn to play, but its average policy lags behind its best response. NFSP aims for a strategy that cannot be exploited, so a score against a single opponent understates what it learned.
+
+## How confident this is
+
+The large gaps (PPO near 0.7, DMC near 0.6, NFSP near 0.2) hold on every finished seed and are far larger than the confidence intervals. Small gaps, such as PPO against clone then PPO, cannot be ranked from three seeds. The reasons given for the differences are interpretation and were not tested.
+
+## Where the files are
+
+- Write-up: `docs/research/learners/findings.md`.
+- Results: `results/learners/summary.md` and `summary.json`, plus a folder for each run and seed with `train_log.csv`, `final_eval.json` and `config.json`.
+- Figures: `results/learners/figures/`.
+- Exploratory NFSP check: `results/learners/exploratory/`.
+- Run log of decisions: `docs/research/learners/STATE.md`.
+- Checkpoints, including each run's final checkpoint, are in `runs/main_<learner>_s<seed>/` and are not committed.
+
+## What was left unfinished
+
+To be filled in by the final run.
