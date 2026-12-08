@@ -1,6 +1,6 @@
 # Morning report: learner comparison on 2-player Durak
 
-DRAFT written at 15:35 UTC on 8 Dec (DQN seeds 1 and 2 and NFSP seed 3 added by 19:15) while seed 3 and the DQN control were still running. The final run replaces it with the three-seed numbers. Every number here comes from `results/learners/`.
+DRAFT (20:30 UTC, 8 Dec): 14 of the 15 runs have finished; DQN control seed 3 is still running and is marked (pending). Every number here comes from `results/learners/`.
 
 ## What was built
 
@@ -11,7 +11,7 @@ The work is on the branch `research/learners`, which starts from `research/simpl
 - `scripts/run_queue.py` runs the 15 main runs (5 learners, 3 seeds, 400,000 games each), at most 3 at a time and in seed rounds. `scripts/analyze_learners.py` collects the results and draws the figures.
 - The preregistration in `docs/research/learners/preregistration.md` was committed before the first run. It has two amendments: one clerical, and one for a PPO crash fix (a NaN from a minibatch of one sample).
 
-## What each learner scored (seeds 1 and 2; seed 3 pending)
+## What each learner scored
 
 Final score against the lowest-card SimpleAgent on 2,000 seat-swapped deals, with 95% confidence intervals:
 
@@ -19,15 +19,15 @@ Final score against the lowest-card SimpleAgent on 2,000 seat-swapped deals, wit
 - Clone SimpleAgent, then PPO: 0.692 [0.678, 0.706], 0.705 [0.691, 0.719] and 0.698 [0.684, 0.712] (seeds 1 to 3).
 - DMC by self-play: 0.605 [0.590, 0.620], 0.601 [0.586, 0.615] and 0.573 [0.558, 0.588] (seeds 1 to 3).
 - NFSP, average policy sampled: 0.219 [0.207, 0.232], 0.208 [0.195, 0.221] and 0.264 [0.250, 0.277] (seeds 1 to 3).
-- DQN control against SimpleAgent: seed 1 finished at 0.503 [0.488, 0.519], level with SimpleAgent; its curve peaked at 0.597 at 340,000 games and fell back to about 0.47 to 0.49 over the last 60,000 games. Seed 2 finished at 0.517 [0.502, 0.533], just above SimpleAgent, with its best curve point at the end. Seed 3 was still running at the time of writing.
+- DQN control against SimpleAgent: seed 1 finished at 0.503 [0.488, 0.519], level with SimpleAgent; its curve peaked at 0.597 at 340,000 games and fell back to about 0.47 to 0.49 over the last 60,000 games. Seed 2 finished at 0.517 [0.502, 0.533], just above SimpleAgent, with its best curve point at the end. Seed 3: (pending). Under the preregistered rule the DQN control is "not decided", because seed 1's interval includes 0.5.
 
 ## What the experiment shows
 
-PPO, clone then PPO and DMC all beat SimpleAgent clearly. PPO learned by far the fastest per game: both PPO learners passed 0.5 within about 40,000 games, while DMC needed about 270,000. Cloning gave PPO a head start of about 20,000 to 40,000 games and made no difference at the end. NFSP's sampled average policy, its preregistered output, loses clearly to SimpleAgent. An exploratory check, not preregistered, found that NFSP's best-response network, played greedily, scores between 0.51 and 0.56 on all three seeds. So NFSP did learn to play, but its average policy lags behind its best response. NFSP aims for a strategy that cannot be exploited, so a score against a single opponent understates what it learned.
+PPO, clone then PPO and DMC all beat SimpleAgent clearly. PPO learned by far the fastest per game: PPO from scratch first reached 0.5 at 40,000 to 60,000 games and the clone was there from the start, while DMC needed 240,000 to 280,000 games and the DQN control 200,000 (seed 1) and 400,000 (seed 2). The DQN control, which trains against SimpleAgent itself, ended about level with it, and its curves were noisy, with dips late in training. It also trains more than ten times slower per second than PPO and DMC, because it takes many small gradient steps per move. Cloning gave PPO a head start of about 20,000 to 40,000 games and made no difference at the end. NFSP's sampled average policy, its preregistered output, loses clearly to SimpleAgent. An exploratory check, not preregistered, found that NFSP's best-response network, played greedily, scores between 0.51 and 0.56 on all three seeds. So NFSP did learn to play, but its average policy lags behind its best response. NFSP aims for a strategy that cannot be exploited, so a score against a single opponent understates what it learned.
 
 ## How confident this is
 
-The large gaps (PPO near 0.7, DMC near 0.6, NFSP near 0.2) hold on every finished seed and are far larger than the confidence intervals. Small gaps, such as PPO against clone then PPO, cannot be ranked from three seeds. The reasons given for the differences are interpretation and were not tested.
+The large gaps (PPO near 0.7, DMC near 0.6, the DQN control near 0.5, NFSP near 0.2) hold on every finished seed and are far larger than the confidence intervals. Small gaps, such as PPO against clone then PPO, cannot be ranked from three seeds. The reasons given for the differences are interpretation and were not tested.
 
 ## Where the files are
 
@@ -40,4 +40,4 @@ The large gaps (PPO near 0.7, DMC near 0.6, NFSP near 0.2) hold on every finishe
 
 ## What was left unfinished
 
-To be filled in by the final run.
+(pending: filled in by the final run.)
