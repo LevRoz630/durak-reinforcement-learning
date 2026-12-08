@@ -40,6 +40,7 @@ if __name__ == "__main__":
     ap.add_argument("--budget", type=int, required=True)
     ap.add_argument("--bc-games", type=int, default=10_000)
     ap.add_argument("--eval-deals", type=int, default=500)
+    ap.add_argument("--final-deals", type=int, default=2000)
     ap.add_argument("--time-limit", type=float, default=None)
     ap.add_argument("--kw", default="{}", help="JSON dict of learner hyperparameter overrides")
     ap.add_argument("--out", required=True)
@@ -48,3 +49,16 @@ if __name__ == "__main__":
     json.dump(vars(a), open(os.path.join(a.out, "config.json"), "w"), indent=1)
     learner = make_learner(a.learner, a.seed, a.budget, a.out, a.bc_games, **json.loads(a.kw))
     run_training(learner, a.budget, a.out, eval_deals=a.eval_deals, time_limit=a.time_limit)
+    if a.final_deals:
+        # Final evaluation of the final network: deals 0..final_deals-1 (disjoint from the
+        # in-training deals, which start at 10^6), seats swapped, 95% CI over deal pairs.
+        import time
+
+        from training.runner import BatchSimple, evaluate_batch
+        t0 = time.time()
+        ev = evaluate_batch(learner.eval_policy(), BatchSimple(), a.final_deals, seed0=0)
+        ev.pop("winners")
+        ev |= {"learner": a.learner, "seed": a.seed, "games_trained": learner.games,
+               "budget": a.budget, "seconds": time.time() - t0}
+        json.dump(ev, open(os.path.join(a.out, "final_eval.json"), "w"), indent=1)
+        print(json.dumps(ev))

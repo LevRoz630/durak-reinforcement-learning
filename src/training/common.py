@@ -100,8 +100,10 @@ class SampleNet:
 
 # ---------------------------------------------------------------- driver
 def checkpoint_schedule(budget: int, n_linear: int = 20) -> list[int]:
-    """Game counts at which to evaluate: 0.5%, 1%, 2%, 3%, then every 5% of the budget."""
-    early = [budget // 200, budget // 100, budget // 50, 3 * budget // 100]
+    """Game counts at which to evaluate (besides the start): 0.1%, 0.25%, 0.5%, 1%, 2%,
+    3%, then every 5% of the budget."""
+    early = [budget // 1000, budget // 400, budget // 200, budget // 100, budget // 50,
+             3 * budget // 100]
     lin = [budget * i // n_linear for i in range(1, n_linear + 1)]
     return sorted(set(x for x in early + lin if x > 0))
 
@@ -130,6 +132,21 @@ def run_training(learner, budget: int, out: str, eval_deals: int = 500, eval_see
     ci = 0
     while ci < len(sched) and sched[ci] <= learner.games:
         ci += 1
+    def checkpoint():
+        nonlocal eval_time, diag_acc
+        te = time.time()
+        ev = evaluate_batch(learner.eval_policy(), simple, eval_deals, eval_seed0)
+        eval_time += time.time() - te
+        diag = {k: float(np.mean(v)) for k, v in diag_acc.items()}
+        diag_acc = {}
+        w.writerow([learner.games, ev["score"], ev["score_ci95"][0], ev["score_ci95"][1],
+                    ev["win_rate"], ev["draw_rate"], round(time.time() - t0 - eval_time, 1),
+                    round(eval_time, 1), json.dumps(diag)])
+        log.flush()
+        learner.save(os.path.join(out, f"ckpt_{learner.games}.pt"))
+        learner.save(os.path.join(out, "last.pt"))
+
+    checkpoint()  # the starting point (untrained, or the clone for "bcppo")
     while learner.games < budget:
         d = learner.train_chunk()
         for k, v in d.items():
@@ -137,17 +154,7 @@ def run_training(learner, budget: int, out: str, eval_deals: int = 500, eval_see
         if ci < len(sched) and learner.games >= sched[ci]:
             while ci < len(sched) and learner.games >= sched[ci]:
                 ci += 1
-            te = time.time()
-            ev = evaluate_batch(learner.eval_policy(), simple, eval_deals, eval_seed0)
-            eval_time += time.time() - te
-            diag = {k: float(np.mean(v)) for k, v in diag_acc.items()}
-            diag_acc = {}
-            w.writerow([learner.games, ev["score"], ev["score_ci95"][0], ev["score_ci95"][1],
-                        ev["win_rate"], ev["draw_rate"], round(time.time() - t0 - eval_time, 1),
-                        round(eval_time, 1), json.dumps(diag)])
-            log.flush()
-            learner.save(os.path.join(out, f"ckpt_{learner.games}.pt"))
-            learner.save(os.path.join(out, "last.pt"))
+            checkpoint()
         if time_limit and time.time() - t0 > time_limit:
             break
     learner.save(os.path.join(out, "last.pt"))
