@@ -15,7 +15,7 @@ The work is on the branch `research/learners`, which starts from `research/simpl
 
 Final score against the lowest-card SimpleAgent on 2,000 seat-swapped deals, with 95% confidence intervals:
 
-- PPO by self-play: 0.709 [0.696, 0.723] and 0.693 [0.679, 0.707].
+- PPO by self-play: 0.709 [0.696, 0.723], 0.693 [0.679, 0.707] and 0.704 [0.689, 0.718] (seeds 1 to 3).
 - Clone SimpleAgent, then PPO: 0.692 [0.678, 0.706] and 0.705 [0.691, 0.719].
 - DMC by self-play: 0.605 [0.590, 0.620] and 0.601 [0.586, 0.615].
 - NFSP, average policy sampled: 0.219 [0.207, 0.232], 0.208 [0.195, 0.221] and 0.264 [0.250, 0.277] (seeds 1 to 3).
