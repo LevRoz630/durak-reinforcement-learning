@@ -15,7 +15,7 @@ Stage 3: main runs running (queue started 09:16 UTC 8 Dec). Preregistration comm
 
 ## Running jobs (command, pid, run folder, expected finish)
 - Queue: `setsid nohup .venv/bin/python scripts/run_queue.py 400000 3 > runs/queue/log`, pid in runs/queue/pid (296644). It launches `nice -n 10 .venv/bin/python -m training.learn --learner L --seed S --budget 400000 --bc-games 5000 --eval-deals 500 --final-deals 2000 --out runs/main_L_sS` in order seed 1 (dqn, nfsp, ppo, dmc, bcppo), then seed 2, then seed 3, max 3 at once; each run's pid in runs/main_L_sS/pid; a run is done when final_eval.json exists. Restart-safe (skips done runs, leaves alive ones). To stop launching new runs: touch runs/queue/STOP.
-- Started 09:16: main_dqn_s1 (pid 296651), main_nfsp_s1 (296721). 09:35-10:00 main_dmc_s1 done (final eval written, pipeline verified end to end). 10:00 main_ppo_s1 rerun started (pid 355274), done 10:36 (final 0.709, collected and committed). 10:36 main_bcppo_s1 started (pid 357907).
+- Started 09:16: main_dqn_s1 (pid 296651), main_nfsp_s1 (296721). 09:35-10:00 main_dmc_s1 done (final eval written, pipeline verified end to end). 10:00 main_ppo_s1 rerun started (pid 355274), done 10:36 (final 0.709, collected and committed). 10:36 main_bcppo_s1 started (pid 357907), done 11:13. nfsp_s1 done 11:24. 11:13 main_dqn_s2 started (pid 361365), 11:24 main_nfsp_s2 started (pid 362101).
 - At 10:00: dqn_s1 at 40k games (~22 g/s, so ~4.7 h more, done ~14:45); nfsp_s1 at 120k (~55 g/s, done ~11:25).
 - Expected: dqn runs ~5.6 h each at 20 g/s, others 0.4-1.5 h. Whole queue ~10.5 h of wall time if speeds hold, so roughly 20:00-02:00 UTC.
 
@@ -34,6 +34,7 @@ Every run: check runs/queue/log and the runs (tail runs/main_*/train_log.csv, ps
 
 ## Time check
 - Stage targets: Stage 1 by ~12:00 UTC; main runs start by 16:00 UTC; all runs finish by 05:00 UTC; DONE by 06:40 UTC.
+- 11:25 (run 2): 4 of 15 done (dmc, ppo, bcppo, nfsp seed 1; collected and committed). Running: dqn_s1 at 120k (~16 g/s, done ~16:30), dqn_s2 (done ~16:30), nfsp_s2 (done ~13:30). Then ppo/dmc/bcppo s2 (~40 min each), seed 3 from ~15:00; dqn_s3 starts when a dqn slot frees (~16:30), so last run ends ~22:00. On track.
 - 10:40 (run 2): 2 of 15 done (dmc_s1, ppo_s1). nfsp_s1 at 240k, expected ~11:25; dqn_s1 at 80k (~17 g/s, so ~5 h more, ~16:00). Fixed analyze_learners.py crash on a just-started run folder without train_log.csv.
 - 10:05 (run 2): queue, dqn_s1 (40k), nfsp_s1 (140k), ppo_s1 (20k) alive; RSS ~0.8 GB each for dqn/nfsp (buffers already full, so stable). Plan for run 2: wait for ppo_s1 and nfsp_s1, collect, commit.
 - 10:03: 1 of 15 runs done; queue on track (estimate all done ~20:00-01:00 UTC).

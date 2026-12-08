@@ -2,13 +2,22 @@
  "dqn": {
   "seeds": {
    "1": {
-    "last_checkpoint_games": 80000,
+    "last_checkpoint_games": 120000,
     "finished": false,
     "games_to_0.3": 80000,
     "games_to_0.4": null,
     "games_to_0.5": null,
     "auc": null,
-    "games_per_second": 16.924769400016924
+    "games_per_second": 15.978269553407367
+   },
+   "2": {
+    "last_checkpoint_games": 12000,
+    "finished": false,
+    "games_to_0.3": null,
+    "games_to_0.4": null,
+    "games_to_0.5": null,
+    "auc": null,
+    "games_per_second": 22.006235099944988
    }
   },
   "verdict": "no finished seed",
@@ -17,17 +26,34 @@
  "nfsp": {
   "seeds": {
    "1": {
-    "last_checkpoint_games": 240000,
+    "last_checkpoint_games": 400000,
+    "finished": true,
+    "games_to_0.3": null,
+    "games_to_0.4": null,
+    "games_to_0.5": null,
+    "auc": 0.18546912000000002,
+    "games_per_second": 52.30125523012552,
+    "final_score": 0.219375,
+    "final_ci95": [
+     0.20679070991807907,
+     0.2319592900819209
+    ],
+    "final_win_rate": 0.20975,
+    "final_draw_rate": 0.01925,
+    "final_loss_rate": 0.771
+   },
+   "2": {
+    "last_checkpoint_games": 448,
     "finished": false,
     "games_to_0.3": null,
     "games_to_0.4": null,
     "games_to_0.5": null,
     "auc": null,
-    "games_per_second": 53.52005887206476
+    "games_per_second": 73.44262295081968
    }
   },
-  "verdict": "no finished seed",
-  "mean_final_score": null
+  "verdict": "loses to SimpleAgent",
+  "mean_final_score": 0.219375
  },
  "ppo": {
   "seeds": {
@@ -76,8 +102,26 @@
   "mean_final_score": 0.60525
  },
  "bcppo": {
-  "seeds": {},
-  "verdict": "no finished seed",
-  "mean_final_score": null
+  "seeds": {
+   "1": {
+    "last_checkpoint_games": 400000,
+    "finished": true,
+    "games_to_0.3": 5000,
+    "games_to_0.4": 5000,
+    "games_to_0.5": 20104,
+    "auc": 0.6567738500000001,
+    "games_per_second": 185.60285687435393,
+    "final_score": 0.69225,
+    "final_ci95": [
+     0.6782680183859753,
+     0.7062319816140248
+    ],
+    "final_win_rate": 0.6695,
+    "final_draw_rate": 0.0455,
+    "final_loss_rate": 0.285
+   }
+  },
+  "verdict": "beats SimpleAgent",
+  "mean_final_score": 0.69225
  }
 }
