@@ -1,0 +1,57 @@
+{
+ "dqn": {
+  "seeds": {
+   "1": {
+    "last_checkpoint_games": 2016,
+    "finished": false,
+    "games_to_0.3": null,
+    "games_to_0.4": null,
+    "games_to_0.5": null,
+    "auc": null,
+    "games_per_second": 22.753950338600454
+   }
+  },
+  "verdict": "no finished seed",
+  "mean_final_score": null
+ },
+ "nfsp": {
+  "seeds": {
+   "1": {
+    "last_checkpoint_games": 4032,
+    "finished": false,
+    "games_to_0.3": null,
+    "games_to_0.4": null,
+    "games_to_0.5": null,
+    "auc": null,
+    "games_per_second": 75.08379888268156
+   }
+  },
+  "verdict": "no finished seed",
+  "mean_final_score": null
+ },
+ "ppo": {
+  "seeds": {
+   "1": {
+    "last_checkpoint_games": 12032,
+    "finished": false,
+    "games_to_0.3": 8064,
+    "games_to_0.4": null,
+    "games_to_0.5": null,
+    "auc": null,
+    "games_per_second": 173.12230215827338
+   }
+  },
+  "verdict": "no finished seed",
+  "mean_final_score": null
+ },
+ "dmc": {
+  "seeds": {},
+  "verdict": "no finished seed",
+  "mean_final_score": null
+ },
+ "bcppo": {
+  "seeds": {},
+  "verdict": "no finished seed",
+  "mean_final_score": null
+ }
+}
