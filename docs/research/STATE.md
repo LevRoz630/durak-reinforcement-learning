@@ -48,6 +48,7 @@ Stage 1 done. Stage 2 done (one DQN seed; seeds 1-2 running for completeness). S
 - No Co-Authored-By trailer (task instruction). Push to origin refused (403): commits stay local.
 
 ## Time check
+01:36 UTC, run 12 (check only): all 3 trainings, cutters, watchers and deadline_kill alive. Rows: s1 16000 (11374 s), s2 14000 (11276 s), s3 12000 (9887 s); recent rows ~1000-1100 s. Memory 2.5 GB available, load 3.15. Projections: s1 ~02:10-02:20, s2 ~02:25-02:40, s3 ~02:35-03:00; B evals then ~35 min each. No action needed.
 01:21 UTC, run 11 (check only): all 3 trainings, cutters, watchers and deadline_kill alive. Rows: s1 14000 (10255 s), s2 12000 (10256 s), s3 10000 (8866 s). Memory 2.5 GB available, load 3.1. Projections: s1 ~02:45-03:00, s2 ~03:15-03:30, s3 ~04:00-04:30. No action needed.
 01:06 UTC, run 10 (check only): all 3 trainings, cutters, watchers and deadline_kill alive. Rows: s1 12000 (8861 s), s2 10000 (8961 s; last row 1695 s), s3 8000 (7673 s). Memory 2.5 GB available, load 3.0. Projections: s1 ~02:40-03:00, s2 ~03:15-03:30, s3 ~04:00-04:30. No action needed.
 00:50 UTC, run 9 (check only): all 3 trainings, cutters, watchers and deadline_kill alive. Rows: s1 12000 (8861 s; last row 1245 s), s2 8000 (7266 s), s3 8000 (7673 s; last row 1191 s, faster). Memory 2.6 GB available, load 3.5. Projections: s1 ~02:40-03:00, s2 ~03:20-04:15, s3 ~03:15-04:30. No action needed.
