@@ -58,4 +58,6 @@ The final networks of PPO, clone then PPO, and PPO with history are evaluated gr
 
 ## Amendments
 
-(none yet)
+### Amendment 1 (2026-12-12 18:52 UTC)
+
+Clerical only: the header says the file was written between 18:50 and 19:10 UTC. It was written between about 18:40 and 18:47 UTC and committed at 18:47:34 UTC (commit 59d15d5); the job queue started the first new runs at 18:47:39 UTC by the compute machine's clock, which agreed with this box's clock to within a few seconds when checked. The test runs before that (`runs/bench`, `runs/ident`, `runs/loadcheck`) were throughput and correctness checks only and are not used as results. Nothing else changes.
