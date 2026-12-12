@@ -2,7 +2,7 @@
 
 ## Stage
 
-Run 1 (started 18:38 UTC, 12 Dec). Preregistration committed, job queue running on the compute machine since 18:47 UTC. Waiting for runs; analysis script ready.
+Run 1 ending about 20:15 UTC. Parts 2 (400k best responses, cross-play of old finals) and 3 (greedy) have committed results and findings text; DMC+history done and committed. Waiting for: PPO+history (about 20:00), 2M best responses (about 22:00 to 23:00), DMC 4M (about 00:00), NFSP 2M (cap about 03:50, about 1.5M games, amendment 3).
 
 ## Done so far
 
@@ -10,7 +10,9 @@ Run 1 (started 18:38 UTC, 12 Dec). Preregistration committed, job queue running 
 - Compute machine set up: repo in `/root/durak` (rsync, no .git), numba 0.68.1 installed, Python 3.11 at `/opt/conda/bin/python` (pip refuses the editable install because pyproject says >=3.12; everything runs with `PYTHONPATH=src` instead). Test suite passes there (36 passed). Last night's 15 final checkpoints copied to `/root/durak/runs/main_*/last.pt`.
 - Code: move history (`runner.encode_history`, `hist_len` for PPO and DMC), frozen-policy loader (`training/policies.py`), PPO best response (`training/best_response.py`), cross-play (`scripts/crossplay.py`), queue (`scripts/night2_queue.py`), tests (`test/test_night2.py`, 5 pass).
 - Checks: new code reproduces old training logs exactly without history (ppo, dmc, nfsp, 2,000 games); loader reproduces greedy learners' final scores exactly.
-- Preregistration `docs/research/night2/preregistration.md` committed.
+- Preregistration `docs/research/night2/preregistration.md` committed 18:47:34, amendments 1 (clerical), 2 (2M-game best responses), 3 (reading of NFSP runs stopped by the cap).
+- Results committed (b92b1ae): all 24 400k best responses vs old finals/greedy/simple, cross-play among old finals + DMC+history, greedy vs sampled, NFSP components of old finals, DMC+history runs (with `last.pt`). Findings sections 2 and 3 written (with RESULTS PENDING for the 2M best responses).
+- Headline so far: BR(400k) vs DQN 0.85-0.99, vs NFSP avg 0.85-0.88, vs SimpleAgent 0.65-0.67, vs DMC 0.53-0.62, vs every PPO target 0.36-0.42 (BR curves vs PPO still rising, hence amendment 2). PPO beats all other learners head to head on every pairing. Greedy PPO +0.01 to +0.03 over sampled (not decided by the rule). DMC+history: no clear difference (0.604, 0.602, 0.550 vs no-history mean 0.593).
 
 ## Running jobs
 
@@ -22,7 +24,10 @@ Run 1 (started 18:38 UTC, 12 Dec). Preregistration committed, job queue running 
 
 ## Next action
 
-Check the queue (no failures expected). When pieces finish: `.venv/bin/python scripts/analyze_night2.py --collect`, commit `results/night2/` (and `git add -f runs/n2_*/last.pt` for finished new runs). Order of completion: BR vs old finals and greedy (part 2 and 3) first, then history (part 4), then DMC 4M, then NFSP 2M. Start writing findings sections as parts complete. At about 04:30 at the latest everything must be in; finishing steps from the task file at 06:30 latest.
+1. When `runs/n2_ppohist_s*/final_eval.json` exist (about 20:00): rsync, `.venv/bin/python scripts/analyze_night2.py --collect`, `git add results/night2; git add -f runs/n2_ppohist_s*/last.pt`, commit, write findings section 4.
+2. Then periodically (every ~30 min of wall time): check queue status/failures, collect, commit. Write findings 2a' when the 2M BRs finish, section 1 when DMC 4M and NFSP finish.
+
+(Older notes:) Check the queue (no failures expected). When pieces finish: `.venv/bin/python scripts/analyze_night2.py --collect`, commit `results/night2/` (and `git add -f runs/n2_*/last.pt` for finished new runs). Order of completion: BR vs old finals and greedy (part 2 and 3) first, then history (part 4), then DMC 4M, then NFSP 2M. Start writing findings sections as parts complete. At about 04:30 at the latest everything must be in; finishing steps from the task file at 06:30 latest.
 
 ## Decisions (with reasons)
 
