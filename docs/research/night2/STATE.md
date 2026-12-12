@@ -2,6 +2,8 @@
 
 ## Stage
 
+**INCIDENT (run 3, found 22:45 UTC): the compute machine refuses our SSH key since about 22:10** (`Permission denied (publickey)`, host key unchanged, vast.ai banner still shown). Last good copy-back 22:08; everything up to then is in `runs/` locally and collected into `results/night2` (commit "interim snapshot"). No vast.ai credentials on this box, so it cannot be fixed or destroyed from here. Amendment 4 (committed 22:55) fixes how to read results if access never returns; `scripts/analyze_night2.py --stopped` applies it (unfinished DMC 4M / NFSP 2M get the amendment-3 gain, labelled stopped early). The copy-back loop keeps retrying every 15 min (log shows FAILED while access is lost).
+
 End of run 2 (about 21:30 UTC). Done in run 2: history cross-play (all 9 pairings per pair) and 400k BRs vs history finals, both committed and written into findings section 4; limitations drafted; new figure `br_curves.png` (BR learning curves, 400k and 2M); budget figure x axis fixed; 2M BRs vs SimpleAgent committed (mean 0.743) and written into section 2. Still running: 2M BRs vs PPO targets (1.7M at 21:21, done about 21:50), vs DMC/DQN/NFSP/history (0.8M-1.2M at 21:21, done about 22:30-23:00), DMC 4M (about 23:10), NFSP 2M (cap about 03:50). Below: state at end of run 1.
 
 End of run 1 (about 20:05 UTC). Parts 2 (400k BRs, cross-play of old finals), 3 (greedy) and 4 (DMC and PPO with history: finals, curves) have committed results and findings text. Still running: cross-play and 400k/2M best responses for the history networks, 2M best responses vs old finals (about 22:00 to 22:30), DMC 4M (about 00:00), NFSP 2M (cap about 03:50 at about 1.5M games, amendment 3).
@@ -27,14 +29,14 @@ End of run 1 (about 20:05 UTC). Parts 2 (400k BRs, cross-play of old finals), 3 
 
 ## Next action
 
-1. Check queue (`ssh -p 51603 root@62.107.25.205 cat /root/durak/runs/night2_queue/status`, `grep failed runs/night2_queue/log`) and the copy-back (`tail /opt/workspace/durak-night2/copyback.log`, pid in copyback.pid).
-2. Collect: `rsync -az -e "ssh -p 51603" --include='*/' --include='*.json' --include='*.csv' --exclude='*' root@62.107.25.205:/root/durak/runs/ runs/` then `.venv/bin/python scripts/analyze_night2.py --collect`, commit `results/night2`.
-3. DONE in run 3: 2M BRs vs the 12 PPO targets written into findings sections 2 and 3 (sampled PPO exploitable by a hair, means 0.532/0.530; greedy not decided, 0.501/0.502). STILL TO WRITE when they finish (~23:00-00:00): 2M BRs vs DMC, DQN, NFSP (section 2, replace "Against DMC, the DQN control, NFSP and the history networks: RESULTS PENDING") and vs history networks (section 4, add a sentence after the 400k BR sentences). Interim at 21:42 (do not cite): vs DMC 0.85-0.92 at 1.3M, vs PPO+history 0.50-0.53 at 1.2M.
-4. Section 1 when DMC 4M ends (~23:20): copy last.pt back, `git add -f runs/n2_dmc4m_s*/last.pt`, write section 1 DMC part (summary.md section 1 has the gain and verdict). Then its BRs (400k ~00:00, 2M ~02:00-03:00) and cross-play.
-5. NFSP 2M ends by cap ~03:47 (~1.4M games at ~44 games/s): last.pt, section 1 NFSP part using amendment 3 gain (already coded in gain_metric), its 400k BR (~05:00), cross-play, NFSP components.
-6. Finishing (06:30 at the latest): stop jobs, final copy, findings (remove DRAFT line, fill Limitations last bullet) + MORNING-REPORT, commit, destroy the instance (see task file), create DONE.
+1. FIRST: `ssh -o ConnectTimeout=20 -p 51603 root@62.107.25.205 true` and `tail /opt/workspace/durak-night2/copyback.log`.
+2. **If access is back:** check queue (`cat /root/durak/runs/night2_queue/status`, failures in its log), collect (`rsync -az -e "ssh -p 51603" --include='*/' --include='*.json' --include='*.csv' --exclude='*' root@62.107.25.205:/root/durak/runs/ runs/`, then `.venv/bin/python scripts/analyze_night2.py --collect`), commit, note in amendment 4 when access returned and carry on with the old plan: write 2M BRs vs DMC/DQN/NFSP (findings section 2, replace "Against DMC, the DQN control, NFSP and the history networks: RESULTS PENDING") and vs history networks (section 4); section 1 DMC 4M when it ends (copy last.pt, `git add -f runs/n2_dmc4m_s*/last.pt`); NFSP 2M at cap ~03:47 (~1.4M games), its 400k BR ~05:00.
+3. **If access is still refused:** do not wait idle. Write the findings from local data per amendment 4: `.venv/bin/python scripts/analyze_night2.py --stopped`, commit results. Section 1: DMC 4M reached 3.0M games (curve gains +0.043, +0.084, -0.038 → mixed), NFSP 2M only 0.5M games (gain not meaningful at that point: say so). Section 2/4: 2M BRs vs DMC, DQN, NFSP, history networks are unfinished at 1.1-1.7M games; report last curve points labelled unfinished (amendment 2 already allows that). BRs and cross-play of the DMC 4M / NFSP 2M finals: not run. Copy `runs/n2_dmc4m_s*/last.pt` is the 3.0M-game checkpoint at best (check its games), add with `git add -f` labelled as not final. Keep trying SSH at the start of each run; if access returns, redo from step 2.
+4. Finishing (06:30 at the latest): stop jobs (if access), final copy, findings (remove DRAFT line, fill Limitations last bullet, mention amendment 4) + MORNING-REPORT, commit; destroy the instance (task file) or, without access, say in the report that it could not be destroyed and stops itself at 08:30 UTC; create DONE.
 
 ## Decisions (with reasons)
+
+- Run 3 (22:55): compute access lost; amendment 4 written before the outcome is known, fixing a fallback reading from data copied by 22:08. Chosen over waiting because nobody can restore the key tonight and the findings must be written regardless.
 
 - Run 3: the greedy-vs-sampled gap in 2M-BR exploitability is reported as a consistent pattern across 12 runs, explicitly not a preregistered test.
 
@@ -53,3 +55,4 @@ Run 2: 19:58 start; queue healthy (404 done, 48 running, 0 failed). NFSP 2M at 2
 
 Run 3: 21:21 start; queue healthy (468 done, 36 running, 201 waiting, 0 failed), copy-back alive, disk 5% used. 2M BRs: vs PPO targets 1.7-1.8M (done ~21:50); vs DMC 1.0-1.2M, DQN 0.8-1.1M, NFSP 1.0-1.1M, history 0.8-1.0M (done ~23:00-00:00). DMC 4M at 2.2M after ~9000 s (finish ~23:20). NFSP 2M at 0.3-0.4M after ~9000 s (~44 games/s, so ~1.4M at the 03:47 cap).
 21:45 2M BRs vs PPO targets collected and committed, findings sections 2 and 3 written.
+22:45 found SSH refused since ~22:10 (copy-back FAILED 22:23, 22:38). Interim snapshot committed, amendment 4 and --stopped flag committed. Run 3 ends ~23:00.
