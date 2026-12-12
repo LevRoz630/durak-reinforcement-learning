@@ -14,8 +14,8 @@ Run 1 (started 18:38 UTC, 12 Dec). Preregistration committed, job queue running 
 
 ## Running jobs
 
-- **Queue** on compute machine: `cd /root/durak; setsid nohup /opt/conda/bin/python scripts/night2_queue.py 56 > runs/night2_queue/log 2>&1 &`, pid in `/root/durak/runs/night2_queue/queue.pid`. Status line: `cat /root/durak/runs/night2_queue/status`; per-job pids in `runs/night2_queue/pids/`. 663 jobs: 12 training runs, 39 best responses, 6 NFSP component evals, 606 cross-play pairs. Jobs whose inputs (new finals) do not exist wait. Safe to restart (done = output file exists). STOP file: `runs/night2_queue/STOP`.
-- Expected finish: DMC 4M (`runs/n2_dmc4m_s{1,2,3}`) about 23:15 UTC at 250 games/s; NFSP 2M (`runs/n2_nfsp2m_s*`) about 03:20 UTC at 66 games/s (9 h cap, so 03:50 at the latest); history runs (`runs/n2_ppohist_s*`, `n2_dmchist_s*`) about 20:15 to 20:30; best responses vs old finals (`runs/br_*`) about 19:30 to 20:00; then best responses and cross-play for each new final as it appears (about 30 min after each).
+- **Queue** on compute machine: `cd /root/durak; setsid nohup /opt/conda/bin/python scripts/night2_queue.py 56 > runs/night2_queue/log 2>&1 &`, pid in `/root/durak/runs/night2_queue/queue.pid`. Status line: `cat /root/durak/runs/night2_queue/status`; per-job pids in `runs/night2_queue/pids/`. 699 jobs: 12 training runs, 39 best responses at 400k, 36 best responses at 2M (amendment 2, `runs/br2m_*`), 6 NFSP component evals, 606 cross-play pairs. Jobs whose inputs (new finals) do not exist wait. Safe to restart (done = output file exists). STOP file: `runs/night2_queue/STOP`.
+- Expected finish: DMC 4M (`runs/n2_dmc4m_s{1,2,3}`) about 23:15 UTC at 250 games/s; NFSP 2M (`runs/n2_nfsp2m_s*`) about 03:20 UTC at 66 games/s (9 h cap, so 03:50 at the latest); history runs (`runs/n2_ppohist_s*`, `n2_dmchist_s*`) about 20:15 to 20:30; best responses vs old finals (`runs/br_*`) about 19:30 to 20:00; then best responses and cross-play for each new final as it appears (about 30 min after each). 2M best responses vs old finals/greedy/simple started 19:12, about 2.5 to 3 h each (so about 22:00 to 22:30); 2M BRs vs history finals start about 20:05 (done about 23:00); vs DMC 4M finals start about 23:30 (done about 02:30). Queue restarted 19:12 with the new job list (pid file updated).
 - **Copy-back** on development: `/opt/workspace/durak-night2/copyback.sh` (pid in `/opt/workspace/durak-night2/copyback.pid`), rsyncs `/root/durak/runs/` to `runs/` every 15 min, log `/opt/workspace/durak-night2/copyback.log`. If it is dead, restart with `setsid nohup /opt/workspace/durak-night2/copyback.sh > /dev/null 2>&1 < /dev/null &`.
 
 ## Next action
@@ -28,8 +28,9 @@ Check the queue (no failures expected). When pieces finish: `.venv/bin/python sc
 - Budgets: DMC 4M (10x), NFSP 2M (5x): measured ~290 and ~80 games/s, so about 4 h and 7 h; NFSP 2M is what fits before analysis must start. 9 h safety time limit.
 - Best response = PPO (the fastest learner per game), 400k games, fresh network, one seed per target.
 - Move history: flat 16-move window into the same MLP (not an LSTM), so only the input changes.
+- Amendment 2 (19:12): 400k best responses against strong targets were still rising fast (BR vs PPO s1: 0.23 at 200k, 0.40 at 360k), so 2M-game best responses were added; 400k stays primary. Not for NFSP 2M (ends too late).
 - Old sampled-policy scores are not exactly reproducible on another machine (differences up to 0.02); greedy vs sampled comparisons use tonight's evaluations on the same deals.
 
 ## Time check
 
-Run 1: 18:38 start; preregistration committed 18:46; queue launched 18:47; 18:52 all 36 first jobs running, 123 cross-play/eval jobs done, 0 failed.
+Run 1: 18:38 start; preregistration committed 18:46; queue launched 18:47; 18:52 all 36 first jobs running, 123 cross-play/eval jobs done, 0 failed. 19:12 amendment 2, queue restarted (54 running).
