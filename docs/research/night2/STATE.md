@@ -2,7 +2,7 @@
 
 ## Stage
 
-Run 2 (started 19:58 UTC): history cross-play complete and written up (89f5744); limitations drafted. 400k BRs vs history finals done and written up (20:35). Waiting for 2M BRs vs old finals (about 21:30, at ~260 games/s). Below: state at end of run 1.
+End of run 2 (about 21:30 UTC). Done in run 2: history cross-play (all 9 pairings per pair) and 400k BRs vs history finals, both committed and written into findings section 4; limitations drafted; new figure `br_curves.png` (BR learning curves, 400k and 2M); budget figure x axis fixed; 2M BRs vs SimpleAgent committed (mean 0.743) and written into section 2. Still running: 2M BRs vs PPO targets (1.7M at 21:21, done about 21:50), vs DMC/DQN/NFSP/history (0.8M-1.2M at 21:21, done about 22:30-23:00), DMC 4M (about 23:10), NFSP 2M (cap about 03:50). Below: state at end of run 1.
 
 End of run 1 (about 20:05 UTC). Parts 2 (400k BRs, cross-play of old finals), 3 (greedy) and 4 (DMC and PPO with history: finals, curves) have committed results and findings text. Still running: cross-play and 400k/2M best responses for the history networks, 2M best responses vs old finals (about 22:00 to 22:30), DMC 4M (about 00:00), NFSP 2M (cap about 03:50 at about 1.5M games, amendment 3).
 
@@ -28,10 +28,11 @@ End of run 1 (about 20:05 UTC). Parts 2 (400k BRs, cross-play of old finals), 3 
 ## Next action
 
 1. Check queue (`cat /root/durak/runs/night2_queue/status`, `grep failed runs/night2_queue/log`) and the copy-back (`tail /opt/workspace/durak-night2/copyback.log`, pid in copyback.pid).
-2. Every ~30-60 min: rsync (or rely on copy-back), `.venv/bin/python scripts/analyze_night2.py --collect`, commit `results/night2`.
-3. Fill the RESULTS PENDING parts of `docs/research/night2/findings.md` as pieces finish: history cross-play and BRs (about 20:45 for 400k BRs vs history finals), section 2a' (2M BRs, about 22:30; vs history finals about 23:00), section 1 (DMC 4M about 00:00, then its BRs; NFSP 2M about 03:50, then its 400k BR about 04:30), limitations.
-4. When DMC 4M / NFSP 2M finish: `git add -f runs/n2_dmc4m_s*/last.pt runs/n2_nfsp2m_s*/last.pt`.
-5. Finishing (06:30 at the latest): stop jobs, final copy, findings + MORNING-REPORT, commit, destroy the instance (see task file), create DONE.
+2. Collect: `rsync -az -e "ssh -p 51603" --include='*/' --include='*.json' --include='*.csv' --exclude='*' root@62.107.25.205:/root/durak/runs/ runs/` then `.venv/bin/python scripts/analyze_night2.py --collect`, commit `results/night2`.
+3. Write the 2M BR results into findings section 2 (paragraph "Best responses (2,000,000 games, amendment 2)", replace its RESULTS PENDING) and section 3's last RESULTS PENDING (greedy vs sampled exploitability at 2M) and section 4 (2M BRs vs history). Interim curves (not final numbers, do not cite): BR vs PPO targets ~0.45-0.50 at 1.5-1.7M; BR vs DMC 400k rising to 0.65-0.84 at 0.8M, so DMC may turn out much more exploitable at 2M.
+4. Section 1 when DMC 4M ends (~23:10): `git add -f runs/n2_dmc4m_s*/last.pt` (copy last.pt back first: copy-back covers runs/), write section 1 DMC part. DMC 4M curves look flat at ~0.6-0.67 from 400k to 1.3M. Then its BRs (400k ~23:45, 2M ~01:30-02:30) and cross-play.
+5. NFSP 2M ends by cap ~03:50 (~1.5M games): last.pt, section 1 NFSP part with amendment 3 gain, its 400k BR (~04:30), cross-play.
+6. Finishing (06:30 at the latest): stop jobs, final copy, findings (remove DRAFT line, fill Limitations last bullet) + MORNING-REPORT, commit, destroy the instance (see task file), create DONE.
 
 ## Decisions (with reasons)
 
@@ -46,4 +47,4 @@ End of run 1 (about 20:05 UTC). Parts 2 (400k BRs, cross-play of old finals), 3 
 
 Run 1: 18:38 start; preregistration committed 18:46; queue launched 18:47; 18:52 all 36 first jobs running, 123 cross-play/eval jobs done, 0 failed. 19:12 amendment 2, queue restarted (54 running). 19:45 amendment 3. 19:58: 380 done, 48 running, 0 failed.
 
-Run 2: 19:58 start; queue healthy (404 done, 48 running, 0 failed). NFSP 2M at 200k games after ~4100 s (~47 games/s, so ~1.5M at the cap, as amendment 3 says). DMC 4M at 1M games after ~3900 s (finish ~23:10). 20:09 history cross-play collected and committed. 20:35 400k BRs vs history finals committed and written into findings section 4. 2M BRs vs PPO targets at 1.1M games at 20:31 (curve 0.44-0.51), so done about 21:40; vs DMC/DQN/NFSP slower (0.5-0.8M at 20:31, so about 23:00+); vs history at 0.4M.
+Run 2: 19:58 start; queue healthy (404 done, 48 running, 0 failed). NFSP 2M at 200k games after ~4100 s (~47 games/s, so ~1.5M at the cap, as amendment 3 says). DMC 4M at 1M games after ~3900 s (finish ~23:10). 20:09 history cross-play collected and committed. 20:35 400k BRs vs history finals committed and written into findings section 4. 2M BRs vs PPO targets at 1.1M games at 20:31 (curve 0.44-0.51), so done about 21:40; vs DMC/DQN/NFSP slower (0.5-0.8M at 20:31, so about 23:00+); vs history at 0.4M. 20:42 queue: 465 done, 39 running, 0 pending, 0 failed (machine no longer full). 21:25 2M BRs vs SimpleAgent committed; run 2 ends.
