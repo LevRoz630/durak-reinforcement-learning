@@ -43,6 +43,8 @@ All numbers in this section are in `results/night2/summary.md`, made from `resul
 
 The last point is a limit of the measurement, not proof that PPO cannot be exploited. The best response's learning curves against the PPO targets were still rising when the budget ran out: at 200,000 games they stood between 0.19 and 0.28, and at the end between 0.36 and 0.42. A best response that starts from nothing against a strong opponent wins rarely at first and so learns slowly. That is why amendment 2 added best responses of 2,000,000 games against the same targets; their results are below (RESULTS PENDING).
 
+**Best responses (2,000,000 games, amendment 2).** Against the calibration target, SimpleAgent, the longer best responses scored 0.735 [0.721, 0.748], 0.759 [0.746, 0.773] and 0.736 [0.722, 0.750] (mean 0.743, against 0.663 after 400,000 games), so five times the games bought about 0.08 against a fixed rule-based opponent. Against the other targets: RESULTS PENDING. Learning curves of both budgets: `results/night2/figures/br_curves.png`.
+
 The greedy and sampled best responses agree closely. The greedy one scored a little higher against most targets, by up to 0.05 (against SimpleAgent seed 2: 0.702 against 0.649), and the verdicts are the same for both.
 
 ## 3. Greedy against sampled
