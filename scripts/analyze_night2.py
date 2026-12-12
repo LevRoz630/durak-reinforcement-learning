@@ -138,13 +138,13 @@ def part1(out, S):
                 out.append(f"| {LABEL[tag]} | {s} | not started | | | | | |")
                 continue
             g400, s400 = at_games(lg["games"], lg["score"], 400_000)
-            gm = gain_metric(lg["games"], lg["score"], budget, finished=fe is not None)
+            gm = gain_metric(lg["games"], lg["score"], budget, finished=fe is not None or STOPPED)
             gains.append(gm)
             gps = lg["games"][-1] / lg["train_seconds"][-1] if lg["train_seconds"][-1] > 0 else float("nan")
             S["budget"][f"{tag}_s{s}"] = {"games": int(lg["games"][-1]), "final": fe and fe["score"],
                                           "final_ci": fe and fe["score_ci95"], "curve_400k": s400,
                                           "old_final": ofe and ofe["score"], "gain": gm}
-            out.append(f"| {LABEL[tag]} | {s} | {lg['games'][-1]:,}{'' if fe else ' (running)'} | {fmt(fe)} | "
+            out.append(f"| {LABEL[tag]} | {s} | {lg['games'][-1]:,}{'' if fe else (' (stopped early, amendment 4)' if STOPPED else ' (running)')} | {fmt(fe)} | "
                        f"{'' if s400 is None else f'{s400:.3f} ({g400:,})'} | {fmt(ofe)} | "
                        f"{'' if gm is None else f'{gm:+.3f}'} | {gps:.0f} |")
         if len(gains) == 3 and all(x is not None for x in gains):
@@ -472,6 +472,11 @@ def part4(out, S):
     fig.tight_layout()
     fig.savefig(f"{FIG}/history_curves.png", dpi=130)
     plt.close(fig)
+
+
+# amendment 4: if access to the compute machine is lost for good, runs without a final eval
+# are read as stopped early (pass --stopped)
+STOPPED = "--stopped" in sys.argv
 
 
 def main():
