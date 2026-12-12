@@ -2,7 +2,7 @@
 
 ## Stage
 
-**Run 4 (22:47-23:30 UTC): SSH still refused. Findings and MORNING-REPORT written from local data under amendment 4 (complete, committed).** Amendment 5 (clerical): NFSP 2M gain not computable (comparison points before game 0). Analysis script now lists unfinished 2M BRs with games reached and last curve point. DMC 4M / NFSP 2M `last.pt` (3.0M / 0.5M games) committed. Only open items: regain access (then update) or finish at 06:15 (DONE). Older notes below.
+**Run 4 (22:47-22:50 UTC): SSH still refused. Findings and MORNING-REPORT written from local data under amendment 4 (complete, committed).** Amendment 5 (clerical): NFSP 2M gain not computable (comparison points before game 0). Analysis script now lists unfinished 2M BRs with games reached and last curve point. DMC 4M / NFSP 2M `last.pt` (3.0M / 0.5M games) committed. Only open items: regain access (then update) or finish at 06:15 (DONE). Older notes below.
 
 **INCIDENT (run 3, found 22:45 UTC): the compute machine refuses our SSH key since about 22:10** (`Permission denied (publickey)`, host key unchanged, vast.ai banner still shown). Last good copy-back 22:08; everything up to then is in `runs/` locally and collected into `results/night2` (commit "interim snapshot"). No vast.ai credentials on this box, so it cannot be fixed or destroyed from here. Amendment 4 (committed 22:55) fixes how to read results if access never returns; `scripts/analyze_night2.py --stopped` applies it (unfinished DMC 4M / NFSP 2M get the amendment-3 gain, labelled stopped early). The copy-back loop keeps retrying every 15 min (log shows FAILED while access is lost).
 
@@ -38,7 +38,7 @@ End of run 1 (about 20:05 UTC). Parts 2 (400k BRs, cross-play of old finals), 3 
 
 ## Decisions (with reasons)
 
-- Run 4 (23:10): findings and MORNING-REPORT written now, not at 06:30, so a complete report exists even if no later run regains access. DONE is not created yet because access may return and the jobs on the machine (DMC 4M finals ~23:20, 2M BRs ~00:00) would then give the planned results. No evaluation on the dev box: the task reserves it for editing and analysis.
+- Run 4 (22:50): findings and MORNING-REPORT written now, not at 06:30, so a complete report exists even if no later run regains access. DONE is not created yet because access may return and the jobs on the machine (DMC 4M finals ~23:20, 2M BRs ~00:00) would then give the planned results. No evaluation on the dev box: the task reserves it for editing and analysis.
 - Run 4: amendment 5 (NFSP gain not computable), labelled as written after seeing the numbers; the mechanical +0.2 compared against the untrained network.
 
 - Run 3 (22:55): compute access lost; amendment 4 written before the outcome is known, fixing a fallback reading from data copied by 22:08. Chosen over waiting because nobody can restore the key tonight and the findings must be written regardless.
@@ -62,4 +62,4 @@ Run 3: 21:21 start; queue healthy (468 done, 36 running, 201 waiting, 0 failed),
 21:45 2M BRs vs PPO targets collected and committed, findings sections 2 and 3 written.
 22:45 found SSH refused since ~22:10 (copy-back FAILED 22:23, 22:38). Interim snapshot committed, amendment 4 and --stopped flag committed. Run 3 ends ~23:00.
 
-Run 4: 22:47 start; SSH refused (copy-back FAILED since 22:23). 23:00 summary regenerated with --stopped, amendment 5, last.pt files committed. 23:15 findings sections 1, 2, 4 and limitations written. 23:25 MORNING-REPORT written. Run 4 ends ~23:30.
+Run 4: 22:47 start; SSH refused (copy-back FAILED since 22:23). By 22:50 (run was quick): summary regenerated with --stopped, amendment 5, last.pt files committed, findings sections 1, 2, 4 and limitations written, MORNING-REPORT written. SSH still refused at 22:50. Run 4 ends.
