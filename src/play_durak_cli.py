@@ -1,5 +1,5 @@
-from engine.game import Game
-from engine.game_state import Phase
+from engine.legacy.game import Game
+from engine.legacy.game_state import Phase
 
 
 def card_label(card) -> str:
