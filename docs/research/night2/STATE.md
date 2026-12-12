@@ -2,7 +2,7 @@
 
 ## Stage
 
-**Run 7 (23:22 UTC): SSH still refused, copy-back loop alive (FAILED 22:23 through 23:08); nothing changed.** Run 6 (23:07 UTC): same. Run 5 (22:51 UTC): same. Run 4 (22:47-22:50 UTC): SSH still refused. Findings and MORNING-REPORT written from local data under amendment 4 (complete, committed).** Amendment 5 (clerical): NFSP 2M gain not computable (comparison points before game 0). Analysis script now lists unfinished 2M BRs with games reached and last curve point. DMC 4M / NFSP 2M `last.pt` (3.0M / 0.5M games) committed. Only open items: regain access (then update) or finish at 06:15 (DONE). Older notes below.
+**Run 8 (23:37 UTC): SSH still refused, copy-back loop alive (FAILED 22:23 through 23:23); nothing changed.** Run 7 (23:22 UTC): SSH still refused, copy-back loop alive (FAILED 22:23 through 23:08); nothing changed.** Run 6 (23:07 UTC): same. Run 5 (22:51 UTC): same. Run 4 (22:47-22:50 UTC): SSH still refused. Findings and MORNING-REPORT written from local data under amendment 4 (complete, committed).** Amendment 5 (clerical): NFSP 2M gain not computable (comparison points before game 0). Analysis script now lists unfinished 2M BRs with games reached and last curve point. DMC 4M / NFSP 2M `last.pt` (3.0M / 0.5M games) committed. Only open items: regain access (then update) or finish at 06:15 (DONE). Older notes below.
 
 **INCIDENT (run 3, found 22:45 UTC): the compute machine refuses our SSH key since about 22:10** (`Permission denied (publickey)`, host key unchanged, vast.ai banner still shown). Last good copy-back 22:08; everything up to then is in `runs/` locally and collected into `results/night2` (commit "interim snapshot"). No vast.ai credentials on this box, so it cannot be fixed or destroyed from here. Amendment 4 (committed 22:55) fixes how to read results if access never returns; `scripts/analyze_night2.py --stopped` applies it (unfinished DMC 4M / NFSP 2M get the amendment-3 gain, labelled stopped early). The copy-back loop keeps retrying every 15 min (log shows FAILED while access is lost).
 
@@ -69,3 +69,5 @@ Run 5: 22:51 start; SSH still refused (id_ed25519 offered, Permission denied pub
 Run 6: 23:06 start; SSH still refused (Permission denied publickey), copy-back alive (last ok 22:08, FAILED through 22:53). No other work per Next action. Run 6 ends 23:08.
 
 Run 7: 23:22 start; SSH still refused (Permission denied publickey), copy-back alive (last ok 22:08, FAILED through 23:08). No other work per Next action. Run 7 ends 23:23.
+
+Run 8: 23:37 start; SSH still refused (Permission denied publickey), copy-back alive (last ok 22:08, FAILED through 23:23). No other work per Next action. Run 8 ends 23:38.
