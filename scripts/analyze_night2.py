@@ -103,13 +103,19 @@ def at_games(g, s, target):
     return (int(g[i]), float(s[i])) if i < len(g) else (None, None)
 
 
-def gain_metric(g, s, budget):
+def gain_metric(g, s, budget, finished=False):
     """Mean of the curve points nearest 90/95/100% minus mean of those nearest 60/65/70%."""
     def near(frac):
         return float(s[np.argmin(np.abs(g - frac * budget))])
-    if g[-1] < 0.999 * budget:
+    if g[-1] >= 0.999 * budget:
+        return float(np.mean([near(f) for f in (0.9, 0.95, 1.0)]) - np.mean([near(f) for f in (0.6, 0.65, 0.7)]))
+    if not finished:
         return None
-    return float(np.mean([near(f) for f in (0.9, 0.95, 1.0)]) - np.mean([near(f) for f in (0.6, 0.65, 0.7)]))
+    # amendment 3: run stopped by the time cap; last three curve points minus the three
+    # points 30% of the budget earlier
+    last3 = s[-3:]
+    earlier = [float(s[np.argmin(np.abs(g - (x - 0.3 * budget)))]) for x in g[-3:]]
+    return float(np.mean(last3) - np.mean(earlier))
 
 
 # ---------------------------------------------------------------- 1. larger budget
@@ -132,7 +138,7 @@ def part1(out, S):
                 out.append(f"| {LABEL[tag]} | {s} | not started | | | | | |")
                 continue
             g400, s400 = at_games(lg["games"], lg["score"], 400_000)
-            gm = gain_metric(lg["games"], lg["score"], budget)
+            gm = gain_metric(lg["games"], lg["score"], budget, finished=fe is not None)
             gains.append(gm)
             gps = lg["games"][-1] / lg["train_seconds"][-1] if lg["train_seconds"][-1] > 0 else float("nan")
             S["budget"][f"{tag}_s{s}"] = {"games": int(lg["games"][-1]), "final": fe and fe["score"],
