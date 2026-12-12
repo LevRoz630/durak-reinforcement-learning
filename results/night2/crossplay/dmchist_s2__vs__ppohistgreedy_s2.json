@@ -1,0 +1,1 @@
+{"n_deals": 2000, "n_games": 4000, "seed0": 0, "score": 0.428, "score_ci95": [0.4134562545035148, 0.4425437454964852], "win_rate": 0.39425, "draw_rate": 0.0675, "loss_rate": 0.53825, "a": "runs/n2_dmchist_s2", "a_mode": "default", "b": "runs/n2_ppohist_s2", "b_mode": "greedy", "seconds": 13.429870367050171}

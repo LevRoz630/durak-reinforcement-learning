@@ -1,7 +1,7 @@
 {
  "budget": {
   "dmc4m_s1": {
-   "games": 800000,
+   "games": 1000000,
    "final": null,
    "final_ci": null,
    "curve_400k": 0.5725,
@@ -9,7 +9,7 @@
    "gain": null
   },
   "dmc4m_s2": {
-   "games": 800000,
+   "games": 1000000,
    "final": null,
    "final_ci": null,
    "curve_400k": 0.616,
@@ -17,7 +17,7 @@
    "gain": null
   },
   "dmc4m_s3": {
-   "games": 800000,
+   "games": 1000000,
    "final": null,
    "final_ci": null,
    "curve_400k": 0.5905,
@@ -34,7 +34,7 @@
    "gain": null
   },
   "nfsp2m_s2": {
-   "games": 100032,
+   "games": 200000,
    "final": null,
    "final_ci": null,
    "curve_400k": null,
@@ -42,7 +42,7 @@
    "gain": null
   },
   "nfsp2m_s3": {
-   "games": 100032,
+   "games": 200000,
    "final": null,
    "final_ci": null,
    "curve_400k": null,
@@ -373,6 +373,8 @@
    "ppo|ppogreedy": 0.48458333333333337,
    "ppo|bcppo": 0.5109027777777778,
    "ppo|bcppogreedy": 0.48787499999999995,
+   "ppo|ppohist": 0.5478333333333333,
+   "ppo|ppohistgreedy": 0.5362083333333333,
    "ppo|dmc": 0.6345000000000001,
    "ppo|dmchist": 0.62175,
    "ppo|dqn": 0.7843055555555556,
@@ -381,6 +383,8 @@
    "ppogreedy|ppogreedy": null,
    "ppogreedy|bcppo": 0.5224722222222222,
    "ppogreedy|bcppogreedy": 0.5053888888888889,
+   "ppogreedy|ppohist": 0.5604583333333334,
+   "ppogreedy|ppohistgreedy": 0.5445416666666666,
    "ppogreedy|dmc": 0.6535277777777778,
    "ppogreedy|dmchist": 0.6363333333333334,
    "ppogreedy|dqn": 0.7991111111111111,
@@ -389,6 +393,8 @@
    "bcppo|ppogreedy": 0.4775277777777778,
    "bcppo|bcppo": null,
    "bcppo|bcppogreedy": 0.48344444444444445,
+   "bcppo|ppohist": 0.5455833333333334,
+   "bcppo|ppohistgreedy": 0.5282777777777778,
    "bcppo|dmc": 0.6281388888888889,
    "bcppo|dmchist": 0.6179722222222223,
    "bcppo|dqn": 0.7792777777777777,
@@ -397,14 +403,38 @@
    "bcppogreedy|ppogreedy": 0.4946111111111111,
    "bcppogreedy|bcppo": 0.5165555555555555,
    "bcppogreedy|bcppogreedy": null,
+   "bcppogreedy|ppohist": 0.5638333333333333,
+   "bcppogreedy|ppohistgreedy": 0.542625,
    "bcppogreedy|dmc": 0.6459583333333333,
    "bcppogreedy|dmchist": 0.637263888888889,
    "bcppogreedy|dqn": 0.7925694444444445,
    "bcppogreedy|nfsp": 0.8849027777777779,
+   "ppohist|ppo": 0.4521666666666666,
+   "ppohist|ppogreedy": 0.43954166666666666,
+   "ppohist|bcppo": 0.4544166666666667,
+   "ppohist|bcppogreedy": 0.43616666666666665,
+   "ppohist|ppohist": null,
+   "ppohist|ppohistgreedy": 0.474375,
+   "ppohist|dmc": 0.5902083333333333,
+   "ppohist|dmchist": 0.5790416666666667,
+   "ppohist|dqn": 0.7447083333333332,
+   "ppohist|nfsp": 0.8522916666666666,
+   "ppohistgreedy|ppo": 0.46379166666666666,
+   "ppohistgreedy|ppogreedy": 0.45545833333333335,
+   "ppohistgreedy|bcppo": 0.4717222222222222,
+   "ppohistgreedy|bcppogreedy": 0.45737500000000003,
+   "ppohistgreedy|ppohist": 0.525625,
+   "ppohistgreedy|ppohistgreedy": null,
+   "ppohistgreedy|dmc": 0.595125,
+   "ppohistgreedy|dmchist": 0.5872916666666667,
+   "ppohistgreedy|dqn": 0.7600833333333332,
+   "ppohistgreedy|nfsp": 0.8622916666666667,
    "dmc|ppo": 0.36550000000000005,
    "dmc|ppogreedy": 0.34647222222222224,
    "dmc|bcppo": 0.3718611111111111,
    "dmc|bcppogreedy": 0.35404166666666664,
+   "dmc|ppohist": 0.4097916666666667,
+   "dmc|ppohistgreedy": 0.40487500000000004,
    "dmc|dmc": null,
    "dmc|dmchist": 0.48508333333333337,
    "dmc|dqn": 0.6800972222222222,
@@ -413,6 +443,8 @@
    "dmchist|ppogreedy": 0.3636666666666667,
    "dmchist|bcppo": 0.3820277777777778,
    "dmchist|bcppogreedy": 0.3627361111111111,
+   "dmchist|ppohist": 0.4209583333333333,
+   "dmchist|ppohistgreedy": 0.4127083333333333,
    "dmchist|dmc": 0.5149166666666667,
    "dmchist|dmchist": null,
    "dmchist|dqn": 0.6847916666666666,
@@ -421,6 +453,8 @@
    "dqn|ppogreedy": 0.20088888888888887,
    "dqn|bcppo": 0.2207222222222222,
    "dqn|bcppogreedy": 0.20743055555555553,
+   "dqn|ppohist": 0.2552916666666667,
+   "dqn|ppohistgreedy": 0.23991666666666664,
    "dqn|dmc": 0.3199027777777778,
    "dqn|dmchist": 0.3152083333333333,
    "dqn|dqn": null,
@@ -429,6 +463,8 @@
    "nfsp|ppogreedy": 0.10805555555555556,
    "nfsp|bcppo": 0.12477777777777778,
    "nfsp|bcppogreedy": 0.11509722222222224,
+   "nfsp|ppohist": 0.14770833333333333,
+   "nfsp|ppohistgreedy": 0.13770833333333332,
    "nfsp|dmc": 0.2545277777777778,
    "nfsp|dmchist": 0.23304166666666667,
    "nfsp|dqn": 0.4629722222222222,
@@ -438,6 +474,8 @@
    "ppo|ppogreedy": "not decided",
    "ppo|bcppo": "not decided",
    "ppo|bcppogreedy": "not decided",
+   "ppo|ppohist": "beats",
+   "ppo|ppohistgreedy": "beats",
    "ppo|dmc": "beats",
    "ppo|dmchist": "beats",
    "ppo|dqn": "beats",
@@ -445,6 +483,8 @@
    "ppogreedy|ppo": "not decided",
    "ppogreedy|bcppo": "not decided",
    "ppogreedy|bcppogreedy": "not decided",
+   "ppogreedy|ppohist": "beats",
+   "ppogreedy|ppohistgreedy": "beats",
    "ppogreedy|dmc": "beats",
    "ppogreedy|dmchist": "beats",
    "ppogreedy|dqn": "beats",
@@ -452,6 +492,8 @@
    "bcppo|ppo": "not decided",
    "bcppo|ppogreedy": "not decided",
    "bcppo|bcppogreedy": "not decided",
+   "bcppo|ppohist": "beats",
+   "bcppo|ppohistgreedy": "beats",
    "bcppo|dmc": "beats",
    "bcppo|dmchist": "beats",
    "bcppo|dqn": "beats",
@@ -459,14 +501,36 @@
    "bcppogreedy|ppo": "not decided",
    "bcppogreedy|ppogreedy": "not decided",
    "bcppogreedy|bcppo": "not decided",
+   "bcppogreedy|ppohist": "beats",
+   "bcppogreedy|ppohistgreedy": "beats",
    "bcppogreedy|dmc": "beats",
    "bcppogreedy|dmchist": "beats",
    "bcppogreedy|dqn": "beats",
    "bcppogreedy|nfsp": "beats",
+   "ppohist|ppo": "loses to",
+   "ppohist|ppogreedy": "loses to",
+   "ppohist|bcppo": "loses to",
+   "ppohist|bcppogreedy": "loses to",
+   "ppohist|ppohistgreedy": "loses to",
+   "ppohist|dmc": "beats",
+   "ppohist|dmchist": "beats",
+   "ppohist|dqn": "beats",
+   "ppohist|nfsp": "beats",
+   "ppohistgreedy|ppo": "loses to",
+   "ppohistgreedy|ppogreedy": "loses to",
+   "ppohistgreedy|bcppo": "loses to",
+   "ppohistgreedy|bcppogreedy": "loses to",
+   "ppohistgreedy|ppohist": "beats",
+   "ppohistgreedy|dmc": "beats",
+   "ppohistgreedy|dmchist": "beats",
+   "ppohistgreedy|dqn": "beats",
+   "ppohistgreedy|nfsp": "beats",
    "dmc|ppo": "loses to",
    "dmc|ppogreedy": "loses to",
    "dmc|bcppo": "loses to",
    "dmc|bcppogreedy": "loses to",
+   "dmc|ppohist": "loses to",
+   "dmc|ppohistgreedy": "loses to",
    "dmc|dmchist": "not decided",
    "dmc|dqn": "beats",
    "dmc|nfsp": "beats",
@@ -474,6 +538,8 @@
    "dmchist|ppogreedy": "loses to",
    "dmchist|bcppo": "loses to",
    "dmchist|bcppogreedy": "loses to",
+   "dmchist|ppohist": "loses to",
+   "dmchist|ppohistgreedy": "loses to",
    "dmchist|dmc": "not decided",
    "dmchist|dqn": "beats",
    "dmchist|nfsp": "beats",
@@ -481,6 +547,8 @@
    "dqn|ppogreedy": "loses to",
    "dqn|bcppo": "loses to",
    "dqn|bcppogreedy": "loses to",
+   "dqn|ppohist": "loses to",
+   "dqn|ppohistgreedy": "loses to",
    "dqn|dmc": "loses to",
    "dqn|dmchist": "loses to",
    "dqn|nfsp": "not decided",
@@ -488,6 +556,8 @@
    "nfsp|ppogreedy": "loses to",
    "nfsp|bcppo": "loses to",
    "nfsp|bcppogreedy": "loses to",
+   "nfsp|ppohist": "loses to",
+   "nfsp|ppohistgreedy": "loses to",
    "nfsp|dmc": "loses to",
    "nfsp|dmchist": "loses to",
    "nfsp|dqn": "not decided"
@@ -549,7 +619,35 @@
     0.04130889753882956
    ]
   },
-  "bcppo_verdict": "not decided"
+  "bcppo_verdict": "not decided",
+  "ppohist_s1": {
+   "sampled": 0.6495,
+   "greedy": 0.667375,
+   "diff": 0.017875,
+   "diff_ci": [
+    0.0005244273704645003,
+    0.0352255726295355
+   ]
+  },
+  "ppohist_s2": {
+   "sampled": 0.64375,
+   "greedy": 0.651125,
+   "diff": 0.007375,
+   "diff_ci": [
+    -0.009132127070134125,
+    0.023882127070134124
+   ]
+  },
+  "ppohist_s3": {
+   "sampled": 0.67075,
+   "greedy": 0.676375,
+   "diff": 0.005625,
+   "diff_ci": [
+    -0.010941554410921572,
+    0.02219155441092157
+   ]
+  },
+  "ppohist_verdict": "not decided"
  },
  "hist": {
   "ppo_s1": {
@@ -577,20 +675,30 @@
    "auc": 0.63031912
   },
   "ppohist_s1": {
-   "final": null,
-   "ci": null,
-   "auc": null
+   "final": 0.6495,
+   "ci": [
+    0.6351795451359338,
+    0.6638204548640662
+   ],
+   "auc": 0.59759296
   },
   "ppohist_s2": {
-   "final": null,
-   "ci": null,
-   "auc": null
+   "final": 0.64375,
+   "ci": [
+    0.629217329288496,
+    0.658282670711504
+   ],
+   "auc": 0.59452312
   },
   "ppohist_s3": {
-   "final": null,
-   "ci": null,
-   "auc": null
+   "final": 0.67075,
+   "ci": [
+    0.6566190309004001,
+    0.6848809690995998
+   ],
+   "auc": 0.60103808
   },
+  "ppohist_verdict": "history hurts",
   "dmc_s1": {
    "final": 0.60525,
    "ci": [

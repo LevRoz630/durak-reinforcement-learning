@@ -1,0 +1,1 @@
+{"n_deals": 2000, "n_games": 4000, "seed0": 0, "score": 0.559625, "score_ci95": [0.5452074900491073, 0.5740425099508928], "win_rate": 0.5325, "draw_rate": 0.05425, "loss_rate": 0.41325, "a": "runs/main_ppo_s3", "a_mode": "greedy", "b": "runs/n2_ppohist_s2", "b_mode": "default", "seconds": 7.570614576339722}
