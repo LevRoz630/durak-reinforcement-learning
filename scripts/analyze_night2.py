@@ -43,7 +43,7 @@ COLOR = {"dqn": "#2a78d6", "nfsp": "#eb6834", "nfsp2m": "#eb6834", "ppo": "#1baf
 
 # ---------------------------------------------------------------- collect
 def collect() -> None:
-    for d in sorted(glob.glob("runs/n2_*_s*")) + sorted(glob.glob("runs/br_*")):
+    for d in sorted(glob.glob("runs/n2_*_s*")) + sorted(glob.glob("runs/br_*")) + sorted(glob.glob("runs/br2m_*")):
         dst = os.path.join(RES, "runs", os.path.basename(d))
         os.makedirs(dst, exist_ok=True)
         for f in ("train_log.csv", "config.json", "final_eval.json", "summary.json"):
@@ -187,53 +187,57 @@ def part1(out, S):
 
 
 # ---------------------------------------------------------------- 2. best responses
-def part2_br(out, S):
-    out.append("## 2a. Best responses\n")
-    out.append("A fresh PPO network trained for 400,000 games against each frozen target, then "
+def part2_br(out, S, prefix="br", budget=400_000):
+    key = prefix
+    if prefix == "br":
+        out.append("## 2a. Best responses (400,000 games, preregistered)\n")
+    else:
+        out.append("## 2a'. Best responses (2,000,000 games, amendment 2)\n")
+    out.append(f"A fresh PPO network trained for {budget:,} games against each frozen target, then "
                "evaluated against it on 2,000 deals (seats swapped). Sampled is the primary score; a "
                "target is exploitable if the CI lower bound is above 0.5. The score at 40,000 games is "
                "the best response's curve point there (500 deals).\n")
-    out.append("| Target | Seed | Best response sampled [95% CI] | Greedy [95% CI] | Curve at 40k | Curve at 200k | Exploitable |")
+    out.append(f"| Target | Seed | Best response sampled [95% CI] | Greedy [95% CI] | Curve at 40k | Curve at {budget // 2000}k | Exploitable |")
     out.append("|---|---|---|---|---|---|---|")
-    S["br"] = {}
+    S[key] = {}
     for pre in ORDER:
         vals = []
         for s in SEEDS:
             tag = "simple_s%d" % s if pre == "simple" else f"{pre}_s{s}"
-            d = f"{RES}/runs/br_{tag}"
+            d = f"{RES}/runs/{prefix}_{tag}"
             fe = jload(f"{d}/final_eval.json")
             lg = read_log(f"{d}/train_log.csv")
             if fe is None and lg is None:
                 continue
             c40 = at_games(lg["games"], lg["score"], 40_000)[1] if lg is not None else None
-            c200 = at_games(lg["games"], lg["score"], 200_000)[1] if lg is not None else None
+            c200 = at_games(lg["games"], lg["score"], budget // 2)[1] if lg is not None else None
             if fe:
                 ex = "yes" if fe["sampled"]["score_ci95"][0] > 0.5 else ("no" if fe["sampled"]["score_ci95"][1] < 0.5 else "not decided")
                 vals.append(fe["sampled"]["score"])
-                S["br"][tag] = {"sampled": fe["sampled"]["score"], "sampled_ci": fe["sampled"]["score_ci95"],
+                S[key][tag] = {"sampled": fe["sampled"]["score"], "sampled_ci": fe["sampled"]["score_ci95"],
                                 "greedy": fe["greedy"]["score"], "greedy_ci": fe["greedy"]["score_ci95"]}
             out.append(f"| {LABEL[pre]} | {s} | {fmt(fe and fe['sampled'])} | {fmt(fe and fe['greedy'])} | "
                        f"{'' if c40 is None else f'{c40:.3f}'} | {'' if c200 is None else f'{c200:.3f}'} | "
                        f"{ex if fe else 'running (' + str(lg['games'][-1]) + ' games)'} |")
         if vals:
-            S["br"][f"{pre}_mean"] = float(np.mean(vals))
+            S[key][f"{pre}_mean"] = float(np.mean(vals))
     out.append("\nMean best-response score (sampled) per target, over the seeds that finished:\n")
     out.append("| Target | Mean | Seeds |")
     out.append("|---|---|---|")
     for pre in ORDER:
-        if f"{pre}_mean" in S["br"]:
-            n = sum(1 for s in SEEDS if (f"simple_s{s}" if pre == "simple" else f"{pre}_s{s}") in S["br"])
-            out.append(f"| {LABEL[pre]} | {S['br'][f'{pre}_mean']:.3f} | {n} |")
+        if f"{pre}_mean" in S[key]:
+            n = sum(1 for s in SEEDS if (f"simple_s{s}" if pre == "simple" else f"{pre}_s{s}") in S[key])
+            out.append(f"| {LABEL[pre]} | {S[key][f'{pre}_mean']:.3f} | {n} |")
     out.append("")
     # figure: per target, the three seeds' scores with CIs
-    pres = [p for p in ORDER if f"{p}_mean" in S["br"]]
+    pres = [p for p in ORDER if f"{p}_mean" in S[key]]
     if pres:
         fig, ax = plt.subplots(figsize=(10, 4.5))
         for i, p in enumerate(pres):
             for j, s in enumerate(SEEDS):
                 tag = f"simple_s{s}" if p == "simple" else f"{p}_s{s}"
-                if tag in S["br"]:
-                    r = S["br"][tag]
+                if tag in S[key]:
+                    r = S[key][tag]
                     x = i + (j - 1) * 0.18
                     ax.errorbar(x, r["sampled"], yerr=[[r["sampled"] - r["sampled_ci"][0]], [r["sampled_ci"][1] - r["sampled"]]],
                                 fmt="o", color="#2a78d6", ms=4, capsize=2)
@@ -241,11 +245,11 @@ def part2_br(out, S):
         ax.set_xticks(range(len(pres)))
         ax.set_xticklabels([LABEL[p] for p in pres], rotation=35, ha="right", fontsize=8)
         ax.set_ylabel("best response's score vs target")
-        ax.set_title("Fresh PPO best response (400,000 games) against each frozen target; dots are seeds, bars 95% CI",
+        ax.set_title(f"Fresh PPO best response ({budget:,} games) against each frozen target; dots are seeds, bars 95% CI",
                      fontsize=9)
         ax.grid(alpha=0.25, axis="y")
         fig.tight_layout()
-        fig.savefig(f"{FIG}/best_response.png", dpi=130)
+        fig.savefig(f"{FIG}/{prefix}_best_response.png", dpi=130)
         plt.close(fig)
 
 
@@ -437,6 +441,7 @@ def main():
     S = {}
     part1(out, S)
     part2_br(out, S)
+    part2_br(out, S, "br2m", 2_000_000)
     part2_xp(out, S)
     part3(out, S)
     part4(out, S)
