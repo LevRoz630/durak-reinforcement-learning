@@ -29,11 +29,27 @@ RESULTS PENDING.
 
 ## 2. Cross-play and best responses
 
-RESULTS PENDING.
+All numbers in this section are in `results/night2/summary.md`, made from `results/night2/runs/br_*/final_eval.json` and `results/night2/crossplay/*.json`. Figures: `results/night2/figures/br_best_response.png` and `crossplay.png`.
+
+**Against each other.** Last night's ranking against SimpleAgent holds when the learners play each other, and the gaps get larger. Every PPO network (from scratch or cloned, sampled or greedy) beat every DMC network, every DQN control network and every NFSP network, on all 9 seed pairings of each pair of learners. PPO from scratch, sampled, scored on average 0.63 against DMC, 0.78 against the DQN control and 0.88 against NFSP's average policy. DMC beat the DQN control (0.68) and NFSP (0.75) on every pairing. The DQN control and NFSP were not separated: the DQN control scored 0.54 on average against NFSP, but not every pairing's interval was above 0.5. The two PPO learners could not be told apart in play against each other either: PPO from scratch scored 0.51 on average against clone then PPO, and no pairing was decided either way. So cloning SimpleAgent first changed neither the score against SimpleAgent nor the result of head-to-head play.
+
+**Best responses (400,000 games, preregistered).** A fresh PPO network trained for 400,000 games against a frozen network found large weaknesses in three of the five learners and none in the PPO learners.
+
+- Against the **DQN control** the best response won almost everything: 0.986 [0.982, 0.989] against seed 1, 0.846 [0.834, 0.857] against seed 2 and 0.889 [0.880, 0.899] against seed 3. The DQN control is deterministic and was trained against one opponent only, so once a counter-strategy is found it works every time.
+- Against **NFSP's average policy** it scored 0.875, 0.872 and 0.850 (all intervals far above 0.5). This is the policy that NFSP builds to be hard to exploit, but after 400,000 games it is far from that goal: it is weak against everything, and a best response beats it more easily than it beats SimpleAgent.
+- Against **SimpleAgent**, the calibration target, it scored 0.668, 0.649 and 0.671, close to what PPO self-play reached against SimpleAgent last night (about 0.70) without ever meeting it.
+- Against **DMC** it scored 0.554 [0.539, 0.569], 0.533 [0.518, 0.547] and 0.617 [0.602, 0.632]: DMC is exploitable on every seed, but much less than the DQN control or NFSP.
+- Against the **PPO learners** the best response did not reach 0.5 against any of the 12 targets (PPO and clone then PPO, sampled and greedy, 3 seeds each). Its scores ran from 0.362 to 0.424, with a mean of 0.40 against PPO sampled, 0.37 against PPO greedy, 0.41 against clone then PPO sampled and 0.40 against it greedy. So within 400,000 games a fresh learner could not even learn to play as well as the PPO networks, let alone exploit them.
+
+The last point is a limit of the measurement, not proof that PPO cannot be exploited. The best response's learning curves against the PPO targets were still rising when the budget ran out: at 200,000 games they stood between 0.19 and 0.28, and at the end between 0.36 and 0.42. A best response that starts from nothing against a strong opponent wins rarely at first and so learns slowly. That is why amendment 2 added best responses of 2,000,000 games against the same targets; their results are below (RESULTS PENDING).
+
+The greedy and sampled best responses agree closely. The greedy one scored a little higher against most targets, by up to 0.05 (against SimpleAgent seed 2: 0.702 against 0.649), and the verdicts are the same for both.
 
 ## 3. Greedy against sampled
 
-RESULTS PENDING.
+Played greedily, always taking their most likely move, the PPO networks scored slightly higher against SimpleAgent than when sampled, but the preregistered rule does not call it decided. For PPO from scratch the greedy-minus-sampled differences, paired on the same 2,000 deals, were +0.022 [+0.007, +0.037], +0.012 [-0.004, +0.028] and +0.009 [-0.006, +0.025] on seeds 1 to 3 (greedy scores 0.727, 0.712 and 0.716). For clone then PPO they were +0.010 [-0.005, +0.026], +0.016 [+0.000, +0.032] and +0.026 [+0.010, +0.041]. All six differences are positive, two of them clearly, and none is larger than 0.03. So sampling costs the PPO networks at most a few hundredths against SimpleAgent, unlike NFSP's average policy, where greedy play scored 0.38 to 0.43 against 0.21 to 0.26 sampled (`results/night2/nfsp_components/nfsp_s*.json`), because NFSP's policy was still spread over many weak moves.
+
+Greedy play did not make the PPO networks easier to exploit at 400,000 best-response games: best responses scored on average 0.37 against PPO greedy and 0.40 against PPO sampled, and 0.40 against clone then PPO greedy and 0.41 sampled, all below 0.5. In cross-play the greedy versions did as well as or slightly better than the sampled ones against every other learner (for example 0.65 against 0.63 for PPO against DMC, and 0.88 for both versions of clone then PPO against NFSP). Whether a longer best response finds that greedy play is more exploitable, as one would expect for a deterministic policy, is part of the 2,000,000-game results (RESULTS PENDING).
 
 ## 4. Move history
 
