@@ -1,0 +1,1 @@
+{"n_deals": 2000, "n_games": 4000, "seed0": 0, "score": 0.115625, "score_ci95": [0.10578833849101632, 0.1254616615089837], "win_rate": 0.108, "draw_rate": 0.01525, "loss_rate": 0.87675, "a": "runs/main_nfsp_s1", "a_mode": "default", "b": "runs/main_ppo_s1", "b_mode": "greedy", "seconds": 7.80651330947876}

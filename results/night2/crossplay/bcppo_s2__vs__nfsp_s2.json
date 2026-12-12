@@ -1,0 +1,1 @@
+{"n_deals": 2000, "n_games": 4000, "seed0": 0, "score": 0.886625, "score_ci95": [0.8768112965056184, 0.8964387034943816], "win_rate": 0.87975, "draw_rate": 0.01375, "loss_rate": 0.1065, "a": "runs/main_bcppo_s2", "a_mode": "default", "b": "runs/main_nfsp_s2", "b_mode": "default", "seconds": 8.254488945007324}

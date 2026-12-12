@@ -1,0 +1,1 @@
+{"n_deals": 2000, "n_games": 4000, "seed0": 0, "score": 0.326125, "score_ci95": [0.3120995297442315, 0.3401504702557685], "win_rate": 0.298, "draw_rate": 0.05625, "loss_rate": 0.64575, "a": "runs/main_dmc_s3", "a_mode": "default", "b": "runs/main_bcppo_s1", "b_mode": "greedy", "seconds": 8.100962162017822}

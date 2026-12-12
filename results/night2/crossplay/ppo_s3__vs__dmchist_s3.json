@@ -1,0 +1,1 @@
+{"n_deals": 2000, "n_games": 4000, "seed0": 0, "score": 0.64125, "score_ci95": [0.6269195719067898, 0.6555804280932102], "win_rate": 0.61275, "draw_rate": 0.057, "loss_rate": 0.33025, "a": "runs/main_ppo_s3", "a_mode": "default", "b": "runs/n2_dmchist_s3", "b_mode": "default", "seconds": 12.969454526901245}
