@@ -53,7 +53,11 @@ Greedy play did not make the PPO networks easier to exploit at 400,000 best-resp
 
 ## 4. Move history
 
-RESULTS PENDING.
+Numbers from `results/night2/summary.md` (section 4); the history runs are in `results/night2/runs/n2_*hist_s*/`, last night's runs without history in `results/learners/`. Curves: `results/night2/figures/history_curves.png`.
+
+**DMC.** With the last 16 moves added to its input, DMC learned about as it did without them. Its final scores were 0.604 [0.589, 0.619], 0.602 [0.587, 0.617] and 0.550 [0.535, 0.565] on seeds 1 to 3, against 0.605, 0.601 and 0.573 without history (mean 0.593); by the preregistered rule there is no clear difference. The curves had the same shape, with the same plateau near 0.3 and the same second rise: the mean score over the curve was 0.446, 0.442 and 0.443 with history against 0.440, 0.443 and 0.452 without, and the first curve point at or above 0.5 came at 220,000, 260,000 and 260,000 games against 280,000, 260,000 and 240,000. Head to head, DMC with history scored 0.51 on average against DMC without it, with no seed pairing decided either way. The only clear change is cost: with the larger input DMC trained at about 140 games per second instead of about 275.
+
+PPO: RESULTS PENDING.
 
 ## Limitations
 
