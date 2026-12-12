@@ -1,7 +1,7 @@
 {
  "budget": {
   "dmc4m_s1": {
-   "games": 1400000,
+   "games": 2200000,
    "final": null,
    "final_ci": null,
    "curve_400k": 0.5725,
@@ -9,7 +9,7 @@
    "gain": null
   },
   "dmc4m_s2": {
-   "games": 1400000,
+   "games": 2200000,
    "final": null,
    "final_ci": null,
    "curve_400k": 0.616,
@@ -17,7 +17,7 @@
    "gain": null
   },
   "dmc4m_s3": {
-   "games": 1400000,
+   "games": 2200000,
    "final": null,
    "final_ci": null,
    "curve_400k": 0.5905,
@@ -26,7 +26,7 @@
   },
   "dmc4m_verdict": "not finished",
   "nfsp2m_s1": {
-   "games": 200000,
+   "games": 300032,
    "final": null,
    "final_ci": null,
    "curve_400k": null,
@@ -34,18 +34,18 @@
    "gain": null
   },
   "nfsp2m_s2": {
-   "games": 200000,
+   "games": 400000,
    "final": null,
    "final_ci": null,
-   "curve_400k": null,
+   "curve_400k": 0.2415,
    "old_final": 0.208,
    "gain": null
   },
   "nfsp2m_s3": {
-   "games": 200000,
+   "games": 400000,
    "final": null,
    "final_ci": null,
-   "curve_400k": null,
+   "curve_400k": 0.269,
    "old_final": 0.263625,
    "gain": null
   },
@@ -477,7 +477,45 @@
   },
   "simple_mean": 0.6627083333333333
  },
- "br2m": {},
+ "br2m": {
+  "simple_s1": {
+   "sampled": 0.734625,
+   "sampled_ci": [
+    0.7208112034047229,
+    0.748438796595277
+   ],
+   "greedy": 0.778375,
+   "greedy_ci": [
+    0.7654929899091993,
+    0.7912570100908007
+   ]
+  },
+  "simple_s2": {
+   "sampled": 0.759375,
+   "sampled_ci": [
+    0.7461185951018796,
+    0.7726314048981204
+   ],
+   "greedy": 0.768,
+   "greedy_ci": [
+    0.7549503272922694,
+    0.7810496727077306
+   ]
+  },
+  "simple_s3": {
+   "sampled": 0.736125,
+   "sampled_ci": [
+    0.7224831199450656,
+    0.7497668800549344
+   ],
+   "greedy": 0.78275,
+   "greedy_ci": [
+    0.7700453325018669,
+    0.795454667498133
+   ]
+  },
+  "simple_mean": 0.743375
+ },
  "xp": {
   "matrix": {
    "ppo|ppo": null,
