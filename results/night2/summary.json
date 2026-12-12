@@ -6,7 +6,7 @@
    "final_ci": null,
    "curve_400k": 0.5725,
    "old_final": 0.60525,
-   "gain": null
+   "gain": 0.0431666666666668
   },
   "dmc4m_s2": {
    "games": 3000000,
@@ -14,7 +14,7 @@
    "final_ci": null,
    "curve_400k": 0.616,
    "old_final": 0.60075,
-   "gain": null
+   "gain": 0.08433333333333326
   },
   "dmc4m_s3": {
    "games": 3000000,
@@ -22,9 +22,9 @@
    "final_ci": null,
    "curve_400k": 0.5905,
    "old_final": 0.573,
-   "gain": null
+   "gain": -0.03816666666666679
   },
-  "dmc4m_verdict": "not finished",
+  "dmc4m_verdict": "mixed",
   "nfsp2m_s1": {
    "games": 500032,
    "final": null,
@@ -49,7 +49,7 @@
    "old_final": 0.263625,
    "gain": null
   },
-  "nfsp2m_verdict": "not finished"
+  "nfsp2m_verdict": "not computable (stopped before 30% of the budget, amendment 5)"
  },
  "nfsp_components": {
   "nfsp_s1": {
@@ -663,6 +663,86 @@
    ]
   },
   "simple_mean": 0.743375
+ },
+ "br2m_unfinished": {
+  "ppohist_s1": {
+   "games": 1600000,
+   "last_curve": 0.5525
+  },
+  "ppohist_s2": {
+   "games": 1600000,
+   "last_curve": 0.5575
+  },
+  "ppohist_s3": {
+   "games": 1600000,
+   "last_curve": 0.553
+  },
+  "ppohist_mean_last_curve": 0.5543333333333332,
+  "ppohistgreedy_s1": {
+   "games": 1700096,
+   "last_curve": 0.566
+  },
+  "ppohistgreedy_s2": {
+   "games": 1700096,
+   "last_curve": 0.525
+  },
+  "ppohistgreedy_s3": {
+   "games": 1700096,
+   "last_curve": 0.5175
+  },
+  "ppohistgreedy_mean_last_curve": 0.5361666666666666,
+  "dmc_s1": {
+   "games": 1500032,
+   "last_curve": 0.885
+  },
+  "dmc_s2": {
+   "games": 1600000,
+   "last_curve": 0.9255
+  },
+  "dmc_s3": {
+   "games": 1400064,
+   "last_curve": 0.88
+  },
+  "dmc_mean_last_curve": 0.8968333333333334,
+  "dmchist_s1": {
+   "games": 1400064,
+   "last_curve": 0.647
+  },
+  "dmchist_s2": {
+   "games": 1300096,
+   "last_curve": 0.713
+  },
+  "dmchist_s3": {
+   "games": 1100032,
+   "last_curve": 0.874
+  },
+  "dmchist_mean_last_curve": 0.7446666666666667,
+  "dqn_s1": {
+   "games": 1200000,
+   "last_curve": 0.986
+  },
+  "dqn_s2": {
+   "games": 1600000,
+   "last_curve": 0.915
+  },
+  "dqn_s3": {
+   "games": 1500032,
+   "last_curve": 0.9355
+  },
+  "dqn_mean_last_curve": 0.9455,
+  "nfsp_s1": {
+   "games": 1500032,
+   "last_curve": 0.906
+  },
+  "nfsp_s2": {
+   "games": 1500032,
+   "last_curve": 0.925
+  },
+  "nfsp_s3": {
+   "games": 1600000,
+   "last_curve": 0.8945
+  },
+  "nfsp_mean_last_curve": 0.9085
  },
  "xp": {
   "matrix": {

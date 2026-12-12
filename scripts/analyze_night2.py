@@ -114,6 +114,10 @@ def gain_metric(g, s, budget, finished=False):
     # amendment 3: run stopped by the time cap; last three curve points minus the three
     # points 30% of the budget earlier
     last3 = s[-3:]
+    # amendment 5: if the comparison points would fall before game 0 (the run reached less
+    # than 30% of its budget plus the spacing of its last points), the gain is not computable
+    if g[-3] - 0.3 * budget < 0:
+        return "n/c"
     earlier = [float(s[np.argmin(np.abs(g - (x - 0.3 * budget)))]) for x in g[-3:]]
     return float(np.mean(last3) - np.mean(earlier))
 
@@ -130,6 +134,7 @@ def part1(out, S):
         out.append("| Run | Seed | Games | Final score [95% CI] | Curve at 400k | Last night's final (400k) | Gain | Games/s |")
         out.append("|---|---|---|---|---|---|---|---|")
         gains = []
+        not_computable = False
         for s in SEEDS:
             lg = read_log(f"{RES}/runs/n2_{tag}_s{s}/train_log.csv")
             fe = jload(f"{RES}/runs/n2_{tag}_s{s}/final_eval.json")
@@ -140,14 +145,19 @@ def part1(out, S):
             g400, s400 = at_games(lg["games"], lg["score"], 400_000)
             gm = gain_metric(lg["games"], lg["score"], budget, finished=fe is not None or STOPPED)
             gains.append(gm)
+            if gm == "n/c":
+                gm = None
+                not_computable = True
             gps = lg["games"][-1] / lg["train_seconds"][-1] if lg["train_seconds"][-1] > 0 else float("nan")
             S["budget"][f"{tag}_s{s}"] = {"games": int(lg["games"][-1]), "final": fe and fe["score"],
                                           "final_ci": fe and fe["score_ci95"], "curve_400k": s400,
                                           "old_final": ofe and ofe["score"], "gain": gm}
             out.append(f"| {LABEL[tag]} | {s} | {lg['games'][-1]:,}{'' if fe else (' (stopped early, amendment 4)' if STOPPED else ' (running)')} | {fmt(fe)} | "
                        f"{'' if s400 is None else f'{s400:.3f} ({g400:,})'} | {fmt(ofe)} | "
-                       f"{'' if gm is None else f'{gm:+.3f}'} | {gps:.0f} |")
-        if len(gains) == 3 and all(x is not None for x in gains):
+                       f"{('n/c' if not_computable else '') if gm is None else f'{gm:+.3f}'} | {gps:.0f} |")
+        if not_computable:
+            v = "not computable (stopped before 30% of the budget, amendment 5)"
+        elif len(gains) == 3 and all(x is not None for x in gains):
             v = ("levelled off" if all(x < 0.02 for x in gains) else
                  "still improving" if all(x > 0.02 for x in gains) else "mixed")
         else:
@@ -194,6 +204,13 @@ def part1(out, S):
 
 
 # ---------------------------------------------------------------- 2. best responses
+def status_unfinished(lg):
+    games = f"{int(lg['games'][-1]):,} games"
+    if STOPPED:
+        return f"stopped early, amendment 4 ({games}, last curve point {float(lg['score'][-1]):.3f})"
+    return f"running ({games})"
+
+
 def part2_br(out, S, prefix="br", budget=400_000):
     key = prefix
     if prefix == "br":
@@ -208,7 +225,7 @@ def part2_br(out, S, prefix="br", budget=400_000):
     out.append("|---|---|---|---|---|---|---|")
     S[key] = {}
     for pre in ORDER:
-        vals = []
+        vals, unf = [], []
         for s in SEEDS:
             tag = "simple_s%d" % s if pre == "simple" else f"{pre}_s{s}"
             d = f"{RES}/runs/{prefix}_{tag}"
@@ -225,9 +242,15 @@ def part2_br(out, S, prefix="br", budget=400_000):
                                 "greedy": fe["greedy"]["score"], "greedy_ci": fe["greedy"]["score_ci95"]}
             out.append(f"| {LABEL[pre]} | {s} | {fmt(fe and fe['sampled'])} | {fmt(fe and fe['greedy'])} | "
                        f"{'' if c40 is None else f'{c40:.3f}'} | {'' if c200 is None else f'{c200:.3f}'} | "
-                       f"{ex if fe else 'running (' + str(lg['games'][-1]) + ' games)'} |")
+                       f"{ex if fe else status_unfinished(lg)} |")
+            if not fe and lg is not None:
+                S.setdefault(f"{key}_unfinished", {})[tag] = {
+                    "games": int(lg["games"][-1]), "last_curve": float(lg["score"][-1])}
+                unf.append(float(lg["score"][-1]))
         if vals:
             S[key][f"{pre}_mean"] = float(np.mean(vals))
+        if unf:
+            S.setdefault(f"{key}_unfinished", {})[f"{pre}_mean_last_curve"] = float(np.mean(unf))
     out.append("\nMean best-response score (sampled) per target, over the seeds that finished:\n")
     out.append("| Target | Mean | Seeds |")
     out.append("|---|---|---|")
@@ -236,6 +259,21 @@ def part2_br(out, S, prefix="br", budget=400_000):
             n = sum(1 for s in SEEDS if (f"simple_s{s}" if pre == "simple" else f"{pre}_s{s}") in S[key])
             out.append(f"| {LABEL[pre]} | {S[key][f'{pre}_mean']:.3f} | {n} |")
     out.append("")
+    U = S.get(f"{key}_unfinished", {})
+    if any(k.endswith("_mean_last_curve") for k in U):
+        out.append("Unfinished best responses (" + ("stopped early, amendment 4" if STOPPED else "still running")
+                   + "): games reached and last curve point (500 deals, no final evaluation). "
+                   "Not comparable with a final score; reported as unfinished.\n")
+        out.append("| Target | Games reached (per seed) | Last curve point (per seed) | Mean last curve point |")
+        out.append("|---|---|---|---|")
+        for pre in ORDER:
+            if f"{pre}_mean_last_curve" in U:
+                tags = [f"{pre}_s{s}" for s in SEEDS if f"{pre}_s{s}" in U]
+                games = ", ".join("{:,}".format(U[t]["games"]) for t in tags)
+                curves = ", ".join("{:.3f}".format(U[t]["last_curve"]) for t in tags)
+                mean = U[pre + "_mean_last_curve"]
+                out.append(f"| {LABEL[pre]} | {games} | {curves} | {mean:.3f} |")
+        out.append("")
     # figure: per target, the three seeds' scores with CIs
     pres = [p for p in ORDER if f"{p}_mean" in S[key]]
     if pres:
