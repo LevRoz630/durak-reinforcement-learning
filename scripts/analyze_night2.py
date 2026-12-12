@@ -259,6 +259,42 @@ def part2_br(out, S, prefix="br", budget=400_000):
         plt.close(fig)
 
 
+def br_curves():
+    """Learning curves of the best responses (400k and 2M) per target, seeds as thin lines."""
+    pres = [p for p in ORDER if glob.glob(f"{RES}/runs/br_{'simple' if p == 'simple' else p}_s*")
+            or glob.glob(f"{RES}/runs/br2m_{p}_s*")]
+    if not pres:
+        return
+    ncol = 4
+    nrow = math.ceil(len(pres) / ncol)
+    fig, axes = plt.subplots(nrow, ncol, figsize=(12, 2.6 * nrow), sharex=True, sharey=True)
+    axes = np.atleast_1d(axes).ravel()
+    for ax, p in zip(axes, pres):
+        for prefix, col, lab in (("br2m", "#2a78d6", "2M budget"), ("br", "#eb6834", "400k budget")):
+            for j, s in enumerate(SEEDS):
+                lg = read_log(f"{RES}/runs/{prefix}_{p}_s{s}/train_log.csv")
+                if lg is not None:
+                    ax.plot(lg["games"] / 1e6, lg["score"], color=col, lw=1.2, alpha=0.85,
+                            label=lab if j == 0 else None)
+        ax.axhline(0.5, color="#999999", lw=0.8)
+        ax.set_title(LABEL[p], fontsize=9)
+        ax.grid(alpha=0.25)
+        ax.set_ylim(0, 1)
+    for ax in axes[len(pres):]:
+        ax.axis("off")
+    for ax in axes[(nrow - 1) * ncol:]:
+        ax.set_xlabel("best-response games (millions)", fontsize=8)
+    for i in range(nrow):
+        axes[i * ncol].set_ylabel("score vs target", fontsize=8)
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, l, loc="upper right", fontsize=8, frameon=False)
+    fig.suptitle("Best-response learning curves against each frozen target (500 deals per point; one line per seed)",
+                 fontsize=10)
+    fig.tight_layout(rect=(0, 0, 1, 0.96))
+    fig.savefig(f"{FIG}/br_curves.png", dpi=130)
+    plt.close(fig)
+
+
 # ---------------------------------------------------------------- 2b. cross-play
 def load_xp():
     X = {}
@@ -448,6 +484,7 @@ def main():
     part1(out, S)
     part2_br(out, S)
     part2_br(out, S, "br2m", 2_000_000)
+    br_curves()
     part2_xp(out, S)
     part3(out, S)
     part4(out, S)
