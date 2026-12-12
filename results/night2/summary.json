@@ -1,7 +1,7 @@
 {
  "budget": {
   "dmc4m_s1": {
-   "games": 2400000,
+   "games": 3000000,
    "final": null,
    "final_ci": null,
    "curve_400k": 0.5725,
@@ -9,7 +9,7 @@
    "gain": null
   },
   "dmc4m_s2": {
-   "games": 2400000,
+   "games": 3000000,
    "final": null,
    "final_ci": null,
    "curve_400k": 0.616,
@@ -17,7 +17,7 @@
    "gain": null
   },
   "dmc4m_s3": {
-   "games": 2600000,
+   "games": 3000000,
    "final": null,
    "final_ci": null,
    "curve_400k": 0.5905,
@@ -26,7 +26,7 @@
   },
   "dmc4m_verdict": "not finished",
   "nfsp2m_s1": {
-   "games": 400000,
+   "games": 500032,
    "final": null,
    "final_ci": null,
    "curve_400k": 0.189,
@@ -34,7 +34,7 @@
    "gain": null
   },
   "nfsp2m_s2": {
-   "games": 400000,
+   "games": 500032,
    "final": null,
    "final_ci": null,
    "curve_400k": 0.2415,
@@ -42,7 +42,7 @@
    "gain": null
   },
   "nfsp2m_s3": {
-   "games": 400000,
+   "games": 500032,
    "final": null,
    "final_ci": null,
    "curve_400k": 0.269,

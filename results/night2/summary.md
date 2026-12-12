@@ -8,17 +8,17 @@ Final score against SimpleAgent (2,000 deals, seats swapped, 95% CI); the curve 
 
 | Run | Seed | Games | Final score [95% CI] | Curve at 400k | Last night's final (400k) | Gain | Games/s |
 |---|---|---|---|---|---|---|---|
-| DMC 4M | 1 | 2,400,000 (running) | n/a | 0.573 (400,000) | 0.605 [0.590, 0.620] |  | 244 |
-| DMC 4M | 2 | 2,400,000 (running) | n/a | 0.616 (400,000) | 0.601 [0.586, 0.615] |  | 243 |
-| DMC 4M | 3 | 2,600,000 (running) | n/a | 0.591 (400,000) | 0.573 [0.558, 0.588] |  | 250 |
+| DMC 4M | 1 | 3,000,000 (running) | n/a | 0.573 (400,000) | 0.605 [0.590, 0.620] |  | 253 |
+| DMC 4M | 2 | 3,000,000 (running) | n/a | 0.616 (400,000) | 0.601 [0.586, 0.615] |  | 253 |
+| DMC 4M | 3 | 3,000,000 (running) | n/a | 0.591 (400,000) | 0.573 [0.558, 0.588] |  | 256 |
 
 DMC 4M: preregistered reading **not finished**.
 
 | Run | Seed | Games | Final score [95% CI] | Curve at 400k | Last night's final (400k) | Gain | Games/s |
 |---|---|---|---|---|---|---|---|
-| NFSP 2M (avg, sampled) | 1 | 400,000 (running) | n/a | 0.189 (400,000) | 0.219 [0.207, 0.232] |  | 42 |
-| NFSP 2M (avg, sampled) | 2 | 400,000 (running) | n/a | 0.241 (400,000) | 0.208 [0.195, 0.221] |  | 44 |
-| NFSP 2M (avg, sampled) | 3 | 400,000 (running) | n/a | 0.269 (400,000) | 0.264 [0.250, 0.277] |  | 44 |
+| NFSP 2M (avg, sampled) | 1 | 500,032 (running) | n/a | 0.189 (400,000) | 0.219 [0.207, 0.232] |  | 44 |
+| NFSP 2M (avg, sampled) | 2 | 500,032 (running) | n/a | 0.241 (400,000) | 0.208 [0.195, 0.221] |  | 45 |
+| NFSP 2M (avg, sampled) | 3 | 500,032 (running) | n/a | 0.269 (400,000) | 0.264 [0.250, 0.277] |  | 45 |
 
 NFSP 2M (avg, sampled): preregistered reading **not finished**.
 
@@ -105,24 +105,24 @@ A fresh PPO network trained for 2,000,000 games against each frozen target, then
 | Clone+PPO (greedy) | 1 | 0.494 [0.480, 0.509] | 0.519 [0.504, 0.533] | 0.145 | 0.477 | not decided |
 | Clone+PPO (greedy) | 2 | 0.510 [0.496, 0.525] | 0.519 [0.505, 0.534] | 0.150 | 0.464 | not decided |
 | Clone+PPO (greedy) | 3 | 0.500 [0.485, 0.515] | 0.525 [0.511, 0.540] | 0.121 | 0.469 | not decided |
-| PPO + history (sampled) | 1 | n/a | n/a | 0.186 | 0.534 | running (1200000 games) |
-| PPO + history (sampled) | 2 | n/a | n/a | 0.193 | 0.525 | running (1200000 games) |
-| PPO + history (sampled) | 3 | n/a | n/a | 0.214 | 0.516 | running (1200000 games) |
-| PPO + history (greedy) | 1 | n/a | n/a | 0.206 | 0.516 | running (1200000 games) |
-| PPO + history (greedy) | 2 | n/a | n/a | 0.202 | 0.532 | running (1300096 games) |
-| PPO + history (greedy) | 3 | n/a | n/a | 0.167 | 0.500 | running (1300096 games) |
-| DMC 400k | 1 | n/a | n/a | 0.213 | 0.864 | running (1300096 games) |
-| DMC 400k | 2 | n/a | n/a | 0.212 | 0.915 | running (1300096 games) |
-| DMC 400k | 3 | n/a | n/a | 0.212 | 0.853 | running (1200000 games) |
-| DMC + history | 1 | n/a | n/a | 0.225 | 0.592 | running (1100032 games) |
-| DMC + history | 2 | n/a | n/a | 0.237 | 0.628 | running (1000064 games) |
-| DMC + history | 3 | n/a | n/a | 0.237 |  | running (900096 games) |
-| DQN control | 1 | n/a | n/a | 0.386 |  | running (900096 games) |
-| DQN control | 2 | n/a | n/a | 0.301 | 0.873 | running (1300096 games) |
-| DQN control | 3 | n/a | n/a | 0.522 | 0.916 | running (1300096 games) |
-| NFSP 400k (avg, sampled) | 1 | n/a | n/a | 0.533 | 0.921 | running (1200000 games) |
-| NFSP 400k (avg, sampled) | 2 | n/a | n/a | 0.550 | 0.895 | running (1200000 games) |
-| NFSP 400k (avg, sampled) | 3 | n/a | n/a | 0.504 | 0.879 | running (1300096 games) |
+| PPO + history (sampled) | 1 | n/a | n/a | 0.186 | 0.534 | running (1600000 games) |
+| PPO + history (sampled) | 2 | n/a | n/a | 0.193 | 0.525 | running (1600000 games) |
+| PPO + history (sampled) | 3 | n/a | n/a | 0.214 | 0.516 | running (1600000 games) |
+| PPO + history (greedy) | 1 | n/a | n/a | 0.206 | 0.516 | running (1700096 games) |
+| PPO + history (greedy) | 2 | n/a | n/a | 0.202 | 0.532 | running (1700096 games) |
+| PPO + history (greedy) | 3 | n/a | n/a | 0.167 | 0.500 | running (1700096 games) |
+| DMC 400k | 1 | n/a | n/a | 0.213 | 0.864 | running (1500032 games) |
+| DMC 400k | 2 | n/a | n/a | 0.212 | 0.915 | running (1600000 games) |
+| DMC 400k | 3 | n/a | n/a | 0.212 | 0.853 | running (1400064 games) |
+| DMC + history | 1 | n/a | n/a | 0.225 | 0.592 | running (1400064 games) |
+| DMC + history | 2 | n/a | n/a | 0.237 | 0.628 | running (1300096 games) |
+| DMC + history | 3 | n/a | n/a | 0.237 | 0.857 | running (1100032 games) |
+| DQN control | 1 | n/a | n/a | 0.386 | 0.991 | running (1200000 games) |
+| DQN control | 2 | n/a | n/a | 0.301 | 0.873 | running (1600000 games) |
+| DQN control | 3 | n/a | n/a | 0.522 | 0.916 | running (1500032 games) |
+| NFSP 400k (avg, sampled) | 1 | n/a | n/a | 0.533 | 0.921 | running (1500032 games) |
+| NFSP 400k (avg, sampled) | 2 | n/a | n/a | 0.550 | 0.895 | running (1500032 games) |
+| NFSP 400k (avg, sampled) | 3 | n/a | n/a | 0.504 | 0.879 | running (1600000 games) |
 | SimpleAgent | 1 | 0.735 [0.721, 0.748] | 0.778 [0.765, 0.791] | 0.298 | 0.726 | yes |
 | SimpleAgent | 2 | 0.759 [0.746, 0.773] | 0.768 [0.755, 0.781] | 0.269 | 0.725 | yes |
 | SimpleAgent | 3 | 0.736 [0.722, 0.750] | 0.783 [0.770, 0.795] | 0.335 | 0.728 | yes |
