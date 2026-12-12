@@ -2,7 +2,7 @@
 
 ## Stage
 
-Run 2 (started 19:58 UTC): history cross-play complete and written up (89f5744); limitations drafted. Waiting for 400k BRs vs history finals (about 20:30) and 2M BRs vs old finals (about 21:30, at ~260 games/s). Below: state at end of run 1.
+Run 2 (started 19:58 UTC): history cross-play complete and written up (89f5744); limitations drafted. 400k BRs vs history finals done and written up (20:35). Waiting for 2M BRs vs old finals (about 21:30, at ~260 games/s). Below: state at end of run 1.
 
 End of run 1 (about 20:05 UTC). Parts 2 (400k BRs, cross-play of old finals), 3 (greedy) and 4 (DMC and PPO with history: finals, curves) have committed results and findings text. Still running: cross-play and 400k/2M best responses for the history networks, 2M best responses vs old finals (about 22:00 to 22:30), DMC 4M (about 00:00), NFSP 2M (cap about 03:50 at about 1.5M games, amendment 3).
 
@@ -46,4 +46,4 @@ End of run 1 (about 20:05 UTC). Parts 2 (400k BRs, cross-play of old finals), 3 
 
 Run 1: 18:38 start; preregistration committed 18:46; queue launched 18:47; 18:52 all 36 first jobs running, 123 cross-play/eval jobs done, 0 failed. 19:12 amendment 2, queue restarted (54 running). 19:45 amendment 3. 19:58: 380 done, 48 running, 0 failed.
 
-Run 2: 19:58 start; queue healthy (404 done, 48 running, 0 failed). NFSP 2M at 200k games after ~4100 s (~47 games/s, so ~1.5M at the cap, as amendment 3 says). DMC 4M at 1M games after ~3900 s (finish ~23:10). 20:09 history cross-play collected and committed.
+Run 2: 19:58 start; queue healthy (404 done, 48 running, 0 failed). NFSP 2M at 200k games after ~4100 s (~47 games/s, so ~1.5M at the cap, as amendment 3 says). DMC 4M at 1M games after ~3900 s (finish ~23:10). 20:09 history cross-play collected and committed. 20:35 400k BRs vs history finals committed and written into findings section 4. 2M BRs vs PPO targets at 1.1M games at 20:31 (curve 0.44-0.51), so done about 21:40; vs DMC/DQN/NFSP slower (0.5-0.8M at 20:31, so about 23:00+); vs history at 0.4M.
