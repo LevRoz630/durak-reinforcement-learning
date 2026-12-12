@@ -2,7 +2,7 @@
 
 ## Stage
 
-Run 1 ending about 20:15 UTC. Parts 2 (400k best responses, cross-play of old finals) and 3 (greedy) have committed results and findings text; DMC+history done and committed. Waiting for: PPO+history (about 20:00), 2M best responses (about 22:00 to 23:00), DMC 4M (about 00:00), NFSP 2M (cap about 03:50, about 1.5M games, amendment 3).
+End of run 1 (about 20:05 UTC). Parts 2 (400k BRs, cross-play of old finals), 3 (greedy) and 4 (DMC and PPO with history: finals, curves) have committed results and findings text. Still running: cross-play and 400k/2M best responses for the history networks, 2M best responses vs old finals (about 22:00 to 22:30), DMC 4M (about 00:00), NFSP 2M (cap about 03:50 at about 1.5M games, amendment 3).
 
 ## Done so far
 
@@ -12,6 +12,7 @@ Run 1 ending about 20:15 UTC. Parts 2 (400k best responses, cross-play of old fi
 - Checks: new code reproduces old training logs exactly without history (ppo, dmc, nfsp, 2,000 games); loader reproduces greedy learners' final scores exactly.
 - Preregistration `docs/research/night2/preregistration.md` committed 18:47:34, amendments 1 (clerical), 2 (2M-game best responses), 3 (reading of NFSP runs stopped by the cap).
 - Results committed (b92b1ae): all 24 400k best responses vs old finals/greedy/simple, cross-play among old finals + DMC+history, greedy vs sampled, NFSP components of old finals, DMC+history runs (with `last.pt`). Findings sections 2 and 3 written (with RESULTS PENDING for the 2M best responses).
+- PPO+history: history hurts (0.649, 0.644, 0.671 vs mean 0.702), committed 94025c2; findings para written. DMC+history no clear difference.
 - Headline so far: BR(400k) vs DQN 0.85-0.99, vs NFSP avg 0.85-0.88, vs SimpleAgent 0.65-0.67, vs DMC 0.53-0.62, vs every PPO target 0.36-0.42 (BR curves vs PPO still rising, hence amendment 2). PPO beats all other learners head to head on every pairing. Greedy PPO +0.01 to +0.03 over sampled (not decided by the rule). DMC+history: no clear difference (0.604, 0.602, 0.550 vs no-history mean 0.593).
 
 ## Running jobs
@@ -24,10 +25,11 @@ Run 1 ending about 20:15 UTC. Parts 2 (400k best responses, cross-play of old fi
 
 ## Next action
 
-1. When `runs/n2_ppohist_s*/final_eval.json` exist (about 20:00): rsync, `.venv/bin/python scripts/analyze_night2.py --collect`, `git add results/night2; git add -f runs/n2_ppohist_s*/last.pt`, commit, write findings section 4.
-2. Then periodically (every ~30 min of wall time): check queue status/failures, collect, commit. Write findings 2a' when the 2M BRs finish, section 1 when DMC 4M and NFSP finish.
-
-(Older notes:) Check the queue (no failures expected). When pieces finish: `.venv/bin/python scripts/analyze_night2.py --collect`, commit `results/night2/` (and `git add -f runs/n2_*/last.pt` for finished new runs). Order of completion: BR vs old finals and greedy (part 2 and 3) first, then history (part 4), then DMC 4M, then NFSP 2M. Start writing findings sections as parts complete. At about 04:30 at the latest everything must be in; finishing steps from the task file at 06:30 latest.
+1. Check queue (`cat /root/durak/runs/night2_queue/status`, `grep failed runs/night2_queue/log`) and the copy-back (`tail /opt/workspace/durak-night2/copyback.log`, pid in copyback.pid).
+2. Every ~30-60 min: rsync (or rely on copy-back), `.venv/bin/python scripts/analyze_night2.py --collect`, commit `results/night2`.
+3. Fill the RESULTS PENDING parts of `docs/research/night2/findings.md` as pieces finish: history cross-play and BRs (about 20:45 for 400k BRs vs history finals), section 2a' (2M BRs, about 22:30; vs history finals about 23:00), section 1 (DMC 4M about 00:00, then its BRs; NFSP 2M about 03:50, then its 400k BR about 04:30), limitations.
+4. When DMC 4M / NFSP 2M finish: `git add -f runs/n2_dmc4m_s*/last.pt runs/n2_nfsp2m_s*/last.pt`.
+5. Finishing (06:30 at the latest): stop jobs, final copy, findings + MORNING-REPORT, commit, destroy the instance (see task file), create DONE.
 
 ## Decisions (with reasons)
 
@@ -40,4 +42,4 @@ Run 1 ending about 20:15 UTC. Parts 2 (400k best responses, cross-play of old fi
 
 ## Time check
 
-Run 1: 18:38 start; preregistration committed 18:46; queue launched 18:47; 18:52 all 36 first jobs running, 123 cross-play/eval jobs done, 0 failed. 19:12 amendment 2, queue restarted (54 running).
+Run 1: 18:38 start; preregistration committed 18:46; queue launched 18:47; 18:52 all 36 first jobs running, 123 cross-play/eval jobs done, 0 failed. 19:12 amendment 2, queue restarted (54 running). 19:45 amendment 3. 19:58: 380 done, 48 running, 0 failed.
