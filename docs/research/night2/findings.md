@@ -63,4 +63,10 @@ One likely reason, not tested: the 624 history inputs triple the size of the inp
 
 ## Limitations
 
-RESULTS PENDING.
+- Each best response is one PPO run with one seed against each target network. Its score is a lower bound on how exploitable the target is, and only as good as PPO's search: a different learner, more games or tuned settings could find weaknesses that this one missed. A score below 0.5 means that this best response did not find a weakness, not that none exists.
+- The best response uses PPO, the learner that also produced the strongest targets. It may share their blind spots, which would make the PPO targets look harder to exploit than they are.
+- Each comparison of learners rests on three training seeds. Differences of a few hundredths between learners, or between one seed and another, are within the spread between seeds and are not ranked.
+- Speeds in games per second were measured on a shared machine running up to 56 jobs at once, so they are rough and only comparable between runs that ran at the same time.
+- Sampled play is not exactly reproducible across machines (see How it was run), so last night's sampled scores and tonight's differ by up to 0.02. Comparisons that need more precision than that use tonight's evaluations on the same deals.
+- Move history was tested in one form only: a flat window of 16 moves into the shared two-layer network. An LSTM, a larger network or a longer window could give a different result, as could other settings for the learners, which were left at last night's values.
+- RESULTS PENDING: limits that depend on the larger-budget runs (in particular whether NFSP reached its full budget).
