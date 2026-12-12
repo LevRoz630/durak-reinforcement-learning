@@ -181,6 +181,7 @@ def part1(out, S):
                         label="last night (400k)" if s == 1 else None)
         ax.axhline(0.5, color="#999999", lw=0.8)
         ax.set_xscale("symlog", linthresh=10_000)
+        ax.set_xlim(left=0)
         ax.set_xlabel("games played (symlog axis)")
         ax.set_ylabel("score vs SimpleAgent (500 deals)")
         ax.set_title(LABEL[tag])
