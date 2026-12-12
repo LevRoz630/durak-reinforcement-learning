@@ -109,7 +109,7 @@ def checkpoint_schedule(budget: int, n_linear: int = 20) -> list[int]:
 
 
 def run_training(learner, budget: int, out: str, eval_deals: int = 500, eval_seed0: int = 10**6,
-                 time_limit: float | None = None) -> None:
+                 time_limit: float | None = None, opponent=None) -> None:
     """Drive learner.train_chunk() until `budget` games are played; at every checkpoint
     evaluate learner.eval_policy() against SimpleAgent with the batched seat-swapped
     harness (deals from eval_seed0, disjoint from the final-evaluation deals) and log.
@@ -123,12 +123,12 @@ def run_training(learner, budget: int, out: str, eval_deals: int = 500, eval_see
     log = open(os.path.join(out, "train_log.csv"), "a", newline="")
     w = csv.writer(log)
     if log.tell() == 0:
-        w.writerow(["games", "score_vs_simple", "ci_lo", "ci_hi", "win_rate", "draw_rate",
+        w.writerow(["games", "score_vs_simple" if opponent is None else "score_vs_target", "ci_lo", "ci_hi", "win_rate", "draw_rate",
                     "train_seconds", "eval_seconds", "diag"])
     t0 = time.time()
     eval_time = 0.0
     diag_acc: dict = {}
-    simple = BatchSimple()
+    simple = BatchSimple() if opponent is None else opponent
     ci = 0
     while ci < len(sched) and sched[ci] <= learner.games:
         ci += 1

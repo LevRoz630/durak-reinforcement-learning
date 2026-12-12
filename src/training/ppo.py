@@ -23,15 +23,16 @@ import torch.nn as nn
 from engine.fast_game_state import ACTION_DIM
 from engine.obs_encode import OBS_DIM
 from training.common import SampleNet, masked_logits, mlp
-from training.runner import play_games
+from training.runner import history_dim, play_games
 
 
 class PolicyValueNet(nn.Module):
-    """38 logits + 1 value from the shared 2x256 body."""
+    """38 logits + 1 value from the shared 2x256 body. hist_len > 0 adds the move history
+    (night 2) to the input."""
 
-    def __init__(self):
+    def __init__(self, hist_len: int = 0):
         super().__init__()
-        self.net = mlp(OBS_DIM, ACTION_DIM + 1)
+        self.net = mlp(OBS_DIM + history_dim(hist_len), ACTION_DIM + 1)
 
     def forward(self, x):
         return self.net(x)
@@ -43,15 +44,18 @@ class PPO:
     def __init__(self, seed: int, budget: int, games_per_iter: int = 128, epochs: int = 4,
                  minibatch: int = 1024, lr: float = 3e-4, clip: float = 0.2, gamma: float = 1.0,
                  lam: float = 0.95, ent_coef: float = 0.01, vf_coef: float = 0.5,
-                 max_grad_norm: float = 0.5, init: str | None = None, games_offset: int = 0):
+                 max_grad_norm: float = 0.5, init: str | None = None, games_offset: int = 0,
+                 hist_len: int = 0):
         torch.set_num_threads(1)
         torch.manual_seed(seed)
         self.rng = np.random.default_rng(seed)
-        self.net = PolicyValueNet()
+        self.hist_len = hist_len
+        self.net = PolicyValueNet(hist_len)
         if init:
             self.net.load_state_dict(torch.load(init, map_location="cpu")["state_dict"])
         self.opt = torch.optim.Adam(self.net.parameters(), lr=lr, eps=1e-5)
         self.pol = SampleNet(self.net, seed=seed + 1)
+        self.pol.hist_len = hist_len
         self.budget = budget
         self.games_per_iter, self.epochs, self.minibatch = games_per_iter, epochs, minibatch
         self.clip, self.gamma, self.lam = clip, gamma, lam
@@ -62,7 +66,7 @@ class PPO:
         n = min(self.games_per_iter, self.budget - self.games)
         seeds = [int(x) for x in self.rng.integers(2**31, size=n)]
         self.net.eval()
-        _, trajs = play_games(seeds, [(self.pol, self.pol)] * n, width=n, record=[self.pol])
+        _, trajs = play_games(seeds, self.seat_policies(n), width=n, record=[self.pol])
         self.net.train()
         obs, masks, acts, logp, adv, ret = [], [], [], [], [], []
         for t in trajs:
@@ -118,10 +122,17 @@ class PPO:
         self.games += n
         return {k: float(np.mean(v)) for k, v in stats.items()} | {"samples": N}
 
+    def seat_policies(self, n: int) -> list:
+        """Self-play: the current policy in both seats (overridden by the best response)."""
+        return [(self.pol, self.pol)] * n
+
     def eval_policy(self):
         """The policy as trained: samples from the masked softmax (stochastic)."""
         self.net.eval()
-        return SampleNet(self.net, seed=12345)
+        pol = SampleNet(self.net, seed=12345)
+        pol.hist_len = self.hist_len
+        return pol
 
     def save(self, path: str) -> None:
-        torch.save({"state_dict": self.net.state_dict(), "games": self.games}, path)
+        torch.save({"state_dict": self.net.state_dict(), "games": self.games,
+                    "hist_len": self.hist_len}, path)

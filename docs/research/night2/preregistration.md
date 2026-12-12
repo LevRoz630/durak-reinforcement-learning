@@ -1,0 +1,61 @@
+# Preregistration: second night of the learner comparison on 2-player Durak
+
+Written 2026-12-12 between 18:50 and 19:10 UTC, before any new run. Code: branch `research/night2` (from `research/learners`), the commit that adds this file. Changes after the first run go into dated amendments at the end.
+
+## Question
+
+Lev asked for four follow-ups to `docs/research/learners/findings.md`:
+
+1. **Larger budget.** Where do DMC and NFSP, which were still improving at 400,000 games, level off?
+2. **Best-response evaluation.** How do the learners do against each other, and how exploitable is each frozen learner, measured by a freshly trained best response?
+3. **Greedy evaluation.** How do the PPO policies score when played greedily instead of sampled?
+4. **Move history.** What changes when the move history is added to the observation, as DouZero did?
+
+No other learner or experiment is run. No outside code, bots or data are used; DouZero (Zha et al. 2021) is followed only for the idea of encoding the move history, not for code.
+
+## What stays the same
+
+Engine, rules, the 38 masked actions, the 2x256 MLP body, every learner's hyperparameters and the evaluation harness are those of `docs/research/learners/preregistration.md`. Evaluation is always seat-swapped: each deal is played twice with the seats swapped, a deal pair scores win 1, draw 0.5, loss 0 averaged over the two games, and the 95% confidence interval is the normal approximation over deal pairs. Final evaluations use 2,000 deals (seeds 0 to 1,999); learning curve points use 500 deals (seeds from 1,000,000). Seeds 1, 2, 3.
+
+Checks done before this file (on the compute machine, `runs/ident`, `runs/loadcheck`, not committed): the test suite passes (36 tests, plus 5 new ones in `test/test_night2.py`); with the new code, 2,000-game PPO, DMC and NFSP runs without history give a learning log and final score identical to the old code; the frozen-policy loader reproduces the old final scores of the greedy learners (DMC, DQN) exactly. For the sampled learners it gives scores within 0.02 of the old ones (for example PPO seed 1: 0.705 against 0.709), because sampling on a different machine draws different moves after the first tiny numerical difference. Therefore every comparison between greedy and sampled play below uses evaluations run tonight on the same machine and the same deals, not last night's numbers.
+
+Compute: a rented 64-core machine (AMD EPYC 7B12), one process per job, one thread each, at most 56 jobs at once (`scripts/night2_queue.py`). The GPU (RTX 5060, compute capability 12.0) is not supported by the installed torch 2.5.1, and the networks are small, so everything runs on the CPU. Measured speeds with 8 jobs running: DMC about 290 games per second, PPO about 170, NFSP about 80, PPO with history about 90, DMC with history about 180, best-response PPO about 230.
+
+## 1. Larger budget
+
+- **DMC: 4,000,000 games** (10 times last night's budget), seeds 1 to 3. About 4 hours each.
+- **NFSP: 2,000,000 games** (5 times), seeds 1 to 3. About 7 hours each; NFSP is the slowest learner per game and 2 million is what fits before the analysis has to start.
+- Hyperparameters exactly as last night. The ones that are defined relative to the budget scale with it: the checkpoint schedule (0.1%, 0.25%, 0.5%, 1%, 2%, 3%, then every 5%) and NFSP's exploration, which decays linearly from 0.06 to 0.001 over the whole budget. So NFSP explores for longer in absolute games than last night; this is part of "the same learner with a larger budget".
+- Safety: each run stops after 9 hours of training even if unfinished, then does its final evaluation on the network it has. If that happens it is reported as an amendment with the number of games reached.
+- **Metrics.** Final score against SimpleAgent (2,000 deals, `last.pt`); the learning curve against SimpleAgent (500 deals per point), compared with last night's curves on the same games axis; the curve point at 400,000 games (part of both schedules).
+- **How it will be read.** Per seed, the gain over the last part of training is the mean of the last three curve points (90%, 95%, 100% of the budget) minus the mean of the three points at 60%, 65% and 70%. A learner has **levelled off** if that gain is below 0.02 on every seed, is **still improving** if it is above 0.02 on every seed, and is **mixed** otherwise. The final score is compared with last night's 400,000-game final score of the same learner and seed. For NFSP the preregistered output stays the average policy, sampled; as a secondary metric, the final NFSP checkpoint is also evaluated as average policy played greedily and as best-response network played greedily, on deals 0 to 1,999 (last night this was exploratory), and so are last night's three final NFSP networks, on the same deals (`scripts/nfsp_diagnostic.py`).
+
+## 2. Best responses and cross-play
+
+**Best response.** For each frozen target a fresh PPO network (random start, `src/training/best_response.py`) is trained for **400,000 games** against the target only. It uses PPO's hyperparameters unchanged; the best response sits in seat 0 in half of each batch's games and in seat 1 in the other half, and learns only from its own moves. Its learning curve is evaluated against the target (500 deals). Its final network is evaluated against the target on 2,000 deals, both sampled (as trained, **primary**) and greedy (secondary). One best-response seed per target; the seed of the best response is the target's seed.
+
+Targets, each as evaluated last night unless said otherwise: the final networks of all 15 runs of last night (PPO, clone then PPO, DMC, DQN control, NFSP average policy sampled; 3 seeds each); the PPO and clone-then-PPO networks played greedily (6); SimpleAgent (3 best-response seeds, as a calibration: how much a best response trained this way gains against a fixed rule-based opponent); and, once they exist, the final networks of the new runs (DMC 4M, NFSP 2M, PPO with history sampled and greedy, DMC with history; 15).
+
+**How it will be read.** The best response's final score against the target, s, is a lower bound on how much the target can be exploited (a perfect best response would score at least s). A target is **exploitable** if the CI lower bound of s is above 0.5. The learners are compared by their mean s over the three seeds; differences of a few hundredths are not ranked. A low s can also mean that 400,000 games of PPO were not enough to find the target's weaknesses; the best response's learning curve shows whether it was still rising.
+
+**Cross-play.** Every final network plays every final network of a different learner or mode on 2,000 deals (`scripts/crossplay.py`): last night's 15 in their preregistered modes, the 6 greedy PPO variants, and the 15 new ones (above) once they exist; also every PPO network sampled and greedy against SimpleAgent. **How it will be read.** For a pair of learners, the 9 seed pairings are listed; "A beats B" if all 9 CI lower bounds are above 0.5, "B beats A" if all 9 upper bounds are below 0.5, otherwise not decided. Each entrant's mean score against all others gives an overall table; it depends on which entrants are in the pool and is read as a description, not a rating.
+
+## 3. Greedy evaluation of PPO
+
+The final networks of PPO, clone then PPO, and PPO with history are evaluated greedily (always the most likely legal move) and sampled, against SimpleAgent on deals 0 to 1,999, on the compute machine. **Read as** the paired difference greedy minus sampled per seed, with a 95% CI over the 2,000 deal pairs (same deals for both). "Greedy is better" for a learner if every seed's CI is above 0, "worse" if every seed's CI is below 0, otherwise not decided. Greedy and sampled also enter the cross-play and best-response pools, which shows whether greedy play is more exploitable.
+
+## 4. Move history
+
+- The observation is extended by the last **16 moves** of the game, most recent first (`src/training/runner.py`, `encode_history`). Each move is a one-hot over the 38 actions plus one value that is 1 if the observing player made the move; slots before the start of the game are zero. 16 x 39 = 624 extra inputs, 853 in total. Every move in Durak is public, so this adds no hidden information.
+- Difference from DouZero: DouZero runs an LSTM over the last 15 moves; here the window is fed flat into the same 2x256 MLP, so that the network body stays the one all learners share and the only change is the input.
+- **Runs:** PPO with history and DMC with history, **400,000 games**, seeds 1 to 3, all else identical to last night's PPO and DMC runs. Compared with last night's PPO and DMC runs (same code path; the check above showed that the new code reproduces the old training exactly when history is off).
+- **Metrics:** as last night: final score against SimpleAgent with CI, learning curve, first checkpoint reaching 0.3, 0.4 and 0.5, mean score over the curve (AUC); plus the cross-play of history against no-history networks and the best-response score against each.
+- **How it will be read.** For each learner: history **helps** if every history seed's final-score CI lower bound is above the mean of the three no-history seeds, **hurts** if every history seed's CI upper bound is below that mean, otherwise no clear difference. The head-to-head cross-play (9 seed pairings) is read with the rule in section 2.
+
+## What is committed
+
+`results/night2/`: for every run and best response its `train_log.csv`, `final_eval.json` and `config.json`; every cross-play result JSON; summary tables and figures (`results/night2/figures/`). The final checkpoint of each new run (`runs/<run>/last.pt`) is added with `git add -f`. Anything not listed above is exploratory and labelled so.
+
+## Amendments
+
+(none yet)

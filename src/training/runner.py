@@ -88,6 +88,42 @@ def encode_batch(states: list, players) -> np.ndarray:
     return obs
 
 
+# ---------------------------------------------------------------- move history
+# Night 2 (move history, as DouZero): the last `hist_len` moves of the game, most recent
+# first, each as a one-hot over the 38 flat actions plus one value that is 1 if the move
+# was made by the observing player. Empty slots (start of the game) are all zero. The
+# runner appends (player, action) to state._hist after every step.
+HIST_SLOT = ACTION_DIM + 1
+
+
+def history_dim(hist_len: int) -> int:
+    return hist_len * HIST_SLOT
+
+
+def encode_history(states: list, players, hist_len: int) -> np.ndarray:
+    n = len(states)
+    out = np.zeros((n, hist_len, HIST_SLOT), dtype=np.float32)
+    for i, (s, p) in enumerate(zip(states, players)):
+        h = getattr(s, "_hist", None)
+        if not h:
+            continue
+        for j, (who, a) in enumerate(reversed(h[-hist_len:])):
+            out[i, j, a] = 1.0
+            if who == p:
+                out[i, j, ACTION_DIM] = 1.0
+    return out.reshape(n, hist_len * HIST_SLOT)
+
+
+def encode_for(pol, states: list, players) -> np.ndarray:
+    """The observation a policy expects: the shared 229 values, plus the move history if
+    the policy has hist_len > 0."""
+    obs = encode_batch(states, players)
+    k = getattr(pol, "hist_len", 0)
+    if k:
+        obs = np.concatenate([obs, encode_history(states, players, k)], 1)
+    return obs
+
+
 # ---------------------------------------------------------------- rule-based policies
 # SimpleAgent's key (is_trump, rank, suit) as a card order, one per trump suit.
 SIMPLE_ORDER = [sorted(range(NUM_CARDS), key=lambda c, t=t: (SUIT[c] == t, RANK[c], SUIT[c]))
@@ -183,7 +219,7 @@ def play_games(seeds, seat_policies, width: int = 256, record=None, final_obs: b
             players = np.array([s.current_player for s in states])
             legal = [legal_bits(s) for s in states]
             masks = masks_from_bits(legal)
-            obs = encode_batch(states, players) if pol.needs_obs else None
+            obs = encode_for(pol, states, players) if pol.needs_obs else None
             actions, extras = pol.act(states, players, obs, masks, legal)
             rec = id(pol) in record_ids
             for i, sl in enumerate(slots):
@@ -195,6 +231,10 @@ def play_games(seeds, seat_policies, width: int = 256, record=None, final_obs: b
                     b[1].append(masks[i])
                     b[2].append(int(actions[i]))
                     b[3].append({k: v[i] for k, v in extras.items()} if extras else None)
+                st = sl[1].state
+                if not hasattr(st, "_hist"):
+                    st._hist = []
+                st._hist.append((int(players[i]), int(actions[i])))
                 sl[1].step(int(actions[i]))
         still = []
         for sl in live:
@@ -211,7 +251,7 @@ def play_games(seeds, seat_policies, width: int = 256, record=None, final_obs: b
                 ex = {}
                 if b[3][0] is not None:
                     ex = {key: np.array([e[key] for e in b[3]]) for key in b[3][0]}
-                fo = encode_batch([g.state], [p])[0] if final_obs else None
+                fo = encode_for(seat_policies[k][p], [g.state], [p])[0] if final_obs else None
                 trajs.append(Trajectory(np.array(b[0]), np.array(b[1]), np.array(b[2], dtype=np.int64),
                                         outcome(g.state.winner, p), ex, fo, seeds[k], p))
         live[:] = still

@@ -21,15 +21,15 @@ import torch.nn as nn
 from engine.fast_game_state import ACTION_DIM
 from engine.obs_encode import OBS_DIM
 from training.common import mlp
-from training.runner import play_games
+from training.runner import history_dim, play_games
 
 EYE = np.eye(ACTION_DIM, dtype=np.float32)
 
 
 class QsaNet(nn.Module):
-    def __init__(self):
+    def __init__(self, hist_len: int = 0):
         super().__init__()
-        self.net = mlp(OBS_DIM + ACTION_DIM, 1)
+        self.net = mlp(OBS_DIM + history_dim(hist_len) + ACTION_DIM, 1)
 
     def forward(self, obs, act_onehot):
         return self.net(torch.cat([obs, act_onehot], 1)).squeeze(1)
@@ -40,8 +40,8 @@ class DMCPolicy:
 
     needs_obs = True
 
-    def __init__(self, net: QsaNet, epsilon: float, seed: int = 0):
-        self.net, self.epsilon = net, epsilon
+    def __init__(self, net: QsaNet, epsilon: float, seed: int = 0, hist_len: int = 0):
+        self.net, self.epsilon, self.hist_len = net, epsilon, hist_len
         self.rng = np.random.default_rng(seed)
         self.name = "dmc"
 
@@ -66,13 +66,15 @@ class DMC:
     name = "dmc"
 
     def __init__(self, seed: int, budget: int, games_per_iter: int = 64, epsilon: float = 0.01,
-                 lr: float = 1e-4, minibatch: int = 512, max_grad_norm: float = 40.0):
+                 lr: float = 1e-4, minibatch: int = 512, max_grad_norm: float = 40.0,
+                 hist_len: int = 0):
         torch.set_num_threads(1)
         torch.manual_seed(seed)
         self.rng = np.random.default_rng(seed)
-        self.net = QsaNet()
+        self.hist_len = hist_len
+        self.net = QsaNet(hist_len)
         self.opt = torch.optim.RMSprop(self.net.parameters(), lr=lr, alpha=0.99, eps=1e-5)
-        self.pol = DMCPolicy(self.net, epsilon, seed=seed + 1)
+        self.pol = DMCPolicy(self.net, epsilon, seed=seed + 1, hist_len=hist_len)
         self.budget, self.games_per_iter = budget, games_per_iter
         self.minibatch, self.max_grad_norm = minibatch, max_grad_norm
         self.games = 0
@@ -99,7 +101,8 @@ class DMC:
         return {"loss": float(np.mean(losses)), "samples": N}
 
     def eval_policy(self):
-        return DMCPolicy(self.net, 0.0)
+        return DMCPolicy(self.net, 0.0, hist_len=self.hist_len)
 
     def save(self, path: str) -> None:
-        torch.save({"state_dict": self.net.state_dict(), "games": self.games}, path)
+        torch.save({"state_dict": self.net.state_dict(), "games": self.games,
+                    "hist_len": self.hist_len}, path)
