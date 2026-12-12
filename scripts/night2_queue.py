@@ -32,11 +32,11 @@ def learn(name, learner, seed, budget, kw="{}", time_limit=None):
     return {"name": name, "cmd": cmd, "out": f"{d}/final_eval.json", "requires": [], "log": f"{d}/log"}
 
 
-def br(tag, target, mode, seed, requires=()):
-    d = f"runs/br_{tag}"
+def br(tag, target, mode, seed, requires=(), budget=BR_BUDGET, prefix="br"):
+    d = f"runs/{prefix}_{tag}"
     cmd = [PY, "-m", "training.best_response", "--target", target, "--target-mode", mode, "--seed",
-           str(seed), "--budget", str(BR_BUDGET), "--out", d]
-    return {"name": f"br_{tag}", "cmd": cmd, "out": f"{d}/final_eval.json", "requires": list(requires),
+           str(seed), "--budget", str(budget), "--out", d]
+    return {"name": f"{prefix}_{tag}", "cmd": cmd, "out": f"{d}/final_eval.json", "requires": list(requires),
             "log": f"{d}/log"}
 
 
@@ -80,6 +80,12 @@ def jobs():
     # 2b. cross-play among the old finals (different learner or mode)
     ents = old + greedy
     J += [xp(a, b) for a, b in itertools.combinations(ents, 2) if a[0].split("_")[0] != b[0].split("_")[0]]
+    # amendment 2: longer best responses (2M games) against the old finals, greedy PPO and
+    # SimpleAgent, then the history and DMC 4M finals (not NFSP 2M: it ends too late)
+    J += [br(e[0], e[1], e[2], int(e[0][-1]), budget=2_000_000, prefix="br2m") for e in old + greedy]
+    J += [br(f"simple_s{s}", "simple", "default", s, budget=2_000_000, prefix="br2m") for s in SEEDS]
+    J += [br(e[0], e[1], e[2], int(e[0][-1]), [f"{e[1]}/final_eval.json"], budget=2_000_000, prefix="br2m")
+          for e in new + new_greedy if not e[0].startswith("nfsp2m")]
     # after the new runs: best responses and cross-play for them
     J += [br(e[0], e[1], e[2], int(e[0][-1]), [f"{e[1]}/final_eval.json"]) for e in new + new_greedy]
     allents = old + greedy + new + new_greedy
