@@ -2,7 +2,7 @@
 
 ## Stage
 
-Run 1 (started 18:38 UTC, 12 Dec). Code and preregistration written; launching the job queue on the compute machine.
+Run 1 (started 18:38 UTC, 12 Dec). Preregistration committed, job queue running on the compute machine since 18:47 UTC. Waiting for runs; analysis script ready.
 
 ## Done so far
 
@@ -14,11 +14,13 @@ Run 1 (started 18:38 UTC, 12 Dec). Code and preregistration written; launching t
 
 ## Running jobs
 
-(see below once launched)
+- **Queue** on compute machine: `cd /root/durak; setsid nohup /opt/conda/bin/python scripts/night2_queue.py 56 > runs/night2_queue/log 2>&1 &`, pid in `/root/durak/runs/night2_queue/queue.pid`. Status line: `cat /root/durak/runs/night2_queue/status`; per-job pids in `runs/night2_queue/pids/`. 663 jobs: 12 training runs, 39 best responses, 6 NFSP component evals, 606 cross-play pairs. Jobs whose inputs (new finals) do not exist wait. Safe to restart (done = output file exists). STOP file: `runs/night2_queue/STOP`.
+- Expected finish: DMC 4M (`runs/n2_dmc4m_s{1,2,3}`) about 23:15 UTC at 250 games/s; NFSP 2M (`runs/n2_nfsp2m_s*`) about 03:20 UTC at 66 games/s (9 h cap, so 03:50 at the latest); history runs (`runs/n2_ppohist_s*`, `n2_dmchist_s*`) about 20:15 to 20:30; best responses vs old finals (`runs/br_*`) about 19:30 to 20:00; then best responses and cross-play for each new final as it appears (about 30 min after each).
+- **Copy-back** on development: `/opt/workspace/durak-night2/copyback.sh` (pid in `/opt/workspace/durak-night2/copyback.pid`), rsyncs `/root/durak/runs/` to `runs/` every 15 min, log `/opt/workspace/durak-night2/copyback.log`. If it is dead, restart with `setsid nohup /opt/workspace/durak-night2/copyback.sh > /dev/null 2>&1 < /dev/null &`.
 
 ## Next action
 
-Launch `scripts/night2_queue.py 56` on the compute machine; set up the copy-back.
+Check the queue (no failures expected). When pieces finish: `.venv/bin/python scripts/analyze_night2.py --collect`, commit `results/night2/` (and `git add -f runs/n2_*/last.pt` for finished new runs). Order of completion: BR vs old finals and greedy (part 2 and 3) first, then history (part 4), then DMC 4M, then NFSP 2M. Start writing findings sections as parts complete. At about 04:30 at the latest everything must be in; finishing steps from the task file at 06:30 latest.
 
 ## Decisions (with reasons)
 
@@ -30,4 +32,4 @@ Launch `scripts/night2_queue.py 56` on the compute machine; set up the copy-back
 
 ## Time check
 
-18:38 start of run 1; preregistration about 19:10.
+Run 1: 18:38 start; preregistration committed 18:46; queue launched 18:47; 18:52 all 36 first jobs running, 123 cross-play/eval jobs done, 0 failed.
