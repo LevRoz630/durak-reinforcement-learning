@@ -1,0 +1,12 @@
+{
+ "target": "runs/main_nfsp_s3",
+ "target_mode": "default",
+ "target_ckpt": "last.pt",
+ "seed": 3,
+ "budget": 2000000,
+ "eval_deals": 500,
+ "final_deals": 2000,
+ "time_limit": null,
+ "out": "runs/br2m_nfsp_s3",
+ "learner": "ppo_br"
+}

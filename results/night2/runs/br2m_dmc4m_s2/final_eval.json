@@ -1,0 +1,36 @@
+{
+ "target": "runs/n2_dmc4m_s2",
+ "target_mode": "default",
+ "target_ckpt": "last.pt",
+ "seed": 2,
+ "games_trained": 2000000,
+ "budget": 2000000,
+ "sampled": {
+  "n_deals": 2000,
+  "n_games": 4000,
+  "seed0": 0,
+  "score": 0.94875,
+  "score_ci95": [
+   0.9418101780055496,
+   0.9556898219944504
+  ],
+  "win_rate": 0.948,
+  "draw_rate": 0.0015,
+  "loss_rate": 0.0505,
+  "seconds": 10.623726606369019
+ },
+ "greedy": {
+  "n_deals": 2000,
+  "n_games": 4000,
+  "seed0": 0,
+  "score": 0.96675,
+  "score_ci95": [
+   0.9612123634771566,
+   0.9722876365228434
+  ],
+  "win_rate": 0.9665,
+  "draw_rate": 0.0005,
+  "loss_rate": 0.033,
+  "seconds": 10.020647287368774
+ }
+}

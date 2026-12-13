@@ -1,0 +1,36 @@
+{
+ "target": "runs/n2_dmchist_s3",
+ "target_mode": "default",
+ "target_ckpt": "last.pt",
+ "seed": 3,
+ "games_trained": 400000,
+ "budget": 400000,
+ "sampled": {
+  "n_deals": 2000,
+  "n_games": 4000,
+  "seed0": 0,
+  "score": 0.577375,
+  "score_ci95": [
+   0.5627503240698971,
+   0.5919996759301028
+  ],
+  "win_rate": 0.5445,
+  "draw_rate": 0.06575,
+  "loss_rate": 0.38975,
+  "seconds": 12.353160858154297
+ },
+ "greedy": {
+  "n_deals": 2000,
+  "n_games": 4000,
+  "seed0": 0,
+  "score": 0.604375,
+  "score_ci95": [
+   0.5898348154010485,
+   0.6189151845989515
+  ],
+  "win_rate": 0.57175,
+  "draw_rate": 0.06525,
+  "loss_rate": 0.363,
+  "seconds": 11.887022495269775
+ }
+}

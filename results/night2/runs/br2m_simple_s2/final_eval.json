@@ -1,0 +1,36 @@
+{
+ "target": "simple",
+ "target_mode": "default",
+ "target_ckpt": "last.pt",
+ "seed": 2,
+ "games_trained": 2000000,
+ "budget": 2000000,
+ "sampled": {
+  "n_deals": 2000,
+  "n_games": 4000,
+  "seed0": 0,
+  "score": 0.759375,
+  "score_ci95": [
+   0.7461185951018796,
+   0.7726314048981204
+  ],
+  "win_rate": 0.73775,
+  "draw_rate": 0.04325,
+  "loss_rate": 0.219,
+  "seconds": 4.1787683963775635
+ },
+ "greedy": {
+  "n_deals": 2000,
+  "n_games": 4000,
+  "seed0": 0,
+  "score": 0.768,
+  "score_ci95": [
+   0.7549503272922694,
+   0.7810496727077306
+  ],
+  "win_rate": 0.74475,
+  "draw_rate": 0.0465,
+  "loss_rate": 0.20875,
+  "seconds": 3.897939443588257
+ }
+}

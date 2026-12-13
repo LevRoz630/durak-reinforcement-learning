@@ -1,0 +1,36 @@
+{
+ "target": "runs/main_nfsp_s1",
+ "target_mode": "default",
+ "target_ckpt": "last.pt",
+ "seed": 1,
+ "games_trained": 400000,
+ "budget": 400000,
+ "sampled": {
+  "n_deals": 2000,
+  "n_games": 4000,
+  "seed0": 0,
+  "score": 0.8755,
+  "score_ci95": [
+   0.8652542346477274,
+   0.8857457653522725
+  ],
+  "win_rate": 0.8705,
+  "draw_rate": 0.01,
+  "loss_rate": 0.1195,
+  "seconds": 7.299930572509766
+ },
+ "greedy": {
+  "n_deals": 2000,
+  "n_games": 4000,
+  "seed0": 0,
+  "score": 0.917875,
+  "score_ci95": [
+   0.9095314805659858,
+   0.9262185194340142
+  ],
+  "win_rate": 0.9155,
+  "draw_rate": 0.00475,
+  "loss_rate": 0.07975,
+  "seconds": 6.896738767623901
+ }
+}

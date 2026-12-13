@@ -1,0 +1,36 @@
+{
+ "target": "runs/main_dqn_s3",
+ "target_mode": "default",
+ "target_ckpt": "last.pt",
+ "seed": 3,
+ "games_trained": 400000,
+ "budget": 400000,
+ "sampled": {
+  "n_deals": 2000,
+  "n_games": 4000,
+  "seed0": 0,
+  "score": 0.889125,
+  "score_ci95": [
+   0.8795280566820459,
+   0.8987219433179542
+  ],
+  "win_rate": 0.88325,
+  "draw_rate": 0.01175,
+  "loss_rate": 0.105,
+  "seconds": 7.469595432281494
+ },
+ "greedy": {
+  "n_deals": 2000,
+  "n_games": 4000,
+  "seed0": 0,
+  "score": 0.933125,
+  "score_ci95": [
+   0.9254616416814911,
+   0.9407883583185088
+  ],
+  "win_rate": 0.93075,
+  "draw_rate": 0.00475,
+  "loss_rate": 0.0645,
+  "seconds": 6.968498468399048
+ }
+}

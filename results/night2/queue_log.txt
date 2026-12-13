@@ -1,0 +1,1619 @@
+18:47:39 started n2_nfsp2m_s1 7778 /opt/conda/bin/python -m training.learn --learner nfsp --seed 1 --budget 2000000 --bc-games 5000 --eval-deals 500 --final-deals 2000 --kw {} --out runs/n2_nfsp2m_s1 --time-limit 32400
+18:47:39 started n2_nfsp2m_s2 7779 /opt/conda/bin/python -m training.learn --learner nfsp --seed 2 --budget 2000000 --bc-games 5000 --eval-deals 500 --final-deals 2000 --kw {} --out runs/n2_nfsp2m_s2 --time-limit 32400
+18:47:39 started n2_nfsp2m_s3 7780 /opt/conda/bin/python -m training.learn --learner nfsp --seed 3 --budget 2000000 --bc-games 5000 --eval-deals 500 --final-deals 2000 --kw {} --out runs/n2_nfsp2m_s3 --time-limit 32400
+18:47:39 started n2_dmc4m_s1 7781 /opt/conda/bin/python -m training.learn --learner dmc --seed 1 --budget 4000000 --bc-games 5000 --eval-deals 500 --final-deals 2000 --kw {} --out runs/n2_dmc4m_s1 --time-limit 32400
+18:47:39 started n2_dmc4m_s2 7782 /opt/conda/bin/python -m training.learn --learner dmc --seed 2 --budget 4000000 --bc-games 5000 --eval-deals 500 --final-deals 2000 --kw {} --out runs/n2_dmc4m_s2 --time-limit 32400
+18:47:39 started n2_dmc4m_s3 7783 /opt/conda/bin/python -m training.learn --learner dmc --seed 3 --budget 4000000 --bc-games 5000 --eval-deals 500 --final-deals 2000 --kw {} --out runs/n2_dmc4m_s3 --time-limit 32400
+18:47:39 started n2_ppohist_s1 7784 /opt/conda/bin/python -m training.learn --learner ppo --seed 1 --budget 400000 --bc-games 5000 --eval-deals 500 --final-deals 2000 --kw {"hist_len": 16} --out runs/n2_ppohist_s1
+18:47:39 started n2_ppohist_s2 7785 /opt/conda/bin/python -m training.learn --learner ppo --seed 2 --budget 400000 --bc-games 5000 --eval-deals 500 --final-deals 2000 --kw {"hist_len": 16} --out runs/n2_ppohist_s2
+18:47:39 started n2_ppohist_s3 7786 /opt/conda/bin/python -m training.learn --learner ppo --seed 3 --budget 400000 --bc-games 5000 --eval-deals 500 --final-deals 2000 --kw {"hist_len": 16} --out runs/n2_ppohist_s3
+18:47:39 started n2_dmchist_s1 7787 /opt/conda/bin/python -m training.learn --learner dmc --seed 1 --budget 400000 --bc-games 5000 --eval-deals 500 --final-deals 2000 --kw {"hist_len": 16} --out runs/n2_dmchist_s1
+18:47:39 started n2_dmchist_s2 7788 /opt/conda/bin/python -m training.learn --learner dmc --seed 2 --budget 400000 --bc-games 5000 --eval-deals 500 --final-deals 2000 --kw {"hist_len": 16} --out runs/n2_dmchist_s2
+18:47:39 started n2_dmchist_s3 7789 /opt/conda/bin/python -m training.learn --learner dmc --seed 3 --budget 400000 --bc-games 5000 --eval-deals 500 --final-deals 2000 --kw {"hist_len": 16} --out runs/n2_dmchist_s3
+18:47:39 started nfspcomp_nfsp_s1 7790 /opt/conda/bin/python scripts/nfsp_diagnostic.py runs/main_nfsp_s1/last.pt runs/nfsp_components/nfsp_s1.json 2000 0
+18:47:39 started nfspcomp_nfsp_s2 7791 /opt/conda/bin/python scripts/nfsp_diagnostic.py runs/main_nfsp_s2/last.pt runs/nfsp_components/nfsp_s2.json 2000 0
+18:47:39 started nfspcomp_nfsp_s3 7792 /opt/conda/bin/python scripts/nfsp_diagnostic.py runs/main_nfsp_s3/last.pt runs/nfsp_components/nfsp_s3.json 2000 0
+18:47:39 started br_ppo_s1 7793 /opt/conda/bin/python -m training.best_response --target runs/main_ppo_s1 --target-mode default --seed 1 --budget 400000 --out runs/br_ppo_s1
+18:47:39 started br_ppo_s2 7794 /opt/conda/bin/python -m training.best_response --target runs/main_ppo_s2 --target-mode default --seed 2 --budget 400000 --out runs/br_ppo_s2
+18:47:39 started br_ppo_s3 7795 /opt/conda/bin/python -m training.best_response --target runs/main_ppo_s3 --target-mode default --seed 3 --budget 400000 --out runs/br_ppo_s3
+18:47:39 started br_bcppo_s1 7796 /opt/conda/bin/python -m training.best_response --target runs/main_bcppo_s1 --target-mode default --seed 1 --budget 400000 --out runs/br_bcppo_s1
+18:47:39 started br_bcppo_s2 7797 /opt/conda/bin/python -m training.best_response --target runs/main_bcppo_s2 --target-mode default --seed 2 --budget 400000 --out runs/br_bcppo_s2
+18:47:39 started br_bcppo_s3 7798 /opt/conda/bin/python -m training.best_response --target runs/main_bcppo_s3 --target-mode default --seed 3 --budget 400000 --out runs/br_bcppo_s3
+18:47:39 started br_dmc_s1 7799 /opt/conda/bin/python -m training.best_response --target runs/main_dmc_s1 --target-mode default --seed 1 --budget 400000 --out runs/br_dmc_s1
+18:47:39 started br_dmc_s2 7800 /opt/conda/bin/python -m training.best_response --target runs/main_dmc_s2 --target-mode default --seed 2 --budget 400000 --out runs/br_dmc_s2
+18:47:39 started br_dmc_s3 7801 /opt/conda/bin/python -m training.best_response --target runs/main_dmc_s3 --target-mode default --seed 3 --budget 400000 --out runs/br_dmc_s3
+18:47:39 started br_dqn_s1 7802 /opt/conda/bin/python -m training.best_response --target runs/main_dqn_s1 --target-mode default --seed 1 --budget 400000 --out runs/br_dqn_s1
+18:47:39 started br_dqn_s2 7803 /opt/conda/bin/python -m training.best_response --target runs/main_dqn_s2 --target-mode default --seed 2 --budget 400000 --out runs/br_dqn_s2
+18:47:39 started br_dqn_s3 7804 /opt/conda/bin/python -m training.best_response --target runs/main_dqn_s3 --target-mode default --seed 3 --budget 400000 --out runs/br_dqn_s3
+18:47:39 started br_nfsp_s1 7805 /opt/conda/bin/python -m training.best_response --target runs/main_nfsp_s1 --target-mode default --seed 1 --budget 400000 --out runs/br_nfsp_s1
+18:47:39 started br_nfsp_s2 7806 /opt/conda/bin/python -m training.best_response --target runs/main_nfsp_s2 --target-mode default --seed 2 --budget 400000 --out runs/br_nfsp_s2
+18:47:39 started br_nfsp_s3 7807 /opt/conda/bin/python -m training.best_response --target runs/main_nfsp_s3 --target-mode default --seed 3 --budget 400000 --out runs/br_nfsp_s3
+18:47:39 started br_ppogreedy_s1 7808 /opt/conda/bin/python -m training.best_response --target runs/main_ppo_s1 --target-mode greedy --seed 1 --budget 400000 --out runs/br_ppogreedy_s1
+18:47:39 started br_ppogreedy_s2 7809 /opt/conda/bin/python -m training.best_response --target runs/main_ppo_s2 --target-mode greedy --seed 2 --budget 400000 --out runs/br_ppogreedy_s2
+18:47:39 started br_ppogreedy_s3 7810 /opt/conda/bin/python -m training.best_response --target runs/main_ppo_s3 --target-mode greedy --seed 3 --budget 400000 --out runs/br_ppogreedy_s3
+18:47:39 started br_bcppogreedy_s1 7811 /opt/conda/bin/python -m training.best_response --target runs/main_bcppo_s1 --target-mode greedy --seed 1 --budget 400000 --out runs/br_bcppogreedy_s1
+18:47:39 started br_bcppogreedy_s2 7812 /opt/conda/bin/python -m training.best_response --target runs/main_bcppo_s2 --target-mode greedy --seed 2 --budget 400000 --out runs/br_bcppogreedy_s2
+18:47:39 started br_bcppogreedy_s3 7813 /opt/conda/bin/python -m training.best_response --target runs/main_bcppo_s3 --target-mode greedy --seed 3 --budget 400000 --out runs/br_bcppogreedy_s3
+18:47:39 started br_simple_s1 7814 /opt/conda/bin/python -m training.best_response --target simple --target-mode default --seed 1 --budget 400000 --out runs/br_simple_s1
+18:47:39 started br_simple_s2 7815 /opt/conda/bin/python -m training.best_response --target simple --target-mode default --seed 2 --budget 400000 --out runs/br_simple_s2
+18:47:39 started br_simple_s3 7816 /opt/conda/bin/python -m training.best_response --target simple --target-mode default --seed 3 --budget 400000 --out runs/br_simple_s3
+18:47:59 done nfspcomp_nfsp_s1
+18:47:59 done nfspcomp_nfsp_s2
+18:47:59 done nfspcomp_nfsp_s3
+18:48:19 started xp_ppogreedy_s1__simple 10336 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s1 greedy simple default runs/crossplay/ppogreedy_s1__vs__simple.json 2000
+18:48:19 started xp_ppogreedy_s2__simple 10337 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s2 greedy simple default runs/crossplay/ppogreedy_s2__vs__simple.json 2000
+18:48:19 started xp_ppogreedy_s3__simple 10338 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s3 greedy simple default runs/crossplay/ppogreedy_s3__vs__simple.json 2000
+18:48:19 started xp_bcppogreedy_s1__simple 10339 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s1 greedy simple default runs/crossplay/bcppogreedy_s1__vs__simple.json 2000
+18:48:19 started xp_bcppogreedy_s2__simple 10340 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s2 greedy simple default runs/crossplay/bcppogreedy_s2__vs__simple.json 2000
+18:48:19 started xp_bcppogreedy_s3__simple 10341 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s3 greedy simple default runs/crossplay/bcppogreedy_s3__vs__simple.json 2000
+18:48:19 started xp_ppo_s1__simple 10342 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s1 default simple default runs/crossplay/ppo_s1__vs__simple.json 2000
+18:48:19 started xp_ppo_s2__simple 10343 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s2 default simple default runs/crossplay/ppo_s2__vs__simple.json 2000
+18:48:19 started xp_ppo_s3__simple 10344 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s3 default simple default runs/crossplay/ppo_s3__vs__simple.json 2000
+18:48:19 started xp_bcppo_s1__simple 10345 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s1 default simple default runs/crossplay/bcppo_s1__vs__simple.json 2000
+18:48:19 started xp_bcppo_s2__simple 10346 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s2 default simple default runs/crossplay/bcppo_s2__vs__simple.json 2000
+18:48:19 started xp_bcppo_s3__simple 10347 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s3 default simple default runs/crossplay/bcppo_s3__vs__simple.json 2000
+18:48:19 started xp_ppo_s1__bcppo_s1 10348 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s1 default runs/main_bcppo_s1 default runs/crossplay/ppo_s1__vs__bcppo_s1.json 2000
+18:48:19 started xp_ppo_s1__bcppo_s2 10349 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s1 default runs/main_bcppo_s2 default runs/crossplay/ppo_s1__vs__bcppo_s2.json 2000
+18:48:19 started xp_ppo_s1__bcppo_s3 10350 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s1 default runs/main_bcppo_s3 default runs/crossplay/ppo_s1__vs__bcppo_s3.json 2000
+18:48:19 started xp_ppo_s1__dmc_s1 10351 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s1 default runs/main_dmc_s1 default runs/crossplay/ppo_s1__vs__dmc_s1.json 2000
+18:48:19 started xp_ppo_s1__dmc_s2 10352 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s1 default runs/main_dmc_s2 default runs/crossplay/ppo_s1__vs__dmc_s2.json 2000
+18:48:19 started xp_ppo_s1__dmc_s3 10353 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s1 default runs/main_dmc_s3 default runs/crossplay/ppo_s1__vs__dmc_s3.json 2000
+18:48:19 started xp_ppo_s1__dqn_s1 10354 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s1 default runs/main_dqn_s1 default runs/crossplay/ppo_s1__vs__dqn_s1.json 2000
+18:48:19 started xp_ppo_s1__dqn_s2 10355 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s1 default runs/main_dqn_s2 default runs/crossplay/ppo_s1__vs__dqn_s2.json 2000
+18:48:39 done xp_ppogreedy_s1__simple
+18:48:39 done xp_ppogreedy_s2__simple
+18:48:39 done xp_ppogreedy_s3__simple
+18:48:39 done xp_bcppogreedy_s1__simple
+18:48:39 done xp_bcppogreedy_s2__simple
+18:48:39 done xp_bcppogreedy_s3__simple
+18:48:39 done xp_ppo_s1__simple
+18:48:39 done xp_ppo_s2__simple
+18:48:39 done xp_ppo_s3__simple
+18:48:39 done xp_bcppo_s1__simple
+18:48:39 done xp_bcppo_s2__simple
+18:48:39 done xp_bcppo_s3__simple
+18:48:39 done xp_ppo_s1__bcppo_s1
+18:48:39 done xp_ppo_s1__bcppo_s2
+18:48:39 done xp_ppo_s1__bcppo_s3
+18:48:39 done xp_ppo_s1__dmc_s1
+18:48:39 done xp_ppo_s1__dmc_s2
+18:48:39 done xp_ppo_s1__dmc_s3
+18:48:39 done xp_ppo_s1__dqn_s1
+18:48:39 done xp_ppo_s1__dqn_s2
+18:48:39 started xp_ppo_s1__dqn_s3 11596 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s1 default runs/main_dqn_s3 default runs/crossplay/ppo_s1__vs__dqn_s3.json 2000
+18:48:39 started xp_ppo_s1__nfsp_s1 11597 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s1 default runs/main_nfsp_s1 default runs/crossplay/ppo_s1__vs__nfsp_s1.json 2000
+18:48:39 started xp_ppo_s1__nfsp_s2 11598 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s1 default runs/main_nfsp_s2 default runs/crossplay/ppo_s1__vs__nfsp_s2.json 2000
+18:48:39 started xp_ppo_s1__nfsp_s3 11599 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s1 default runs/main_nfsp_s3 default runs/crossplay/ppo_s1__vs__nfsp_s3.json 2000
+18:48:39 started xp_ppo_s1__ppogreedy_s1 11600 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s1 default runs/main_ppo_s1 greedy runs/crossplay/ppo_s1__vs__ppogreedy_s1.json 2000
+18:48:39 started xp_ppo_s1__ppogreedy_s2 11601 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s1 default runs/main_ppo_s2 greedy runs/crossplay/ppo_s1__vs__ppogreedy_s2.json 2000
+18:48:39 started xp_ppo_s1__ppogreedy_s3 11602 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s1 default runs/main_ppo_s3 greedy runs/crossplay/ppo_s1__vs__ppogreedy_s3.json 2000
+18:48:39 started xp_ppo_s1__bcppogreedy_s1 11603 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s1 default runs/main_bcppo_s1 greedy runs/crossplay/ppo_s1__vs__bcppogreedy_s1.json 2000
+18:48:39 started xp_ppo_s1__bcppogreedy_s2 11604 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s1 default runs/main_bcppo_s2 greedy runs/crossplay/ppo_s1__vs__bcppogreedy_s2.json 2000
+18:48:39 started xp_ppo_s1__bcppogreedy_s3 11605 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s1 default runs/main_bcppo_s3 greedy runs/crossplay/ppo_s1__vs__bcppogreedy_s3.json 2000
+18:48:39 started xp_ppo_s2__bcppo_s1 11606 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s2 default runs/main_bcppo_s1 default runs/crossplay/ppo_s2__vs__bcppo_s1.json 2000
+18:48:39 started xp_ppo_s2__bcppo_s2 11607 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s2 default runs/main_bcppo_s2 default runs/crossplay/ppo_s2__vs__bcppo_s2.json 2000
+18:48:39 started xp_ppo_s2__bcppo_s3 11608 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s2 default runs/main_bcppo_s3 default runs/crossplay/ppo_s2__vs__bcppo_s3.json 2000
+18:48:39 started xp_ppo_s2__dmc_s1 11609 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s2 default runs/main_dmc_s1 default runs/crossplay/ppo_s2__vs__dmc_s1.json 2000
+18:48:39 started xp_ppo_s2__dmc_s2 11610 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s2 default runs/main_dmc_s2 default runs/crossplay/ppo_s2__vs__dmc_s2.json 2000
+18:48:39 started xp_ppo_s2__dmc_s3 11611 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s2 default runs/main_dmc_s3 default runs/crossplay/ppo_s2__vs__dmc_s3.json 2000
+18:48:39 started xp_ppo_s2__dqn_s1 11612 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s2 default runs/main_dqn_s1 default runs/crossplay/ppo_s2__vs__dqn_s1.json 2000
+18:48:39 started xp_ppo_s2__dqn_s2 11613 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s2 default runs/main_dqn_s2 default runs/crossplay/ppo_s2__vs__dqn_s2.json 2000
+18:48:39 started xp_ppo_s2__dqn_s3 11614 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s2 default runs/main_dqn_s3 default runs/crossplay/ppo_s2__vs__dqn_s3.json 2000
+18:48:39 started xp_ppo_s2__nfsp_s1 11615 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s2 default runs/main_nfsp_s1 default runs/crossplay/ppo_s2__vs__nfsp_s1.json 2000
+18:48:59 done xp_ppo_s1__dqn_s3
+18:48:59 done xp_ppo_s1__nfsp_s1
+18:48:59 done xp_ppo_s1__nfsp_s2
+18:48:59 done xp_ppo_s1__nfsp_s3
+18:48:59 done xp_ppo_s1__ppogreedy_s1
+18:48:59 done xp_ppo_s1__ppogreedy_s2
+18:48:59 done xp_ppo_s1__ppogreedy_s3
+18:48:59 done xp_ppo_s1__bcppogreedy_s1
+18:48:59 done xp_ppo_s1__bcppogreedy_s2
+18:48:59 done xp_ppo_s1__bcppogreedy_s3
+18:48:59 done xp_ppo_s2__bcppo_s1
+18:48:59 done xp_ppo_s2__bcppo_s2
+18:48:59 done xp_ppo_s2__bcppo_s3
+18:48:59 done xp_ppo_s2__dmc_s1
+18:48:59 done xp_ppo_s2__dmc_s2
+18:48:59 done xp_ppo_s2__dmc_s3
+18:48:59 done xp_ppo_s2__dqn_s1
+18:48:59 done xp_ppo_s2__dqn_s2
+18:48:59 done xp_ppo_s2__dqn_s3
+18:48:59 done xp_ppo_s2__nfsp_s1
+18:48:59 started xp_ppo_s2__nfsp_s2 12907 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s2 default runs/main_nfsp_s2 default runs/crossplay/ppo_s2__vs__nfsp_s2.json 2000
+18:48:59 started xp_ppo_s2__nfsp_s3 12908 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s2 default runs/main_nfsp_s3 default runs/crossplay/ppo_s2__vs__nfsp_s3.json 2000
+18:48:59 started xp_ppo_s2__ppogreedy_s1 12909 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s2 default runs/main_ppo_s1 greedy runs/crossplay/ppo_s2__vs__ppogreedy_s1.json 2000
+18:48:59 started xp_ppo_s2__ppogreedy_s2 12910 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s2 default runs/main_ppo_s2 greedy runs/crossplay/ppo_s2__vs__ppogreedy_s2.json 2000
+18:48:59 started xp_ppo_s2__ppogreedy_s3 12911 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s2 default runs/main_ppo_s3 greedy runs/crossplay/ppo_s2__vs__ppogreedy_s3.json 2000
+18:48:59 started xp_ppo_s2__bcppogreedy_s1 12912 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s2 default runs/main_bcppo_s1 greedy runs/crossplay/ppo_s2__vs__bcppogreedy_s1.json 2000
+18:48:59 started xp_ppo_s2__bcppogreedy_s2 12913 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s2 default runs/main_bcppo_s2 greedy runs/crossplay/ppo_s2__vs__bcppogreedy_s2.json 2000
+18:48:59 started xp_ppo_s2__bcppogreedy_s3 12914 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s2 default runs/main_bcppo_s3 greedy runs/crossplay/ppo_s2__vs__bcppogreedy_s3.json 2000
+18:48:59 started xp_ppo_s3__bcppo_s1 12915 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s3 default runs/main_bcppo_s1 default runs/crossplay/ppo_s3__vs__bcppo_s1.json 2000
+18:48:59 started xp_ppo_s3__bcppo_s2 12916 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s3 default runs/main_bcppo_s2 default runs/crossplay/ppo_s3__vs__bcppo_s2.json 2000
+18:48:59 started xp_ppo_s3__bcppo_s3 12917 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s3 default runs/main_bcppo_s3 default runs/crossplay/ppo_s3__vs__bcppo_s3.json 2000
+18:48:59 started xp_ppo_s3__dmc_s1 12918 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s3 default runs/main_dmc_s1 default runs/crossplay/ppo_s3__vs__dmc_s1.json 2000
+18:48:59 started xp_ppo_s3__dmc_s2 12919 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s3 default runs/main_dmc_s2 default runs/crossplay/ppo_s3__vs__dmc_s2.json 2000
+18:48:59 started xp_ppo_s3__dmc_s3 12920 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s3 default runs/main_dmc_s3 default runs/crossplay/ppo_s3__vs__dmc_s3.json 2000
+18:48:59 started xp_ppo_s3__dqn_s1 12921 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s3 default runs/main_dqn_s1 default runs/crossplay/ppo_s3__vs__dqn_s1.json 2000
+18:48:59 started xp_ppo_s3__dqn_s2 12922 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s3 default runs/main_dqn_s2 default runs/crossplay/ppo_s3__vs__dqn_s2.json 2000
+18:48:59 started xp_ppo_s3__dqn_s3 12923 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s3 default runs/main_dqn_s3 default runs/crossplay/ppo_s3__vs__dqn_s3.json 2000
+18:48:59 started xp_ppo_s3__nfsp_s1 12924 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s3 default runs/main_nfsp_s1 default runs/crossplay/ppo_s3__vs__nfsp_s1.json 2000
+18:48:59 started xp_ppo_s3__nfsp_s2 12925 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s3 default runs/main_nfsp_s2 default runs/crossplay/ppo_s3__vs__nfsp_s2.json 2000
+18:48:59 started xp_ppo_s3__nfsp_s3 12926 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s3 default runs/main_nfsp_s3 default runs/crossplay/ppo_s3__vs__nfsp_s3.json 2000
+18:49:19 done xp_ppo_s2__nfsp_s2
+18:49:19 done xp_ppo_s2__nfsp_s3
+18:49:19 done xp_ppo_s2__ppogreedy_s1
+18:49:19 done xp_ppo_s2__ppogreedy_s2
+18:49:19 done xp_ppo_s2__ppogreedy_s3
+18:49:19 done xp_ppo_s2__bcppogreedy_s1
+18:49:19 done xp_ppo_s2__bcppogreedy_s2
+18:49:19 done xp_ppo_s2__bcppogreedy_s3
+18:49:19 done xp_ppo_s3__bcppo_s1
+18:49:19 done xp_ppo_s3__bcppo_s2
+18:49:19 done xp_ppo_s3__bcppo_s3
+18:49:19 done xp_ppo_s3__dmc_s1
+18:49:19 done xp_ppo_s3__dmc_s2
+18:49:19 done xp_ppo_s3__dmc_s3
+18:49:19 done xp_ppo_s3__dqn_s1
+18:49:19 done xp_ppo_s3__dqn_s2
+18:49:19 done xp_ppo_s3__dqn_s3
+18:49:19 done xp_ppo_s3__nfsp_s1
+18:49:19 done xp_ppo_s3__nfsp_s2
+18:49:19 done xp_ppo_s3__nfsp_s3
+18:49:19 started xp_ppo_s3__ppogreedy_s1 14167 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s3 default runs/main_ppo_s1 greedy runs/crossplay/ppo_s3__vs__ppogreedy_s1.json 2000
+18:49:19 started xp_ppo_s3__ppogreedy_s2 14168 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s3 default runs/main_ppo_s2 greedy runs/crossplay/ppo_s3__vs__ppogreedy_s2.json 2000
+18:49:19 started xp_ppo_s3__ppogreedy_s3 14169 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s3 default runs/main_ppo_s3 greedy runs/crossplay/ppo_s3__vs__ppogreedy_s3.json 2000
+18:49:19 started xp_ppo_s3__bcppogreedy_s1 14170 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s3 default runs/main_bcppo_s1 greedy runs/crossplay/ppo_s3__vs__bcppogreedy_s1.json 2000
+18:49:19 started xp_ppo_s3__bcppogreedy_s2 14171 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s3 default runs/main_bcppo_s2 greedy runs/crossplay/ppo_s3__vs__bcppogreedy_s2.json 2000
+18:49:19 started xp_ppo_s3__bcppogreedy_s3 14172 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s3 default runs/main_bcppo_s3 greedy runs/crossplay/ppo_s3__vs__bcppogreedy_s3.json 2000
+18:49:19 started xp_bcppo_s1__dmc_s1 14173 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s1 default runs/main_dmc_s1 default runs/crossplay/bcppo_s1__vs__dmc_s1.json 2000
+18:49:19 started xp_bcppo_s1__dmc_s2 14174 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s1 default runs/main_dmc_s2 default runs/crossplay/bcppo_s1__vs__dmc_s2.json 2000
+18:49:19 started xp_bcppo_s1__dmc_s3 14175 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s1 default runs/main_dmc_s3 default runs/crossplay/bcppo_s1__vs__dmc_s3.json 2000
+18:49:19 started xp_bcppo_s1__dqn_s1 14176 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s1 default runs/main_dqn_s1 default runs/crossplay/bcppo_s1__vs__dqn_s1.json 2000
+18:49:19 started xp_bcppo_s1__dqn_s2 14177 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s1 default runs/main_dqn_s2 default runs/crossplay/bcppo_s1__vs__dqn_s2.json 2000
+18:49:19 started xp_bcppo_s1__dqn_s3 14178 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s1 default runs/main_dqn_s3 default runs/crossplay/bcppo_s1__vs__dqn_s3.json 2000
+18:49:19 started xp_bcppo_s1__nfsp_s1 14179 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s1 default runs/main_nfsp_s1 default runs/crossplay/bcppo_s1__vs__nfsp_s1.json 2000
+18:49:19 started xp_bcppo_s1__nfsp_s2 14180 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s1 default runs/main_nfsp_s2 default runs/crossplay/bcppo_s1__vs__nfsp_s2.json 2000
+18:49:19 started xp_bcppo_s1__nfsp_s3 14181 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s1 default runs/main_nfsp_s3 default runs/crossplay/bcppo_s1__vs__nfsp_s3.json 2000
+18:49:19 started xp_bcppo_s1__ppogreedy_s1 14182 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s1 default runs/main_ppo_s1 greedy runs/crossplay/bcppo_s1__vs__ppogreedy_s1.json 2000
+18:49:19 started xp_bcppo_s1__ppogreedy_s2 14183 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s1 default runs/main_ppo_s2 greedy runs/crossplay/bcppo_s1__vs__ppogreedy_s2.json 2000
+18:49:19 started xp_bcppo_s1__ppogreedy_s3 14184 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s1 default runs/main_ppo_s3 greedy runs/crossplay/bcppo_s1__vs__ppogreedy_s3.json 2000
+18:49:19 started xp_bcppo_s1__bcppogreedy_s1 14185 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s1 default runs/main_bcppo_s1 greedy runs/crossplay/bcppo_s1__vs__bcppogreedy_s1.json 2000
+18:49:19 started xp_bcppo_s1__bcppogreedy_s2 14186 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s1 default runs/main_bcppo_s2 greedy runs/crossplay/bcppo_s1__vs__bcppogreedy_s2.json 2000
+18:49:39 done xp_ppo_s3__ppogreedy_s1
+18:49:39 done xp_ppo_s3__ppogreedy_s2
+18:49:39 done xp_ppo_s3__ppogreedy_s3
+18:49:39 done xp_ppo_s3__bcppogreedy_s1
+18:49:39 done xp_ppo_s3__bcppogreedy_s2
+18:49:39 done xp_ppo_s3__bcppogreedy_s3
+18:49:39 done xp_bcppo_s1__dmc_s1
+18:49:39 done xp_bcppo_s1__dmc_s2
+18:49:39 done xp_bcppo_s1__dmc_s3
+18:49:39 done xp_bcppo_s1__dqn_s1
+18:49:39 done xp_bcppo_s1__dqn_s2
+18:49:39 done xp_bcppo_s1__dqn_s3
+18:49:39 done xp_bcppo_s1__nfsp_s1
+18:49:39 done xp_bcppo_s1__nfsp_s2
+18:49:39 done xp_bcppo_s1__nfsp_s3
+18:49:39 done xp_bcppo_s1__ppogreedy_s1
+18:49:39 done xp_bcppo_s1__ppogreedy_s2
+18:49:39 done xp_bcppo_s1__ppogreedy_s3
+18:49:39 done xp_bcppo_s1__bcppogreedy_s1
+18:49:39 done xp_bcppo_s1__bcppogreedy_s2
+18:49:39 started xp_bcppo_s1__bcppogreedy_s3 15427 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s1 default runs/main_bcppo_s3 greedy runs/crossplay/bcppo_s1__vs__bcppogreedy_s3.json 2000
+18:49:39 started xp_bcppo_s2__dmc_s1 15428 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s2 default runs/main_dmc_s1 default runs/crossplay/bcppo_s2__vs__dmc_s1.json 2000
+18:49:39 started xp_bcppo_s2__dmc_s2 15429 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s2 default runs/main_dmc_s2 default runs/crossplay/bcppo_s2__vs__dmc_s2.json 2000
+18:49:39 started xp_bcppo_s2__dmc_s3 15430 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s2 default runs/main_dmc_s3 default runs/crossplay/bcppo_s2__vs__dmc_s3.json 2000
+18:49:39 started xp_bcppo_s2__dqn_s1 15431 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s2 default runs/main_dqn_s1 default runs/crossplay/bcppo_s2__vs__dqn_s1.json 2000
+18:49:39 started xp_bcppo_s2__dqn_s2 15432 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s2 default runs/main_dqn_s2 default runs/crossplay/bcppo_s2__vs__dqn_s2.json 2000
+18:49:39 started xp_bcppo_s2__dqn_s3 15433 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s2 default runs/main_dqn_s3 default runs/crossplay/bcppo_s2__vs__dqn_s3.json 2000
+18:49:39 started xp_bcppo_s2__nfsp_s1 15434 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s2 default runs/main_nfsp_s1 default runs/crossplay/bcppo_s2__vs__nfsp_s1.json 2000
+18:49:39 started xp_bcppo_s2__nfsp_s2 15435 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s2 default runs/main_nfsp_s2 default runs/crossplay/bcppo_s2__vs__nfsp_s2.json 2000
+18:49:39 started xp_bcppo_s2__nfsp_s3 15436 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s2 default runs/main_nfsp_s3 default runs/crossplay/bcppo_s2__vs__nfsp_s3.json 2000
+18:49:39 started xp_bcppo_s2__ppogreedy_s1 15437 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s2 default runs/main_ppo_s1 greedy runs/crossplay/bcppo_s2__vs__ppogreedy_s1.json 2000
+18:49:39 started xp_bcppo_s2__ppogreedy_s2 15438 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s2 default runs/main_ppo_s2 greedy runs/crossplay/bcppo_s2__vs__ppogreedy_s2.json 2000
+18:49:39 started xp_bcppo_s2__ppogreedy_s3 15439 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s2 default runs/main_ppo_s3 greedy runs/crossplay/bcppo_s2__vs__ppogreedy_s3.json 2000
+18:49:39 started xp_bcppo_s2__bcppogreedy_s1 15440 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s2 default runs/main_bcppo_s1 greedy runs/crossplay/bcppo_s2__vs__bcppogreedy_s1.json 2000
+18:49:39 started xp_bcppo_s2__bcppogreedy_s2 15441 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s2 default runs/main_bcppo_s2 greedy runs/crossplay/bcppo_s2__vs__bcppogreedy_s2.json 2000
+18:49:39 started xp_bcppo_s2__bcppogreedy_s3 15442 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s2 default runs/main_bcppo_s3 greedy runs/crossplay/bcppo_s2__vs__bcppogreedy_s3.json 2000
+18:49:39 started xp_bcppo_s3__dmc_s1 15443 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s3 default runs/main_dmc_s1 default runs/crossplay/bcppo_s3__vs__dmc_s1.json 2000
+18:49:39 started xp_bcppo_s3__dmc_s2 15444 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s3 default runs/main_dmc_s2 default runs/crossplay/bcppo_s3__vs__dmc_s2.json 2000
+18:49:39 started xp_bcppo_s3__dmc_s3 15445 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s3 default runs/main_dmc_s3 default runs/crossplay/bcppo_s3__vs__dmc_s3.json 2000
+18:49:39 started xp_bcppo_s3__dqn_s1 15446 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s3 default runs/main_dqn_s1 default runs/crossplay/bcppo_s3__vs__dqn_s1.json 2000
+18:49:59 done xp_bcppo_s1__bcppogreedy_s3
+18:49:59 done xp_bcppo_s2__dmc_s1
+18:49:59 done xp_bcppo_s2__dmc_s2
+18:49:59 done xp_bcppo_s2__dmc_s3
+18:49:59 done xp_bcppo_s2__dqn_s1
+18:49:59 done xp_bcppo_s2__dqn_s2
+18:49:59 done xp_bcppo_s2__dqn_s3
+18:49:59 done xp_bcppo_s2__nfsp_s1
+18:49:59 done xp_bcppo_s2__nfsp_s2
+18:49:59 done xp_bcppo_s2__nfsp_s3
+18:49:59 done xp_bcppo_s2__ppogreedy_s1
+18:49:59 done xp_bcppo_s2__ppogreedy_s2
+18:49:59 done xp_bcppo_s2__ppogreedy_s3
+18:49:59 done xp_bcppo_s2__bcppogreedy_s1
+18:49:59 done xp_bcppo_s2__bcppogreedy_s2
+18:49:59 done xp_bcppo_s2__bcppogreedy_s3
+18:49:59 done xp_bcppo_s3__dmc_s1
+18:49:59 done xp_bcppo_s3__dmc_s2
+18:49:59 done xp_bcppo_s3__dmc_s3
+18:49:59 done xp_bcppo_s3__dqn_s1
+18:49:59 started xp_bcppo_s3__dqn_s2 16687 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s3 default runs/main_dqn_s2 default runs/crossplay/bcppo_s3__vs__dqn_s2.json 2000
+18:49:59 started xp_bcppo_s3__dqn_s3 16688 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s3 default runs/main_dqn_s3 default runs/crossplay/bcppo_s3__vs__dqn_s3.json 2000
+18:49:59 started xp_bcppo_s3__nfsp_s1 16689 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s3 default runs/main_nfsp_s1 default runs/crossplay/bcppo_s3__vs__nfsp_s1.json 2000
+18:49:59 started xp_bcppo_s3__nfsp_s2 16690 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s3 default runs/main_nfsp_s2 default runs/crossplay/bcppo_s3__vs__nfsp_s2.json 2000
+18:49:59 started xp_bcppo_s3__nfsp_s3 16691 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s3 default runs/main_nfsp_s3 default runs/crossplay/bcppo_s3__vs__nfsp_s3.json 2000
+18:49:59 started xp_bcppo_s3__ppogreedy_s1 16692 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s3 default runs/main_ppo_s1 greedy runs/crossplay/bcppo_s3__vs__ppogreedy_s1.json 2000
+18:49:59 started xp_bcppo_s3__ppogreedy_s2 16693 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s3 default runs/main_ppo_s2 greedy runs/crossplay/bcppo_s3__vs__ppogreedy_s2.json 2000
+18:49:59 started xp_bcppo_s3__ppogreedy_s3 16694 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s3 default runs/main_ppo_s3 greedy runs/crossplay/bcppo_s3__vs__ppogreedy_s3.json 2000
+18:49:59 started xp_bcppo_s3__bcppogreedy_s1 16695 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s3 default runs/main_bcppo_s1 greedy runs/crossplay/bcppo_s3__vs__bcppogreedy_s1.json 2000
+18:49:59 started xp_bcppo_s3__bcppogreedy_s2 16696 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s3 default runs/main_bcppo_s2 greedy runs/crossplay/bcppo_s3__vs__bcppogreedy_s2.json 2000
+18:49:59 started xp_bcppo_s3__bcppogreedy_s3 16697 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s3 default runs/main_bcppo_s3 greedy runs/crossplay/bcppo_s3__vs__bcppogreedy_s3.json 2000
+18:49:59 started xp_dmc_s1__dqn_s1 16698 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s1 default runs/main_dqn_s1 default runs/crossplay/dmc_s1__vs__dqn_s1.json 2000
+18:49:59 started xp_dmc_s1__dqn_s2 16699 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s1 default runs/main_dqn_s2 default runs/crossplay/dmc_s1__vs__dqn_s2.json 2000
+18:49:59 started xp_dmc_s1__dqn_s3 16700 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s1 default runs/main_dqn_s3 default runs/crossplay/dmc_s1__vs__dqn_s3.json 2000
+18:49:59 started xp_dmc_s1__nfsp_s1 16701 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s1 default runs/main_nfsp_s1 default runs/crossplay/dmc_s1__vs__nfsp_s1.json 2000
+18:49:59 started xp_dmc_s1__nfsp_s2 16702 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s1 default runs/main_nfsp_s2 default runs/crossplay/dmc_s1__vs__nfsp_s2.json 2000
+18:49:59 started xp_dmc_s1__nfsp_s3 16703 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s1 default runs/main_nfsp_s3 default runs/crossplay/dmc_s1__vs__nfsp_s3.json 2000
+18:49:59 started xp_dmc_s1__ppogreedy_s1 16704 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s1 default runs/main_ppo_s1 greedy runs/crossplay/dmc_s1__vs__ppogreedy_s1.json 2000
+18:49:59 started xp_dmc_s1__ppogreedy_s2 16705 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s1 default runs/main_ppo_s2 greedy runs/crossplay/dmc_s1__vs__ppogreedy_s2.json 2000
+18:49:59 started xp_dmc_s1__ppogreedy_s3 16706 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s1 default runs/main_ppo_s3 greedy runs/crossplay/dmc_s1__vs__ppogreedy_s3.json 2000
+18:50:19 done xp_bcppo_s3__dqn_s2
+18:50:19 done xp_bcppo_s3__dqn_s3
+18:50:19 done xp_bcppo_s3__nfsp_s1
+18:50:19 done xp_bcppo_s3__nfsp_s2
+18:50:19 done xp_bcppo_s3__nfsp_s3
+18:50:19 done xp_bcppo_s3__ppogreedy_s1
+18:50:19 done xp_bcppo_s3__ppogreedy_s2
+18:50:19 done xp_bcppo_s3__ppogreedy_s3
+18:50:19 done xp_bcppo_s3__bcppogreedy_s1
+18:50:19 done xp_bcppo_s3__bcppogreedy_s2
+18:50:19 done xp_bcppo_s3__bcppogreedy_s3
+18:50:19 done xp_dmc_s1__dqn_s1
+18:50:19 done xp_dmc_s1__dqn_s2
+18:50:19 done xp_dmc_s1__dqn_s3
+18:50:19 done xp_dmc_s1__nfsp_s1
+18:50:19 done xp_dmc_s1__nfsp_s2
+18:50:19 done xp_dmc_s1__nfsp_s3
+18:50:19 done xp_dmc_s1__ppogreedy_s1
+18:50:19 done xp_dmc_s1__ppogreedy_s2
+18:50:19 done xp_dmc_s1__ppogreedy_s3
+18:50:19 started xp_dmc_s1__bcppogreedy_s1 17947 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s1 default runs/main_bcppo_s1 greedy runs/crossplay/dmc_s1__vs__bcppogreedy_s1.json 2000
+18:50:19 started xp_dmc_s1__bcppogreedy_s2 17948 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s1 default runs/main_bcppo_s2 greedy runs/crossplay/dmc_s1__vs__bcppogreedy_s2.json 2000
+18:50:19 started xp_dmc_s1__bcppogreedy_s3 17949 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s1 default runs/main_bcppo_s3 greedy runs/crossplay/dmc_s1__vs__bcppogreedy_s3.json 2000
+18:50:19 started xp_dmc_s2__dqn_s1 17950 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s2 default runs/main_dqn_s1 default runs/crossplay/dmc_s2__vs__dqn_s1.json 2000
+18:50:19 started xp_dmc_s2__dqn_s2 17951 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s2 default runs/main_dqn_s2 default runs/crossplay/dmc_s2__vs__dqn_s2.json 2000
+18:50:19 started xp_dmc_s2__dqn_s3 17952 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s2 default runs/main_dqn_s3 default runs/crossplay/dmc_s2__vs__dqn_s3.json 2000
+18:50:19 started xp_dmc_s2__nfsp_s1 17953 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s2 default runs/main_nfsp_s1 default runs/crossplay/dmc_s2__vs__nfsp_s1.json 2000
+18:50:19 started xp_dmc_s2__nfsp_s2 17954 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s2 default runs/main_nfsp_s2 default runs/crossplay/dmc_s2__vs__nfsp_s2.json 2000
+18:50:19 started xp_dmc_s2__nfsp_s3 17955 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s2 default runs/main_nfsp_s3 default runs/crossplay/dmc_s2__vs__nfsp_s3.json 2000
+18:50:19 started xp_dmc_s2__ppogreedy_s1 17956 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s2 default runs/main_ppo_s1 greedy runs/crossplay/dmc_s2__vs__ppogreedy_s1.json 2000
+18:50:19 started xp_dmc_s2__ppogreedy_s2 17957 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s2 default runs/main_ppo_s2 greedy runs/crossplay/dmc_s2__vs__ppogreedy_s2.json 2000
+18:50:19 started xp_dmc_s2__ppogreedy_s3 17958 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s2 default runs/main_ppo_s3 greedy runs/crossplay/dmc_s2__vs__ppogreedy_s3.json 2000
+18:50:19 started xp_dmc_s2__bcppogreedy_s1 17959 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s2 default runs/main_bcppo_s1 greedy runs/crossplay/dmc_s2__vs__bcppogreedy_s1.json 2000
+18:50:19 started xp_dmc_s2__bcppogreedy_s2 17960 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s2 default runs/main_bcppo_s2 greedy runs/crossplay/dmc_s2__vs__bcppogreedy_s2.json 2000
+18:50:19 started xp_dmc_s2__bcppogreedy_s3 17961 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s2 default runs/main_bcppo_s3 greedy runs/crossplay/dmc_s2__vs__bcppogreedy_s3.json 2000
+18:50:19 started xp_dmc_s3__dqn_s1 17962 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s3 default runs/main_dqn_s1 default runs/crossplay/dmc_s3__vs__dqn_s1.json 2000
+18:50:19 started xp_dmc_s3__dqn_s2 17963 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s3 default runs/main_dqn_s2 default runs/crossplay/dmc_s3__vs__dqn_s2.json 2000
+18:50:19 started xp_dmc_s3__dqn_s3 17964 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s3 default runs/main_dqn_s3 default runs/crossplay/dmc_s3__vs__dqn_s3.json 2000
+18:50:19 started xp_dmc_s3__nfsp_s1 17965 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s3 default runs/main_nfsp_s1 default runs/crossplay/dmc_s3__vs__nfsp_s1.json 2000
+18:50:19 started xp_dmc_s3__nfsp_s2 17966 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s3 default runs/main_nfsp_s2 default runs/crossplay/dmc_s3__vs__nfsp_s2.json 2000
+18:50:39 done xp_dmc_s1__bcppogreedy_s1
+18:50:39 done xp_dmc_s1__bcppogreedy_s2
+18:50:39 done xp_dmc_s1__bcppogreedy_s3
+18:50:39 done xp_dmc_s2__dqn_s1
+18:50:39 done xp_dmc_s2__dqn_s2
+18:50:39 done xp_dmc_s2__dqn_s3
+18:50:39 done xp_dmc_s2__nfsp_s1
+18:50:39 done xp_dmc_s2__nfsp_s2
+18:50:39 done xp_dmc_s2__nfsp_s3
+18:50:39 done xp_dmc_s2__ppogreedy_s1
+18:50:39 done xp_dmc_s2__ppogreedy_s2
+18:50:39 done xp_dmc_s2__ppogreedy_s3
+18:50:39 done xp_dmc_s2__bcppogreedy_s1
+18:50:39 done xp_dmc_s2__bcppogreedy_s2
+18:50:39 done xp_dmc_s2__bcppogreedy_s3
+18:50:39 done xp_dmc_s3__dqn_s1
+18:50:39 done xp_dmc_s3__dqn_s2
+18:50:39 done xp_dmc_s3__dqn_s3
+18:50:39 done xp_dmc_s3__nfsp_s1
+18:50:39 done xp_dmc_s3__nfsp_s2
+18:50:39 started xp_dmc_s3__nfsp_s3 19232 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s3 default runs/main_nfsp_s3 default runs/crossplay/dmc_s3__vs__nfsp_s3.json 2000
+18:50:39 started xp_dmc_s3__ppogreedy_s1 19233 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s3 default runs/main_ppo_s1 greedy runs/crossplay/dmc_s3__vs__ppogreedy_s1.json 2000
+18:50:39 started xp_dmc_s3__ppogreedy_s2 19234 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s3 default runs/main_ppo_s2 greedy runs/crossplay/dmc_s3__vs__ppogreedy_s2.json 2000
+18:50:39 started xp_dmc_s3__ppogreedy_s3 19235 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s3 default runs/main_ppo_s3 greedy runs/crossplay/dmc_s3__vs__ppogreedy_s3.json 2000
+18:50:39 started xp_dmc_s3__bcppogreedy_s1 19236 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s3 default runs/main_bcppo_s1 greedy runs/crossplay/dmc_s3__vs__bcppogreedy_s1.json 2000
+18:50:39 started xp_dmc_s3__bcppogreedy_s2 19237 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s3 default runs/main_bcppo_s2 greedy runs/crossplay/dmc_s3__vs__bcppogreedy_s2.json 2000
+18:50:39 started xp_dmc_s3__bcppogreedy_s3 19238 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s3 default runs/main_bcppo_s3 greedy runs/crossplay/dmc_s3__vs__bcppogreedy_s3.json 2000
+18:50:39 started xp_dqn_s1__nfsp_s1 19239 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s1 default runs/main_nfsp_s1 default runs/crossplay/dqn_s1__vs__nfsp_s1.json 2000
+18:50:39 started xp_dqn_s1__nfsp_s2 19240 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s1 default runs/main_nfsp_s2 default runs/crossplay/dqn_s1__vs__nfsp_s2.json 2000
+18:50:39 started xp_dqn_s1__nfsp_s3 19241 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s1 default runs/main_nfsp_s3 default runs/crossplay/dqn_s1__vs__nfsp_s3.json 2000
+18:50:39 started xp_dqn_s1__ppogreedy_s1 19242 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s1 default runs/main_ppo_s1 greedy runs/crossplay/dqn_s1__vs__ppogreedy_s1.json 2000
+18:50:39 started xp_dqn_s1__ppogreedy_s2 19243 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s1 default runs/main_ppo_s2 greedy runs/crossplay/dqn_s1__vs__ppogreedy_s2.json 2000
+18:50:39 started xp_dqn_s1__ppogreedy_s3 19244 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s1 default runs/main_ppo_s3 greedy runs/crossplay/dqn_s1__vs__ppogreedy_s3.json 2000
+18:50:39 started xp_dqn_s1__bcppogreedy_s1 19245 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s1 default runs/main_bcppo_s1 greedy runs/crossplay/dqn_s1__vs__bcppogreedy_s1.json 2000
+18:50:39 started xp_dqn_s1__bcppogreedy_s2 19246 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s1 default runs/main_bcppo_s2 greedy runs/crossplay/dqn_s1__vs__bcppogreedy_s2.json 2000
+18:50:39 started xp_dqn_s1__bcppogreedy_s3 19247 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s1 default runs/main_bcppo_s3 greedy runs/crossplay/dqn_s1__vs__bcppogreedy_s3.json 2000
+18:50:39 started xp_dqn_s2__nfsp_s1 19248 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s2 default runs/main_nfsp_s1 default runs/crossplay/dqn_s2__vs__nfsp_s1.json 2000
+18:50:39 started xp_dqn_s2__nfsp_s2 19249 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s2 default runs/main_nfsp_s2 default runs/crossplay/dqn_s2__vs__nfsp_s2.json 2000
+18:50:39 started xp_dqn_s2__nfsp_s3 19250 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s2 default runs/main_nfsp_s3 default runs/crossplay/dqn_s2__vs__nfsp_s3.json 2000
+18:50:39 started xp_dqn_s2__ppogreedy_s1 19251 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s2 default runs/main_ppo_s1 greedy runs/crossplay/dqn_s2__vs__ppogreedy_s1.json 2000
+18:50:59 done xp_dmc_s3__nfsp_s3
+18:50:59 done xp_dmc_s3__ppogreedy_s1
+18:50:59 done xp_dmc_s3__ppogreedy_s2
+18:50:59 done xp_dmc_s3__ppogreedy_s3
+18:50:59 done xp_dmc_s3__bcppogreedy_s1
+18:50:59 done xp_dmc_s3__bcppogreedy_s2
+18:50:59 done xp_dmc_s3__bcppogreedy_s3
+18:50:59 done xp_dqn_s1__nfsp_s1
+18:50:59 done xp_dqn_s1__nfsp_s2
+18:50:59 done xp_dqn_s1__nfsp_s3
+18:50:59 done xp_dqn_s1__ppogreedy_s1
+18:50:59 done xp_dqn_s1__ppogreedy_s2
+18:50:59 done xp_dqn_s1__ppogreedy_s3
+18:50:59 done xp_dqn_s1__bcppogreedy_s1
+18:50:59 done xp_dqn_s1__bcppogreedy_s2
+18:50:59 done xp_dqn_s1__bcppogreedy_s3
+18:50:59 done xp_dqn_s2__nfsp_s1
+18:50:59 done xp_dqn_s2__nfsp_s2
+18:50:59 done xp_dqn_s2__nfsp_s3
+18:50:59 done xp_dqn_s2__ppogreedy_s1
+18:50:59 started xp_dqn_s2__ppogreedy_s2 20492 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s2 default runs/main_ppo_s2 greedy runs/crossplay/dqn_s2__vs__ppogreedy_s2.json 2000
+18:50:59 started xp_dqn_s2__ppogreedy_s3 20493 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s2 default runs/main_ppo_s3 greedy runs/crossplay/dqn_s2__vs__ppogreedy_s3.json 2000
+18:50:59 started xp_dqn_s2__bcppogreedy_s1 20494 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s2 default runs/main_bcppo_s1 greedy runs/crossplay/dqn_s2__vs__bcppogreedy_s1.json 2000
+18:50:59 started xp_dqn_s2__bcppogreedy_s2 20495 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s2 default runs/main_bcppo_s2 greedy runs/crossplay/dqn_s2__vs__bcppogreedy_s2.json 2000
+18:50:59 started xp_dqn_s2__bcppogreedy_s3 20496 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s2 default runs/main_bcppo_s3 greedy runs/crossplay/dqn_s2__vs__bcppogreedy_s3.json 2000
+18:50:59 started xp_dqn_s3__nfsp_s1 20497 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s3 default runs/main_nfsp_s1 default runs/crossplay/dqn_s3__vs__nfsp_s1.json 2000
+18:50:59 started xp_dqn_s3__nfsp_s2 20498 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s3 default runs/main_nfsp_s2 default runs/crossplay/dqn_s3__vs__nfsp_s2.json 2000
+18:50:59 started xp_dqn_s3__nfsp_s3 20499 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s3 default runs/main_nfsp_s3 default runs/crossplay/dqn_s3__vs__nfsp_s3.json 2000
+18:50:59 started xp_dqn_s3__ppogreedy_s1 20500 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s3 default runs/main_ppo_s1 greedy runs/crossplay/dqn_s3__vs__ppogreedy_s1.json 2000
+18:50:59 started xp_dqn_s3__ppogreedy_s2 20501 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s3 default runs/main_ppo_s2 greedy runs/crossplay/dqn_s3__vs__ppogreedy_s2.json 2000
+18:50:59 started xp_dqn_s3__ppogreedy_s3 20502 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s3 default runs/main_ppo_s3 greedy runs/crossplay/dqn_s3__vs__ppogreedy_s3.json 2000
+18:50:59 started xp_dqn_s3__bcppogreedy_s1 20503 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s3 default runs/main_bcppo_s1 greedy runs/crossplay/dqn_s3__vs__bcppogreedy_s1.json 2000
+18:50:59 started xp_dqn_s3__bcppogreedy_s2 20504 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s3 default runs/main_bcppo_s2 greedy runs/crossplay/dqn_s3__vs__bcppogreedy_s2.json 2000
+18:50:59 started xp_dqn_s3__bcppogreedy_s3 20505 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s3 default runs/main_bcppo_s3 greedy runs/crossplay/dqn_s3__vs__bcppogreedy_s3.json 2000
+18:50:59 started xp_nfsp_s1__ppogreedy_s1 20506 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s1 default runs/main_ppo_s1 greedy runs/crossplay/nfsp_s1__vs__ppogreedy_s1.json 2000
+18:50:59 started xp_nfsp_s1__ppogreedy_s2 20507 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s1 default runs/main_ppo_s2 greedy runs/crossplay/nfsp_s1__vs__ppogreedy_s2.json 2000
+18:50:59 started xp_nfsp_s1__ppogreedy_s3 20508 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s1 default runs/main_ppo_s3 greedy runs/crossplay/nfsp_s1__vs__ppogreedy_s3.json 2000
+18:50:59 started xp_nfsp_s1__bcppogreedy_s1 20509 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s1 default runs/main_bcppo_s1 greedy runs/crossplay/nfsp_s1__vs__bcppogreedy_s1.json 2000
+18:50:59 started xp_nfsp_s1__bcppogreedy_s2 20510 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s1 default runs/main_bcppo_s2 greedy runs/crossplay/nfsp_s1__vs__bcppogreedy_s2.json 2000
+18:50:59 started xp_nfsp_s1__bcppogreedy_s3 20511 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s1 default runs/main_bcppo_s3 greedy runs/crossplay/nfsp_s1__vs__bcppogreedy_s3.json 2000
+18:51:19 done xp_dqn_s2__ppogreedy_s2
+18:51:19 done xp_dqn_s2__ppogreedy_s3
+18:51:19 done xp_dqn_s2__bcppogreedy_s1
+18:51:19 done xp_dqn_s2__bcppogreedy_s2
+18:51:19 done xp_dqn_s2__bcppogreedy_s3
+18:51:19 done xp_dqn_s3__nfsp_s1
+18:51:19 done xp_dqn_s3__nfsp_s2
+18:51:19 done xp_dqn_s3__nfsp_s3
+18:51:19 done xp_dqn_s3__ppogreedy_s1
+18:51:19 done xp_dqn_s3__ppogreedy_s2
+18:51:19 done xp_dqn_s3__ppogreedy_s3
+18:51:19 done xp_dqn_s3__bcppogreedy_s1
+18:51:19 done xp_dqn_s3__bcppogreedy_s2
+18:51:19 done xp_dqn_s3__bcppogreedy_s3
+18:51:19 done xp_nfsp_s1__ppogreedy_s1
+18:51:19 done xp_nfsp_s1__ppogreedy_s2
+18:51:19 done xp_nfsp_s1__ppogreedy_s3
+18:51:19 done xp_nfsp_s1__bcppogreedy_s1
+18:51:19 done xp_nfsp_s1__bcppogreedy_s2
+18:51:19 done xp_nfsp_s1__bcppogreedy_s3
+18:51:19 started xp_nfsp_s2__ppogreedy_s1 21800 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s2 default runs/main_ppo_s1 greedy runs/crossplay/nfsp_s2__vs__ppogreedy_s1.json 2000
+18:51:19 started xp_nfsp_s2__ppogreedy_s2 21801 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s2 default runs/main_ppo_s2 greedy runs/crossplay/nfsp_s2__vs__ppogreedy_s2.json 2000
+18:51:19 started xp_nfsp_s2__ppogreedy_s3 21802 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s2 default runs/main_ppo_s3 greedy runs/crossplay/nfsp_s2__vs__ppogreedy_s3.json 2000
+18:51:19 started xp_nfsp_s2__bcppogreedy_s1 21803 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s2 default runs/main_bcppo_s1 greedy runs/crossplay/nfsp_s2__vs__bcppogreedy_s1.json 2000
+18:51:19 started xp_nfsp_s2__bcppogreedy_s2 21804 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s2 default runs/main_bcppo_s2 greedy runs/crossplay/nfsp_s2__vs__bcppogreedy_s2.json 2000
+18:51:19 started xp_nfsp_s2__bcppogreedy_s3 21805 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s2 default runs/main_bcppo_s3 greedy runs/crossplay/nfsp_s2__vs__bcppogreedy_s3.json 2000
+18:51:20 started xp_nfsp_s3__ppogreedy_s1 21806 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s3 default runs/main_ppo_s1 greedy runs/crossplay/nfsp_s3__vs__ppogreedy_s1.json 2000
+18:51:20 started xp_nfsp_s3__ppogreedy_s2 21807 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s3 default runs/main_ppo_s2 greedy runs/crossplay/nfsp_s3__vs__ppogreedy_s2.json 2000
+18:51:20 started xp_nfsp_s3__ppogreedy_s3 21808 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s3 default runs/main_ppo_s3 greedy runs/crossplay/nfsp_s3__vs__ppogreedy_s3.json 2000
+18:51:20 started xp_nfsp_s3__bcppogreedy_s1 21809 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s3 default runs/main_bcppo_s1 greedy runs/crossplay/nfsp_s3__vs__bcppogreedy_s1.json 2000
+18:51:20 started xp_nfsp_s3__bcppogreedy_s2 21810 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s3 default runs/main_bcppo_s2 greedy runs/crossplay/nfsp_s3__vs__bcppogreedy_s2.json 2000
+18:51:20 started xp_nfsp_s3__bcppogreedy_s3 21811 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s3 default runs/main_bcppo_s3 greedy runs/crossplay/nfsp_s3__vs__bcppogreedy_s3.json 2000
+18:51:20 started xp_ppogreedy_s1__bcppogreedy_s1 21812 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s1 greedy runs/main_bcppo_s1 greedy runs/crossplay/ppogreedy_s1__vs__bcppogreedy_s1.json 2000
+18:51:20 started xp_ppogreedy_s1__bcppogreedy_s2 21813 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s1 greedy runs/main_bcppo_s2 greedy runs/crossplay/ppogreedy_s1__vs__bcppogreedy_s2.json 2000
+18:51:20 started xp_ppogreedy_s1__bcppogreedy_s3 21814 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s1 greedy runs/main_bcppo_s3 greedy runs/crossplay/ppogreedy_s1__vs__bcppogreedy_s3.json 2000
+18:51:20 started xp_ppogreedy_s2__bcppogreedy_s1 21815 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s2 greedy runs/main_bcppo_s1 greedy runs/crossplay/ppogreedy_s2__vs__bcppogreedy_s1.json 2000
+18:51:20 started xp_ppogreedy_s2__bcppogreedy_s2 21816 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s2 greedy runs/main_bcppo_s2 greedy runs/crossplay/ppogreedy_s2__vs__bcppogreedy_s2.json 2000
+18:51:20 started xp_ppogreedy_s2__bcppogreedy_s3 21817 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s2 greedy runs/main_bcppo_s3 greedy runs/crossplay/ppogreedy_s2__vs__bcppogreedy_s3.json 2000
+18:51:20 started xp_ppogreedy_s3__bcppogreedy_s1 21818 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s3 greedy runs/main_bcppo_s1 greedy runs/crossplay/ppogreedy_s3__vs__bcppogreedy_s1.json 2000
+18:51:20 started xp_ppogreedy_s3__bcppogreedy_s2 21819 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s3 greedy runs/main_bcppo_s2 greedy runs/crossplay/ppogreedy_s3__vs__bcppogreedy_s2.json 2000
+18:51:40 done xp_nfsp_s2__ppogreedy_s1
+18:51:40 done xp_nfsp_s2__ppogreedy_s2
+18:51:40 done xp_nfsp_s2__ppogreedy_s3
+18:51:40 done xp_nfsp_s2__bcppogreedy_s1
+18:51:40 done xp_nfsp_s2__bcppogreedy_s2
+18:51:40 done xp_nfsp_s2__bcppogreedy_s3
+18:51:40 done xp_nfsp_s3__ppogreedy_s1
+18:51:40 done xp_nfsp_s3__ppogreedy_s2
+18:51:40 done xp_nfsp_s3__ppogreedy_s3
+18:51:40 done xp_nfsp_s3__bcppogreedy_s1
+18:51:40 done xp_nfsp_s3__bcppogreedy_s2
+18:51:40 done xp_nfsp_s3__bcppogreedy_s3
+18:51:40 done xp_ppogreedy_s1__bcppogreedy_s1
+18:51:40 done xp_ppogreedy_s1__bcppogreedy_s2
+18:51:40 done xp_ppogreedy_s1__bcppogreedy_s3
+18:51:40 done xp_ppogreedy_s2__bcppogreedy_s1
+18:51:40 done xp_ppogreedy_s2__bcppogreedy_s2
+18:51:40 done xp_ppogreedy_s2__bcppogreedy_s3
+18:51:40 done xp_ppogreedy_s3__bcppogreedy_s1
+18:51:40 done xp_ppogreedy_s3__bcppogreedy_s2
+18:51:40 started xp_ppogreedy_s3__bcppogreedy_s3 23060 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s3 greedy runs/main_bcppo_s3 greedy runs/crossplay/ppogreedy_s3__vs__bcppogreedy_s3.json 2000
+18:52:00 done xp_ppogreedy_s3__bcppogreedy_s3
+19:09:00 done br_simple_s1
+19:09:00 done br_simple_s2
+19:09:20 done br_simple_s3
+19:11:41 done br_bcppogreedy_s1
+19:12:13 done xp_ppogreedy_s1__simple
+19:12:13 done xp_ppogreedy_s2__simple
+19:12:13 done xp_ppogreedy_s3__simple
+19:12:13 done xp_bcppogreedy_s1__simple
+19:12:13 done xp_bcppogreedy_s2__simple
+19:12:13 done xp_bcppogreedy_s3__simple
+19:12:13 done xp_ppo_s1__simple
+19:12:13 done xp_ppo_s2__simple
+19:12:13 done xp_ppo_s3__simple
+19:12:13 done xp_bcppo_s1__simple
+19:12:13 done xp_bcppo_s2__simple
+19:12:13 done xp_bcppo_s3__simple
+19:12:13 done nfspcomp_nfsp_s1
+19:12:13 done nfspcomp_nfsp_s2
+19:12:13 done nfspcomp_nfsp_s3
+19:12:13 done br_ppogreedy_s3
+19:12:13 done br_bcppogreedy_s1
+19:12:13 done br_simple_s1
+19:12:13 done br_simple_s2
+19:12:13 done br_simple_s3
+19:12:13 done xp_ppo_s1__bcppo_s1
+19:12:13 done xp_ppo_s1__bcppo_s2
+19:12:13 done xp_ppo_s1__bcppo_s3
+19:12:13 done xp_ppo_s1__dmc_s1
+19:12:13 done xp_ppo_s1__dmc_s2
+19:12:13 done xp_ppo_s1__dmc_s3
+19:12:13 done xp_ppo_s1__dqn_s1
+19:12:13 done xp_ppo_s1__dqn_s2
+19:12:13 done xp_ppo_s1__dqn_s3
+19:12:13 done xp_ppo_s1__nfsp_s1
+19:12:13 done xp_ppo_s1__nfsp_s2
+19:12:13 done xp_ppo_s1__nfsp_s3
+19:12:13 done xp_ppo_s1__ppogreedy_s1
+19:12:13 done xp_ppo_s1__ppogreedy_s2
+19:12:13 done xp_ppo_s1__ppogreedy_s3
+19:12:13 done xp_ppo_s1__bcppogreedy_s1
+19:12:13 done xp_ppo_s1__bcppogreedy_s2
+19:12:13 done xp_ppo_s1__bcppogreedy_s3
+19:12:13 done xp_ppo_s2__bcppo_s1
+19:12:13 done xp_ppo_s2__bcppo_s2
+19:12:13 done xp_ppo_s2__bcppo_s3
+19:12:13 done xp_ppo_s2__dmc_s1
+19:12:13 done xp_ppo_s2__dmc_s2
+19:12:13 done xp_ppo_s2__dmc_s3
+19:12:13 done xp_ppo_s2__dqn_s1
+19:12:13 done xp_ppo_s2__dqn_s2
+19:12:13 done xp_ppo_s2__dqn_s3
+19:12:13 done xp_ppo_s2__nfsp_s1
+19:12:13 done xp_ppo_s2__nfsp_s2
+19:12:13 done xp_ppo_s2__nfsp_s3
+19:12:13 done xp_ppo_s2__ppogreedy_s1
+19:12:13 done xp_ppo_s2__ppogreedy_s2
+19:12:13 done xp_ppo_s2__ppogreedy_s3
+19:12:13 done xp_ppo_s2__bcppogreedy_s1
+19:12:13 done xp_ppo_s2__bcppogreedy_s2
+19:12:13 done xp_ppo_s2__bcppogreedy_s3
+19:12:13 done xp_ppo_s3__bcppo_s1
+19:12:13 done xp_ppo_s3__bcppo_s2
+19:12:13 done xp_ppo_s3__bcppo_s3
+19:12:13 done xp_ppo_s3__dmc_s1
+19:12:13 done xp_ppo_s3__dmc_s2
+19:12:13 done xp_ppo_s3__dmc_s3
+19:12:13 done xp_ppo_s3__dqn_s1
+19:12:13 done xp_ppo_s3__dqn_s2
+19:12:13 done xp_ppo_s3__dqn_s3
+19:12:13 done xp_ppo_s3__nfsp_s1
+19:12:13 done xp_ppo_s3__nfsp_s2
+19:12:13 done xp_ppo_s3__nfsp_s3
+19:12:13 done xp_ppo_s3__ppogreedy_s1
+19:12:13 done xp_ppo_s3__ppogreedy_s2
+19:12:13 done xp_ppo_s3__ppogreedy_s3
+19:12:13 done xp_ppo_s3__bcppogreedy_s1
+19:12:13 done xp_ppo_s3__bcppogreedy_s2
+19:12:13 done xp_ppo_s3__bcppogreedy_s3
+19:12:13 done xp_bcppo_s1__dmc_s1
+19:12:13 done xp_bcppo_s1__dmc_s2
+19:12:13 done xp_bcppo_s1__dmc_s3
+19:12:13 done xp_bcppo_s1__dqn_s1
+19:12:13 done xp_bcppo_s1__dqn_s2
+19:12:13 done xp_bcppo_s1__dqn_s3
+19:12:13 done xp_bcppo_s1__nfsp_s1
+19:12:13 done xp_bcppo_s1__nfsp_s2
+19:12:13 done xp_bcppo_s1__nfsp_s3
+19:12:13 done xp_bcppo_s1__ppogreedy_s1
+19:12:13 done xp_bcppo_s1__ppogreedy_s2
+19:12:13 done xp_bcppo_s1__ppogreedy_s3
+19:12:13 done xp_bcppo_s1__bcppogreedy_s1
+19:12:13 done xp_bcppo_s1__bcppogreedy_s2
+19:12:13 done xp_bcppo_s1__bcppogreedy_s3
+19:12:13 done xp_bcppo_s2__dmc_s1
+19:12:13 done xp_bcppo_s2__dmc_s2
+19:12:13 done xp_bcppo_s2__dmc_s3
+19:12:13 done xp_bcppo_s2__dqn_s1
+19:12:13 done xp_bcppo_s2__dqn_s2
+19:12:13 done xp_bcppo_s2__dqn_s3
+19:12:13 done xp_bcppo_s2__nfsp_s1
+19:12:13 done xp_bcppo_s2__nfsp_s2
+19:12:13 done xp_bcppo_s2__nfsp_s3
+19:12:13 done xp_bcppo_s2__ppogreedy_s1
+19:12:13 done xp_bcppo_s2__ppogreedy_s2
+19:12:13 done xp_bcppo_s2__ppogreedy_s3
+19:12:13 done xp_bcppo_s2__bcppogreedy_s1
+19:12:13 done xp_bcppo_s2__bcppogreedy_s2
+19:12:13 done xp_bcppo_s2__bcppogreedy_s3
+19:12:13 done xp_bcppo_s3__dmc_s1
+19:12:13 done xp_bcppo_s3__dmc_s2
+19:12:13 done xp_bcppo_s3__dmc_s3
+19:12:13 done xp_bcppo_s3__dqn_s1
+19:12:13 done xp_bcppo_s3__dqn_s2
+19:12:13 done xp_bcppo_s3__dqn_s3
+19:12:13 done xp_bcppo_s3__nfsp_s1
+19:12:13 done xp_bcppo_s3__nfsp_s2
+19:12:13 done xp_bcppo_s3__nfsp_s3
+19:12:13 done xp_bcppo_s3__ppogreedy_s1
+19:12:13 done xp_bcppo_s3__ppogreedy_s2
+19:12:13 done xp_bcppo_s3__ppogreedy_s3
+19:12:13 done xp_bcppo_s3__bcppogreedy_s1
+19:12:13 done xp_bcppo_s3__bcppogreedy_s2
+19:12:13 done xp_bcppo_s3__bcppogreedy_s3
+19:12:13 done xp_dmc_s1__dqn_s1
+19:12:13 done xp_dmc_s1__dqn_s2
+19:12:13 done xp_dmc_s1__dqn_s3
+19:12:13 done xp_dmc_s1__nfsp_s1
+19:12:13 done xp_dmc_s1__nfsp_s2
+19:12:13 done xp_dmc_s1__nfsp_s3
+19:12:13 done xp_dmc_s1__ppogreedy_s1
+19:12:13 done xp_dmc_s1__ppogreedy_s2
+19:12:13 done xp_dmc_s1__ppogreedy_s3
+19:12:13 done xp_dmc_s1__bcppogreedy_s1
+19:12:13 done xp_dmc_s1__bcppogreedy_s2
+19:12:13 done xp_dmc_s1__bcppogreedy_s3
+19:12:13 done xp_dmc_s2__dqn_s1
+19:12:13 done xp_dmc_s2__dqn_s2
+19:12:13 done xp_dmc_s2__dqn_s3
+19:12:13 done xp_dmc_s2__nfsp_s1
+19:12:13 done xp_dmc_s2__nfsp_s2
+19:12:13 done xp_dmc_s2__nfsp_s3
+19:12:13 done xp_dmc_s2__ppogreedy_s1
+19:12:13 done xp_dmc_s2__ppogreedy_s2
+19:12:13 done xp_dmc_s2__ppogreedy_s3
+19:12:13 done xp_dmc_s2__bcppogreedy_s1
+19:12:13 done xp_dmc_s2__bcppogreedy_s2
+19:12:13 done xp_dmc_s2__bcppogreedy_s3
+19:12:13 done xp_dmc_s3__dqn_s1
+19:12:13 done xp_dmc_s3__dqn_s2
+19:12:13 done xp_dmc_s3__dqn_s3
+19:12:13 done xp_dmc_s3__nfsp_s1
+19:12:13 done xp_dmc_s3__nfsp_s2
+19:12:13 done xp_dmc_s3__nfsp_s3
+19:12:13 done xp_dmc_s3__ppogreedy_s1
+19:12:13 done xp_dmc_s3__ppogreedy_s2
+19:12:13 done xp_dmc_s3__ppogreedy_s3
+19:12:13 done xp_dmc_s3__bcppogreedy_s1
+19:12:13 done xp_dmc_s3__bcppogreedy_s2
+19:12:13 done xp_dmc_s3__bcppogreedy_s3
+19:12:13 done xp_dqn_s1__nfsp_s1
+19:12:13 done xp_dqn_s1__nfsp_s2
+19:12:13 done xp_dqn_s1__nfsp_s3
+19:12:13 done xp_dqn_s1__ppogreedy_s1
+19:12:13 done xp_dqn_s1__ppogreedy_s2
+19:12:13 done xp_dqn_s1__ppogreedy_s3
+19:12:13 done xp_dqn_s1__bcppogreedy_s1
+19:12:13 done xp_dqn_s1__bcppogreedy_s2
+19:12:13 done xp_dqn_s1__bcppogreedy_s3
+19:12:13 done xp_dqn_s2__nfsp_s1
+19:12:13 done xp_dqn_s2__nfsp_s2
+19:12:13 done xp_dqn_s2__nfsp_s3
+19:12:13 done xp_dqn_s2__ppogreedy_s1
+19:12:13 done xp_dqn_s2__ppogreedy_s2
+19:12:13 done xp_dqn_s2__ppogreedy_s3
+19:12:13 done xp_dqn_s2__bcppogreedy_s1
+19:12:13 done xp_dqn_s2__bcppogreedy_s2
+19:12:13 done xp_dqn_s2__bcppogreedy_s3
+19:12:13 done xp_dqn_s3__nfsp_s1
+19:12:13 done xp_dqn_s3__nfsp_s2
+19:12:13 done xp_dqn_s3__nfsp_s3
+19:12:13 done xp_dqn_s3__ppogreedy_s1
+19:12:13 done xp_dqn_s3__ppogreedy_s2
+19:12:13 done xp_dqn_s3__ppogreedy_s3
+19:12:13 done xp_dqn_s3__bcppogreedy_s1
+19:12:13 done xp_dqn_s3__bcppogreedy_s2
+19:12:13 done xp_dqn_s3__bcppogreedy_s3
+19:12:13 done xp_nfsp_s1__ppogreedy_s1
+19:12:13 done xp_nfsp_s1__ppogreedy_s2
+19:12:13 done xp_nfsp_s1__ppogreedy_s3
+19:12:13 done xp_nfsp_s1__bcppogreedy_s1
+19:12:13 done xp_nfsp_s1__bcppogreedy_s2
+19:12:13 done xp_nfsp_s1__bcppogreedy_s3
+19:12:13 done xp_nfsp_s2__ppogreedy_s1
+19:12:13 done xp_nfsp_s2__ppogreedy_s2
+19:12:13 done xp_nfsp_s2__ppogreedy_s3
+19:12:13 done xp_nfsp_s2__bcppogreedy_s1
+19:12:13 done xp_nfsp_s2__bcppogreedy_s2
+19:12:13 done xp_nfsp_s2__bcppogreedy_s3
+19:12:13 done xp_nfsp_s3__ppogreedy_s1
+19:12:13 done xp_nfsp_s3__ppogreedy_s2
+19:12:13 done xp_nfsp_s3__ppogreedy_s3
+19:12:13 done xp_nfsp_s3__bcppogreedy_s1
+19:12:13 done xp_nfsp_s3__bcppogreedy_s2
+19:12:13 done xp_nfsp_s3__bcppogreedy_s3
+19:12:13 done xp_ppogreedy_s1__bcppogreedy_s1
+19:12:13 done xp_ppogreedy_s1__bcppogreedy_s2
+19:12:13 done xp_ppogreedy_s1__bcppogreedy_s3
+19:12:13 done xp_ppogreedy_s2__bcppogreedy_s1
+19:12:13 done xp_ppogreedy_s2__bcppogreedy_s2
+19:12:13 done xp_ppogreedy_s2__bcppogreedy_s3
+19:12:13 done xp_ppogreedy_s3__bcppogreedy_s1
+19:12:13 done xp_ppogreedy_s3__bcppogreedy_s2
+19:12:13 done xp_ppogreedy_s3__bcppogreedy_s3
+19:12:13 started br2m_ppo_s1 23510 /opt/conda/bin/python -m training.best_response --target runs/main_ppo_s1 --target-mode default --seed 1 --budget 2000000 --out runs/br2m_ppo_s1
+19:12:13 started br2m_ppo_s2 23511 /opt/conda/bin/python -m training.best_response --target runs/main_ppo_s2 --target-mode default --seed 2 --budget 2000000 --out runs/br2m_ppo_s2
+19:12:13 started br2m_ppo_s3 23512 /opt/conda/bin/python -m training.best_response --target runs/main_ppo_s3 --target-mode default --seed 3 --budget 2000000 --out runs/br2m_ppo_s3
+19:12:13 started br2m_bcppo_s1 23513 /opt/conda/bin/python -m training.best_response --target runs/main_bcppo_s1 --target-mode default --seed 1 --budget 2000000 --out runs/br2m_bcppo_s1
+19:12:13 started br2m_bcppo_s2 23514 /opt/conda/bin/python -m training.best_response --target runs/main_bcppo_s2 --target-mode default --seed 2 --budget 2000000 --out runs/br2m_bcppo_s2
+19:12:13 started br2m_bcppo_s3 23515 /opt/conda/bin/python -m training.best_response --target runs/main_bcppo_s3 --target-mode default --seed 3 --budget 2000000 --out runs/br2m_bcppo_s3
+19:12:13 started br2m_dmc_s1 23516 /opt/conda/bin/python -m training.best_response --target runs/main_dmc_s1 --target-mode default --seed 1 --budget 2000000 --out runs/br2m_dmc_s1
+19:12:13 started br2m_dmc_s2 23517 /opt/conda/bin/python -m training.best_response --target runs/main_dmc_s2 --target-mode default --seed 2 --budget 2000000 --out runs/br2m_dmc_s2
+19:12:13 started br2m_dmc_s3 23518 /opt/conda/bin/python -m training.best_response --target runs/main_dmc_s3 --target-mode default --seed 3 --budget 2000000 --out runs/br2m_dmc_s3
+19:12:13 started br2m_dqn_s1 23519 /opt/conda/bin/python -m training.best_response --target runs/main_dqn_s1 --target-mode default --seed 1 --budget 2000000 --out runs/br2m_dqn_s1
+19:12:13 started br2m_dqn_s2 23520 /opt/conda/bin/python -m training.best_response --target runs/main_dqn_s2 --target-mode default --seed 2 --budget 2000000 --out runs/br2m_dqn_s2
+19:12:13 started br2m_dqn_s3 23521 /opt/conda/bin/python -m training.best_response --target runs/main_dqn_s3 --target-mode default --seed 3 --budget 2000000 --out runs/br2m_dqn_s3
+19:12:13 started br2m_nfsp_s1 23522 /opt/conda/bin/python -m training.best_response --target runs/main_nfsp_s1 --target-mode default --seed 1 --budget 2000000 --out runs/br2m_nfsp_s1
+19:12:13 started br2m_nfsp_s2 23523 /opt/conda/bin/python -m training.best_response --target runs/main_nfsp_s2 --target-mode default --seed 2 --budget 2000000 --out runs/br2m_nfsp_s2
+19:12:13 started br2m_nfsp_s3 23524 /opt/conda/bin/python -m training.best_response --target runs/main_nfsp_s3 --target-mode default --seed 3 --budget 2000000 --out runs/br2m_nfsp_s3
+19:12:13 started br2m_ppogreedy_s1 23525 /opt/conda/bin/python -m training.best_response --target runs/main_ppo_s1 --target-mode greedy --seed 1 --budget 2000000 --out runs/br2m_ppogreedy_s1
+19:12:13 started br2m_ppogreedy_s2 23526 /opt/conda/bin/python -m training.best_response --target runs/main_ppo_s2 --target-mode greedy --seed 2 --budget 2000000 --out runs/br2m_ppogreedy_s2
+19:12:13 started br2m_ppogreedy_s3 23527 /opt/conda/bin/python -m training.best_response --target runs/main_ppo_s3 --target-mode greedy --seed 3 --budget 2000000 --out runs/br2m_ppogreedy_s3
+19:12:13 started br2m_bcppogreedy_s1 23528 /opt/conda/bin/python -m training.best_response --target runs/main_bcppo_s1 --target-mode greedy --seed 1 --budget 2000000 --out runs/br2m_bcppogreedy_s1
+19:12:13 started br2m_bcppogreedy_s2 23529 /opt/conda/bin/python -m training.best_response --target runs/main_bcppo_s2 --target-mode greedy --seed 2 --budget 2000000 --out runs/br2m_bcppogreedy_s2
+19:12:13 started br2m_bcppogreedy_s3 23530 /opt/conda/bin/python -m training.best_response --target runs/main_bcppo_s3 --target-mode greedy --seed 3 --budget 2000000 --out runs/br2m_bcppogreedy_s3
+19:12:13 started br2m_simple_s1 23531 /opt/conda/bin/python -m training.best_response --target simple --target-mode default --seed 1 --budget 2000000 --out runs/br2m_simple_s1
+19:12:13 started br2m_simple_s2 23532 /opt/conda/bin/python -m training.best_response --target simple --target-mode default --seed 2 --budget 2000000 --out runs/br2m_simple_s2
+19:12:13 started br2m_simple_s3 23533 /opt/conda/bin/python -m training.best_response --target simple --target-mode default --seed 3 --budget 2000000 --out runs/br2m_simple_s3
+19:12:33 done br_ppogreedy_s1
+19:13:13 done br_ppo_s2
+19:13:13 done br_bcppo_s1
+19:13:13 done br_ppogreedy_s2
+19:13:13 done br_bcppogreedy_s2
+19:13:13 done br_bcppogreedy_s3
+19:13:33 done br_ppo_s3
+19:13:53 done br_ppo_s1
+19:14:13 done br_bcppo_s2
+19:14:13 done br_bcppo_s3
+19:17:53 done br_dmc_s2
+19:18:13 done br_dmc_s1
+19:21:53 done br_dmc_s3
+19:24:54 done br_dqn_s2
+19:28:14 done br_dqn_s3
+19:30:34 done br_nfsp_s3
+19:30:54 done br_nfsp_s1
+19:31:14 done br_nfsp_s2
+19:34:54 done n2_dmchist_s1
+19:34:54 started br2m_dmchist_s1 26174 /opt/conda/bin/python -m training.best_response --target runs/n2_dmchist_s1 --target-mode default --seed 1 --budget 2000000 --out runs/br2m_dmchist_s1
+19:34:54 started br_dmchist_s1 26175 /opt/conda/bin/python -m training.best_response --target runs/n2_dmchist_s1 --target-mode default --seed 1 --budget 400000 --out runs/br_dmchist_s1
+19:34:54 started xp_ppo_s1__dmchist_s1 26176 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s1 default runs/n2_dmchist_s1 default runs/crossplay/ppo_s1__vs__dmchist_s1.json 2000
+19:34:54 started xp_ppo_s2__dmchist_s1 26177 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s2 default runs/n2_dmchist_s1 default runs/crossplay/ppo_s2__vs__dmchist_s1.json 2000
+19:34:54 started xp_ppo_s3__dmchist_s1 26178 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s3 default runs/n2_dmchist_s1 default runs/crossplay/ppo_s3__vs__dmchist_s1.json 2000
+19:34:54 started xp_bcppo_s1__dmchist_s1 26179 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s1 default runs/n2_dmchist_s1 default runs/crossplay/bcppo_s1__vs__dmchist_s1.json 2000
+19:34:54 started xp_bcppo_s2__dmchist_s1 26180 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s2 default runs/n2_dmchist_s1 default runs/crossplay/bcppo_s2__vs__dmchist_s1.json 2000
+19:34:54 started xp_bcppo_s3__dmchist_s1 26181 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s3 default runs/n2_dmchist_s1 default runs/crossplay/bcppo_s3__vs__dmchist_s1.json 2000
+19:34:54 started xp_dmc_s1__dmchist_s1 26182 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s1 default runs/n2_dmchist_s1 default runs/crossplay/dmc_s1__vs__dmchist_s1.json 2000
+19:34:54 started xp_dmc_s2__dmchist_s1 26183 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s2 default runs/n2_dmchist_s1 default runs/crossplay/dmc_s2__vs__dmchist_s1.json 2000
+19:34:54 started xp_dmc_s3__dmchist_s1 26184 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s3 default runs/n2_dmchist_s1 default runs/crossplay/dmc_s3__vs__dmchist_s1.json 2000
+19:34:54 started xp_dqn_s1__dmchist_s1 26185 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s1 default runs/n2_dmchist_s1 default runs/crossplay/dqn_s1__vs__dmchist_s1.json 2000
+19:34:54 started xp_dqn_s2__dmchist_s1 26186 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s2 default runs/n2_dmchist_s1 default runs/crossplay/dqn_s2__vs__dmchist_s1.json 2000
+19:34:54 started xp_dqn_s3__dmchist_s1 26187 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s3 default runs/n2_dmchist_s1 default runs/crossplay/dqn_s3__vs__dmchist_s1.json 2000
+19:34:54 started xp_nfsp_s1__dmchist_s1 26188 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s1 default runs/n2_dmchist_s1 default runs/crossplay/nfsp_s1__vs__dmchist_s1.json 2000
+19:34:54 started xp_nfsp_s2__dmchist_s1 26189 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s2 default runs/n2_dmchist_s1 default runs/crossplay/nfsp_s2__vs__dmchist_s1.json 2000
+19:34:54 started xp_nfsp_s3__dmchist_s1 26190 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s3 default runs/n2_dmchist_s1 default runs/crossplay/nfsp_s3__vs__dmchist_s1.json 2000
+19:34:54 started xp_ppogreedy_s1__dmchist_s1 26191 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s1 greedy runs/n2_dmchist_s1 default runs/crossplay/ppogreedy_s1__vs__dmchist_s1.json 2000
+19:34:54 started xp_ppogreedy_s2__dmchist_s1 26192 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s2 greedy runs/n2_dmchist_s1 default runs/crossplay/ppogreedy_s2__vs__dmchist_s1.json 2000
+19:34:54 started xp_ppogreedy_s3__dmchist_s1 26193 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s3 greedy runs/n2_dmchist_s1 default runs/crossplay/ppogreedy_s3__vs__dmchist_s1.json 2000
+19:35:14 done xp_ppo_s1__dmchist_s1
+19:35:14 done xp_ppo_s2__dmchist_s1
+19:35:14 done xp_ppo_s3__dmchist_s1
+19:35:14 done xp_bcppo_s1__dmchist_s1
+19:35:14 done xp_bcppo_s2__dmchist_s1
+19:35:14 done xp_bcppo_s3__dmchist_s1
+19:35:14 done xp_dmc_s1__dmchist_s1
+19:35:14 done xp_dmc_s2__dmchist_s1
+19:35:14 done xp_dqn_s1__dmchist_s1
+19:35:14 done xp_dqn_s2__dmchist_s1
+19:35:14 done xp_dqn_s3__dmchist_s1
+19:35:14 done xp_ppogreedy_s1__dmchist_s1
+19:35:14 done xp_ppogreedy_s2__dmchist_s1
+19:35:14 done xp_ppogreedy_s3__dmchist_s1
+19:35:14 started xp_bcppogreedy_s1__dmchist_s1 27452 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s1 greedy runs/n2_dmchist_s1 default runs/crossplay/bcppogreedy_s1__vs__dmchist_s1.json 2000
+19:35:14 started xp_bcppogreedy_s2__dmchist_s1 27453 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s2 greedy runs/n2_dmchist_s1 default runs/crossplay/bcppogreedy_s2__vs__dmchist_s1.json 2000
+19:35:14 started xp_bcppogreedy_s3__dmchist_s1 27454 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s3 greedy runs/n2_dmchist_s1 default runs/crossplay/bcppogreedy_s3__vs__dmchist_s1.json 2000
+19:35:34 done n2_dmchist_s3
+19:35:34 done xp_dmc_s3__dmchist_s1
+19:35:34 done xp_nfsp_s1__dmchist_s1
+19:35:34 done xp_nfsp_s2__dmchist_s1
+19:35:34 done xp_nfsp_s3__dmchist_s1
+19:35:34 done xp_bcppogreedy_s1__dmchist_s1
+19:35:34 done xp_bcppogreedy_s2__dmchist_s1
+19:35:34 done xp_bcppogreedy_s3__dmchist_s1
+19:35:34 started br2m_dmchist_s3 27670 /opt/conda/bin/python -m training.best_response --target runs/n2_dmchist_s3 --target-mode default --seed 3 --budget 2000000 --out runs/br2m_dmchist_s3
+19:35:34 started br_dmchist_s3 27671 /opt/conda/bin/python -m training.best_response --target runs/n2_dmchist_s3 --target-mode default --seed 3 --budget 400000 --out runs/br_dmchist_s3
+19:35:34 started xp_ppo_s1__dmchist_s3 27672 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s1 default runs/n2_dmchist_s3 default runs/crossplay/ppo_s1__vs__dmchist_s3.json 2000
+19:35:34 started xp_ppo_s2__dmchist_s3 27674 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s2 default runs/n2_dmchist_s3 default runs/crossplay/ppo_s2__vs__dmchist_s3.json 2000
+19:35:34 started xp_ppo_s3__dmchist_s3 27675 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s3 default runs/n2_dmchist_s3 default runs/crossplay/ppo_s3__vs__dmchist_s3.json 2000
+19:35:34 started xp_bcppo_s1__dmchist_s3 27676 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s1 default runs/n2_dmchist_s3 default runs/crossplay/bcppo_s1__vs__dmchist_s3.json 2000
+19:35:34 started xp_bcppo_s2__dmchist_s3 27677 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s2 default runs/n2_dmchist_s3 default runs/crossplay/bcppo_s2__vs__dmchist_s3.json 2000
+19:35:34 started xp_bcppo_s3__dmchist_s3 27678 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s3 default runs/n2_dmchist_s3 default runs/crossplay/bcppo_s3__vs__dmchist_s3.json 2000
+19:35:34 started xp_dmc_s1__dmchist_s3 27679 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s1 default runs/n2_dmchist_s3 default runs/crossplay/dmc_s1__vs__dmchist_s3.json 2000
+19:35:34 started xp_dmc_s2__dmchist_s3 27680 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s2 default runs/n2_dmchist_s3 default runs/crossplay/dmc_s2__vs__dmchist_s3.json 2000
+19:35:34 started xp_dmc_s3__dmchist_s3 27681 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s3 default runs/n2_dmchist_s3 default runs/crossplay/dmc_s3__vs__dmchist_s3.json 2000
+19:35:34 started xp_dqn_s1__dmchist_s3 27682 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s1 default runs/n2_dmchist_s3 default runs/crossplay/dqn_s1__vs__dmchist_s3.json 2000
+19:35:34 started xp_dqn_s2__dmchist_s3 27683 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s2 default runs/n2_dmchist_s3 default runs/crossplay/dqn_s2__vs__dmchist_s3.json 2000
+19:35:34 started xp_dqn_s3__dmchist_s3 27684 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s3 default runs/n2_dmchist_s3 default runs/crossplay/dqn_s3__vs__dmchist_s3.json 2000
+19:35:34 started xp_nfsp_s1__dmchist_s3 27685 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s1 default runs/n2_dmchist_s3 default runs/crossplay/nfsp_s1__vs__dmchist_s3.json 2000
+19:35:34 started xp_nfsp_s2__dmchist_s3 27686 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s2 default runs/n2_dmchist_s3 default runs/crossplay/nfsp_s2__vs__dmchist_s3.json 2000
+19:35:34 started xp_nfsp_s3__dmchist_s3 27687 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s3 default runs/n2_dmchist_s3 default runs/crossplay/nfsp_s3__vs__dmchist_s3.json 2000
+19:35:34 started xp_ppogreedy_s1__dmchist_s3 27688 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s1 greedy runs/n2_dmchist_s3 default runs/crossplay/ppogreedy_s1__vs__dmchist_s3.json 2000
+19:35:34 started xp_ppogreedy_s2__dmchist_s3 27689 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s2 greedy runs/n2_dmchist_s3 default runs/crossplay/ppogreedy_s2__vs__dmchist_s3.json 2000
+19:35:55 done xp_ppo_s1__dmchist_s3
+19:35:55 done xp_ppo_s2__dmchist_s3
+19:35:55 done xp_ppo_s3__dmchist_s3
+19:35:55 done xp_bcppo_s1__dmchist_s3
+19:35:55 done xp_bcppo_s2__dmchist_s3
+19:35:55 done xp_bcppo_s3__dmchist_s3
+19:35:55 done xp_dmc_s1__dmchist_s3
+19:35:55 done xp_dmc_s2__dmchist_s3
+19:35:55 done xp_dqn_s1__dmchist_s3
+19:35:55 done xp_dqn_s2__dmchist_s3
+19:35:55 done xp_dqn_s3__dmchist_s3
+19:35:55 done xp_ppogreedy_s1__dmchist_s3
+19:35:55 done xp_ppogreedy_s2__dmchist_s3
+19:35:55 started xp_ppogreedy_s3__dmchist_s3 28884 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s3 greedy runs/n2_dmchist_s3 default runs/crossplay/ppogreedy_s3__vs__dmchist_s3.json 2000
+19:35:55 started xp_bcppogreedy_s1__dmchist_s3 28885 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s1 greedy runs/n2_dmchist_s3 default runs/crossplay/bcppogreedy_s1__vs__dmchist_s3.json 2000
+19:35:55 started xp_bcppogreedy_s2__dmchist_s3 28886 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s2 greedy runs/n2_dmchist_s3 default runs/crossplay/bcppogreedy_s2__vs__dmchist_s3.json 2000
+19:35:55 started xp_bcppogreedy_s3__dmchist_s3 28887 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s3 greedy runs/n2_dmchist_s3 default runs/crossplay/bcppogreedy_s3__vs__dmchist_s3.json 2000
+19:36:15 done xp_dmc_s3__dmchist_s3
+19:36:15 done xp_nfsp_s1__dmchist_s3
+19:36:15 done xp_nfsp_s2__dmchist_s3
+19:36:15 done xp_nfsp_s3__dmchist_s3
+19:36:15 done xp_ppogreedy_s3__dmchist_s3
+19:36:15 done xp_bcppogreedy_s1__dmchist_s3
+19:36:15 done xp_bcppogreedy_s2__dmchist_s3
+19:36:15 done xp_bcppogreedy_s3__dmchist_s3
+19:36:35 done n2_dmchist_s2
+19:36:35 started br2m_dmchist_s2 29178 /opt/conda/bin/python -m training.best_response --target runs/n2_dmchist_s2 --target-mode default --seed 2 --budget 2000000 --out runs/br2m_dmchist_s2
+19:36:35 started br_dmchist_s2 29179 /opt/conda/bin/python -m training.best_response --target runs/n2_dmchist_s2 --target-mode default --seed 2 --budget 400000 --out runs/br_dmchist_s2
+19:36:35 started xp_ppo_s1__dmchist_s2 29180 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s1 default runs/n2_dmchist_s2 default runs/crossplay/ppo_s1__vs__dmchist_s2.json 2000
+19:36:35 started xp_ppo_s2__dmchist_s2 29181 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s2 default runs/n2_dmchist_s2 default runs/crossplay/ppo_s2__vs__dmchist_s2.json 2000
+19:36:35 started xp_ppo_s3__dmchist_s2 29182 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s3 default runs/n2_dmchist_s2 default runs/crossplay/ppo_s3__vs__dmchist_s2.json 2000
+19:36:35 started xp_bcppo_s1__dmchist_s2 29183 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s1 default runs/n2_dmchist_s2 default runs/crossplay/bcppo_s1__vs__dmchist_s2.json 2000
+19:36:35 started xp_bcppo_s2__dmchist_s2 29184 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s2 default runs/n2_dmchist_s2 default runs/crossplay/bcppo_s2__vs__dmchist_s2.json 2000
+19:36:35 started xp_bcppo_s3__dmchist_s2 29185 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s3 default runs/n2_dmchist_s2 default runs/crossplay/bcppo_s3__vs__dmchist_s2.json 2000
+19:36:35 started xp_dmc_s1__dmchist_s2 29186 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s1 default runs/n2_dmchist_s2 default runs/crossplay/dmc_s1__vs__dmchist_s2.json 2000
+19:36:35 started xp_dmc_s2__dmchist_s2 29187 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s2 default runs/n2_dmchist_s2 default runs/crossplay/dmc_s2__vs__dmchist_s2.json 2000
+19:36:35 started xp_dmc_s3__dmchist_s2 29188 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s3 default runs/n2_dmchist_s2 default runs/crossplay/dmc_s3__vs__dmchist_s2.json 2000
+19:36:35 started xp_dqn_s1__dmchist_s2 29189 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s1 default runs/n2_dmchist_s2 default runs/crossplay/dqn_s1__vs__dmchist_s2.json 2000
+19:36:35 started xp_dqn_s2__dmchist_s2 29190 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s2 default runs/n2_dmchist_s2 default runs/crossplay/dqn_s2__vs__dmchist_s2.json 2000
+19:36:35 started xp_dqn_s3__dmchist_s2 29191 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s3 default runs/n2_dmchist_s2 default runs/crossplay/dqn_s3__vs__dmchist_s2.json 2000
+19:36:35 started xp_nfsp_s1__dmchist_s2 29192 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s1 default runs/n2_dmchist_s2 default runs/crossplay/nfsp_s1__vs__dmchist_s2.json 2000
+19:36:35 started xp_nfsp_s2__dmchist_s2 29193 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s2 default runs/n2_dmchist_s2 default runs/crossplay/nfsp_s2__vs__dmchist_s2.json 2000
+19:36:35 started xp_nfsp_s3__dmchist_s2 29194 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s3 default runs/n2_dmchist_s2 default runs/crossplay/nfsp_s3__vs__dmchist_s2.json 2000
+19:36:35 started xp_ppogreedy_s1__dmchist_s2 29195 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s1 greedy runs/n2_dmchist_s2 default runs/crossplay/ppogreedy_s1__vs__dmchist_s2.json 2000
+19:36:55 done xp_ppo_s1__dmchist_s2
+19:36:55 done xp_ppo_s2__dmchist_s2
+19:36:55 done xp_ppo_s3__dmchist_s2
+19:36:55 done xp_bcppo_s1__dmchist_s2
+19:36:55 done xp_bcppo_s2__dmchist_s2
+19:36:55 done xp_bcppo_s3__dmchist_s2
+19:36:55 done xp_dmc_s1__dmchist_s2
+19:36:55 done xp_dmc_s2__dmchist_s2
+19:36:55 done xp_dqn_s1__dmchist_s2
+19:36:55 done xp_dqn_s2__dmchist_s2
+19:36:55 done xp_dqn_s3__dmchist_s2
+19:36:55 done xp_ppogreedy_s1__dmchist_s2
+19:36:55 started xp_ppogreedy_s2__dmchist_s2 30330 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s2 greedy runs/n2_dmchist_s2 default runs/crossplay/ppogreedy_s2__vs__dmchist_s2.json 2000
+19:36:55 started xp_ppogreedy_s3__dmchist_s2 30331 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s3 greedy runs/n2_dmchist_s2 default runs/crossplay/ppogreedy_s3__vs__dmchist_s2.json 2000
+19:36:55 started xp_bcppogreedy_s1__dmchist_s2 30332 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s1 greedy runs/n2_dmchist_s2 default runs/crossplay/bcppogreedy_s1__vs__dmchist_s2.json 2000
+19:36:55 started xp_bcppogreedy_s2__dmchist_s2 30333 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s2 greedy runs/n2_dmchist_s2 default runs/crossplay/bcppogreedy_s2__vs__dmchist_s2.json 2000
+19:36:55 started xp_bcppogreedy_s3__dmchist_s2 30334 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s3 greedy runs/n2_dmchist_s2 default runs/crossplay/bcppogreedy_s3__vs__dmchist_s2.json 2000
+19:37:15 done xp_dmc_s3__dmchist_s2
+19:37:15 done xp_nfsp_s1__dmchist_s2
+19:37:15 done xp_nfsp_s2__dmchist_s2
+19:37:15 done xp_nfsp_s3__dmchist_s2
+19:37:15 done xp_ppogreedy_s2__dmchist_s2
+19:37:15 done xp_ppogreedy_s3__dmchist_s2
+19:37:15 done xp_bcppogreedy_s1__dmchist_s2
+19:37:15 done xp_bcppogreedy_s2__dmchist_s2
+19:37:15 done xp_bcppogreedy_s3__dmchist_s2
+19:41:35 done br_dqn_s1
+19:55:16 done n2_ppohist_s2
+19:55:16 started xp_ppohistgreedy_s2__simple 31283 /opt/conda/bin/python scripts/crossplay.py runs/n2_ppohist_s2 greedy simple default runs/crossplay/ppohistgreedy_s2__vs__simple.json 2000
+19:55:16 started xp_ppohist_s2__simple 31284 /opt/conda/bin/python scripts/crossplay.py runs/n2_ppohist_s2 default simple default runs/crossplay/ppohist_s2__vs__simple.json 2000
+19:55:16 started br2m_ppohist_s2 31285 /opt/conda/bin/python -m training.best_response --target runs/n2_ppohist_s2 --target-mode default --seed 2 --budget 2000000 --out runs/br2m_ppohist_s2
+19:55:16 started br2m_ppohistgreedy_s2 31286 /opt/conda/bin/python -m training.best_response --target runs/n2_ppohist_s2 --target-mode greedy --seed 2 --budget 2000000 --out runs/br2m_ppohistgreedy_s2
+19:55:16 started br_ppohist_s2 31287 /opt/conda/bin/python -m training.best_response --target runs/n2_ppohist_s2 --target-mode default --seed 2 --budget 400000 --out runs/br_ppohist_s2
+19:55:16 started br_ppohistgreedy_s2 31288 /opt/conda/bin/python -m training.best_response --target runs/n2_ppohist_s2 --target-mode greedy --seed 2 --budget 400000 --out runs/br_ppohistgreedy_s2
+19:55:16 started xp_ppo_s1__ppohist_s2 31289 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s1 default runs/n2_ppohist_s2 default runs/crossplay/ppo_s1__vs__ppohist_s2.json 2000
+19:55:16 started xp_ppo_s1__ppohistgreedy_s2 31290 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s1 default runs/n2_ppohist_s2 greedy runs/crossplay/ppo_s1__vs__ppohistgreedy_s2.json 2000
+19:55:16 started xp_ppo_s2__ppohist_s2 31291 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s2 default runs/n2_ppohist_s2 default runs/crossplay/ppo_s2__vs__ppohist_s2.json 2000
+19:55:16 started xp_ppo_s2__ppohistgreedy_s2 31292 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s2 default runs/n2_ppohist_s2 greedy runs/crossplay/ppo_s2__vs__ppohistgreedy_s2.json 2000
+19:55:16 started xp_ppo_s3__ppohist_s2 31293 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s3 default runs/n2_ppohist_s2 default runs/crossplay/ppo_s3__vs__ppohist_s2.json 2000
+19:55:16 started xp_ppo_s3__ppohistgreedy_s2 31294 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s3 default runs/n2_ppohist_s2 greedy runs/crossplay/ppo_s3__vs__ppohistgreedy_s2.json 2000
+19:55:16 started xp_bcppo_s1__ppohist_s2 31295 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s1 default runs/n2_ppohist_s2 default runs/crossplay/bcppo_s1__vs__ppohist_s2.json 2000
+19:55:16 started xp_bcppo_s1__ppohistgreedy_s2 31296 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s1 default runs/n2_ppohist_s2 greedy runs/crossplay/bcppo_s1__vs__ppohistgreedy_s2.json 2000
+19:55:16 started xp_bcppo_s2__ppohist_s2 31297 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s2 default runs/n2_ppohist_s2 default runs/crossplay/bcppo_s2__vs__ppohist_s2.json 2000
+19:55:16 started xp_bcppo_s2__ppohistgreedy_s2 31298 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s2 default runs/n2_ppohist_s2 greedy runs/crossplay/bcppo_s2__vs__ppohistgreedy_s2.json 2000
+19:55:16 started xp_bcppo_s3__ppohist_s2 31299 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s3 default runs/n2_ppohist_s2 default runs/crossplay/bcppo_s3__vs__ppohist_s2.json 2000
+19:55:16 started xp_bcppo_s3__ppohistgreedy_s2 31300 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s3 default runs/n2_ppohist_s2 greedy runs/crossplay/bcppo_s3__vs__ppohistgreedy_s2.json 2000
+19:55:36 done xp_ppohistgreedy_s2__simple
+19:55:36 done xp_ppohist_s2__simple
+19:55:36 done xp_ppo_s1__ppohist_s2
+19:55:36 done xp_ppo_s1__ppohistgreedy_s2
+19:55:36 done xp_ppo_s2__ppohist_s2
+19:55:36 done xp_ppo_s2__ppohistgreedy_s2
+19:55:36 done xp_ppo_s3__ppohist_s2
+19:55:36 done xp_ppo_s3__ppohistgreedy_s2
+19:55:36 done xp_bcppo_s1__ppohist_s2
+19:55:36 done xp_bcppo_s1__ppohistgreedy_s2
+19:55:36 done xp_bcppo_s2__ppohist_s2
+19:55:36 done xp_bcppo_s2__ppohistgreedy_s2
+19:55:36 done xp_bcppo_s3__ppohist_s2
+19:55:36 done xp_bcppo_s3__ppohistgreedy_s2
+19:55:36 started xp_dmc_s1__ppohist_s2 32439 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s1 default runs/n2_ppohist_s2 default runs/crossplay/dmc_s1__vs__ppohist_s2.json 2000
+19:55:36 started xp_dmc_s1__ppohistgreedy_s2 32440 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s1 default runs/n2_ppohist_s2 greedy runs/crossplay/dmc_s1__vs__ppohistgreedy_s2.json 2000
+19:55:36 started xp_dmc_s2__ppohist_s2 32441 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s2 default runs/n2_ppohist_s2 default runs/crossplay/dmc_s2__vs__ppohist_s2.json 2000
+19:55:36 started xp_dmc_s2__ppohistgreedy_s2 32442 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s2 default runs/n2_ppohist_s2 greedy runs/crossplay/dmc_s2__vs__ppohistgreedy_s2.json 2000
+19:55:36 started xp_dmc_s3__ppohist_s2 32443 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s3 default runs/n2_ppohist_s2 default runs/crossplay/dmc_s3__vs__ppohist_s2.json 2000
+19:55:36 started xp_dmc_s3__ppohistgreedy_s2 32444 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s3 default runs/n2_ppohist_s2 greedy runs/crossplay/dmc_s3__vs__ppohistgreedy_s2.json 2000
+19:55:36 started xp_dqn_s1__ppohist_s2 32445 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s1 default runs/n2_ppohist_s2 default runs/crossplay/dqn_s1__vs__ppohist_s2.json 2000
+19:55:36 started xp_dqn_s1__ppohistgreedy_s2 32446 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s1 default runs/n2_ppohist_s2 greedy runs/crossplay/dqn_s1__vs__ppohistgreedy_s2.json 2000
+19:55:36 started xp_dqn_s2__ppohist_s2 32447 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s2 default runs/n2_ppohist_s2 default runs/crossplay/dqn_s2__vs__ppohist_s2.json 2000
+19:55:36 started xp_dqn_s2__ppohistgreedy_s2 32448 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s2 default runs/n2_ppohist_s2 greedy runs/crossplay/dqn_s2__vs__ppohistgreedy_s2.json 2000
+19:55:36 started xp_dqn_s3__ppohist_s2 32449 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s3 default runs/n2_ppohist_s2 default runs/crossplay/dqn_s3__vs__ppohist_s2.json 2000
+19:55:36 started xp_dqn_s3__ppohistgreedy_s2 32450 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s3 default runs/n2_ppohist_s2 greedy runs/crossplay/dqn_s3__vs__ppohistgreedy_s2.json 2000
+19:55:36 started xp_nfsp_s1__ppohist_s2 32451 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s1 default runs/n2_ppohist_s2 default runs/crossplay/nfsp_s1__vs__ppohist_s2.json 2000
+19:55:36 started xp_nfsp_s1__ppohistgreedy_s2 32452 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s1 default runs/n2_ppohist_s2 greedy runs/crossplay/nfsp_s1__vs__ppohistgreedy_s2.json 2000
+19:55:56 done xp_dmc_s1__ppohist_s2
+19:55:56 done xp_dmc_s1__ppohistgreedy_s2
+19:55:56 done xp_dmc_s2__ppohist_s2
+19:55:56 done xp_dmc_s2__ppohistgreedy_s2
+19:55:56 done xp_dmc_s3__ppohist_s2
+19:55:56 done xp_dmc_s3__ppohistgreedy_s2
+19:55:56 done xp_dqn_s1__ppohist_s2
+19:55:56 done xp_dqn_s1__ppohistgreedy_s2
+19:55:56 done xp_dqn_s2__ppohist_s2
+19:55:56 done xp_dqn_s2__ppohistgreedy_s2
+19:55:56 done xp_dqn_s3__ppohist_s2
+19:55:56 done xp_dqn_s3__ppohistgreedy_s2
+19:55:56 done xp_nfsp_s1__ppohist_s2
+19:55:56 done xp_nfsp_s1__ppohistgreedy_s2
+19:55:56 started xp_nfsp_s2__ppohist_s2 33335 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s2 default runs/n2_ppohist_s2 default runs/crossplay/nfsp_s2__vs__ppohist_s2.json 2000
+19:55:56 started xp_nfsp_s2__ppohistgreedy_s2 33336 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s2 default runs/n2_ppohist_s2 greedy runs/crossplay/nfsp_s2__vs__ppohistgreedy_s2.json 2000
+19:55:56 started xp_nfsp_s3__ppohist_s2 33337 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s3 default runs/n2_ppohist_s2 default runs/crossplay/nfsp_s3__vs__ppohist_s2.json 2000
+19:55:56 started xp_nfsp_s3__ppohistgreedy_s2 33338 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s3 default runs/n2_ppohist_s2 greedy runs/crossplay/nfsp_s3__vs__ppohistgreedy_s2.json 2000
+19:55:56 started xp_ppogreedy_s1__ppohist_s2 33339 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s1 greedy runs/n2_ppohist_s2 default runs/crossplay/ppogreedy_s1__vs__ppohist_s2.json 2000
+19:55:56 started xp_ppogreedy_s1__ppohistgreedy_s2 33340 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s1 greedy runs/n2_ppohist_s2 greedy runs/crossplay/ppogreedy_s1__vs__ppohistgreedy_s2.json 2000
+19:55:56 started xp_ppogreedy_s2__ppohist_s2 33341 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s2 greedy runs/n2_ppohist_s2 default runs/crossplay/ppogreedy_s2__vs__ppohist_s2.json 2000
+19:55:56 started xp_ppogreedy_s2__ppohistgreedy_s2 33342 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s2 greedy runs/n2_ppohist_s2 greedy runs/crossplay/ppogreedy_s2__vs__ppohistgreedy_s2.json 2000
+19:55:56 started xp_ppogreedy_s3__ppohist_s2 33343 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s3 greedy runs/n2_ppohist_s2 default runs/crossplay/ppogreedy_s3__vs__ppohist_s2.json 2000
+19:55:56 started xp_ppogreedy_s3__ppohistgreedy_s2 33344 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s3 greedy runs/n2_ppohist_s2 greedy runs/crossplay/ppogreedy_s3__vs__ppohistgreedy_s2.json 2000
+19:55:56 started xp_bcppogreedy_s1__ppohist_s2 33345 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s1 greedy runs/n2_ppohist_s2 default runs/crossplay/bcppogreedy_s1__vs__ppohist_s2.json 2000
+19:55:56 started xp_bcppogreedy_s1__ppohistgreedy_s2 33346 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s1 greedy runs/n2_ppohist_s2 greedy runs/crossplay/bcppogreedy_s1__vs__ppohistgreedy_s2.json 2000
+19:55:56 started xp_bcppogreedy_s2__ppohist_s2 33347 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s2 greedy runs/n2_ppohist_s2 default runs/crossplay/bcppogreedy_s2__vs__ppohist_s2.json 2000
+19:55:56 started xp_bcppogreedy_s2__ppohistgreedy_s2 33348 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s2 greedy runs/n2_ppohist_s2 greedy runs/crossplay/bcppogreedy_s2__vs__ppohistgreedy_s2.json 2000
+19:56:16 done xp_nfsp_s2__ppohist_s2
+19:56:16 done xp_nfsp_s2__ppohistgreedy_s2
+19:56:16 done xp_nfsp_s3__ppohist_s2
+19:56:16 done xp_nfsp_s3__ppohistgreedy_s2
+19:56:16 done xp_ppogreedy_s1__ppohist_s2
+19:56:16 done xp_ppogreedy_s1__ppohistgreedy_s2
+19:56:16 done xp_ppogreedy_s2__ppohist_s2
+19:56:16 done xp_ppogreedy_s2__ppohistgreedy_s2
+19:56:16 done xp_ppogreedy_s3__ppohist_s2
+19:56:16 done xp_ppogreedy_s3__ppohistgreedy_s2
+19:56:16 done xp_bcppogreedy_s1__ppohist_s2
+19:56:16 done xp_bcppogreedy_s1__ppohistgreedy_s2
+19:56:16 done xp_bcppogreedy_s2__ppohist_s2
+19:56:16 done xp_bcppogreedy_s2__ppohistgreedy_s2
+19:56:16 started xp_bcppogreedy_s3__ppohist_s2 34217 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s3 greedy runs/n2_ppohist_s2 default runs/crossplay/bcppogreedy_s3__vs__ppohist_s2.json 2000
+19:56:16 started xp_bcppogreedy_s3__ppohistgreedy_s2 34218 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s3 greedy runs/n2_ppohist_s2 greedy runs/crossplay/bcppogreedy_s3__vs__ppohistgreedy_s2.json 2000
+19:56:16 started xp_ppohist_s2__dmchist_s1 34219 /opt/conda/bin/python scripts/crossplay.py runs/n2_ppohist_s2 default runs/n2_dmchist_s1 default runs/crossplay/ppohist_s2__vs__dmchist_s1.json 2000
+19:56:16 started xp_ppohist_s2__dmchist_s2 34220 /opt/conda/bin/python scripts/crossplay.py runs/n2_ppohist_s2 default runs/n2_dmchist_s2 default runs/crossplay/ppohist_s2__vs__dmchist_s2.json 2000
+19:56:16 started xp_ppohist_s2__dmchist_s3 34221 /opt/conda/bin/python scripts/crossplay.py runs/n2_ppohist_s2 default runs/n2_dmchist_s3 default runs/crossplay/ppohist_s2__vs__dmchist_s3.json 2000
+19:56:16 started xp_ppohist_s2__ppohistgreedy_s2 34222 /opt/conda/bin/python scripts/crossplay.py runs/n2_ppohist_s2 default runs/n2_ppohist_s2 greedy runs/crossplay/ppohist_s2__vs__ppohistgreedy_s2.json 2000
+19:56:16 started xp_dmchist_s1__ppohistgreedy_s2 34223 /opt/conda/bin/python scripts/crossplay.py runs/n2_dmchist_s1 default runs/n2_ppohist_s2 greedy runs/crossplay/dmchist_s1__vs__ppohistgreedy_s2.json 2000
+19:56:16 started xp_dmchist_s2__ppohistgreedy_s2 34224 /opt/conda/bin/python scripts/crossplay.py runs/n2_dmchist_s2 default runs/n2_ppohist_s2 greedy runs/crossplay/dmchist_s2__vs__ppohistgreedy_s2.json 2000
+19:56:16 started xp_dmchist_s3__ppohistgreedy_s2 34225 /opt/conda/bin/python scripts/crossplay.py runs/n2_dmchist_s3 default runs/n2_ppohist_s2 greedy runs/crossplay/dmchist_s3__vs__ppohistgreedy_s2.json 2000
+19:56:36 done n2_ppohist_s1
+19:56:36 done n2_ppohist_s3
+19:56:36 done xp_bcppogreedy_s3__ppohist_s2
+19:56:36 done xp_bcppogreedy_s3__ppohistgreedy_s2
+19:56:36 done xp_ppohist_s2__dmchist_s1
+19:56:36 done xp_ppohist_s2__dmchist_s2
+19:56:36 done xp_ppohist_s2__dmchist_s3
+19:56:36 done xp_ppohist_s2__ppohistgreedy_s2
+19:56:36 done xp_dmchist_s1__ppohistgreedy_s2
+19:56:36 done xp_dmchist_s2__ppohistgreedy_s2
+19:56:36 done xp_dmchist_s3__ppohistgreedy_s2
+19:56:36 started xp_ppohistgreedy_s1__simple 34798 /opt/conda/bin/python scripts/crossplay.py runs/n2_ppohist_s1 greedy simple default runs/crossplay/ppohistgreedy_s1__vs__simple.json 2000
+19:56:36 started xp_ppohistgreedy_s3__simple 34799 /opt/conda/bin/python scripts/crossplay.py runs/n2_ppohist_s3 greedy simple default runs/crossplay/ppohistgreedy_s3__vs__simple.json 2000
+19:56:36 started xp_ppohist_s1__simple 34800 /opt/conda/bin/python scripts/crossplay.py runs/n2_ppohist_s1 default simple default runs/crossplay/ppohist_s1__vs__simple.json 2000
+19:56:36 started xp_ppohist_s3__simple 34801 /opt/conda/bin/python scripts/crossplay.py runs/n2_ppohist_s3 default simple default runs/crossplay/ppohist_s3__vs__simple.json 2000
+19:56:36 started br2m_ppohist_s1 34802 /opt/conda/bin/python -m training.best_response --target runs/n2_ppohist_s1 --target-mode default --seed 1 --budget 2000000 --out runs/br2m_ppohist_s1
+19:56:36 started br2m_ppohist_s3 34803 /opt/conda/bin/python -m training.best_response --target runs/n2_ppohist_s3 --target-mode default --seed 3 --budget 2000000 --out runs/br2m_ppohist_s3
+19:56:36 started br2m_ppohistgreedy_s1 34804 /opt/conda/bin/python -m training.best_response --target runs/n2_ppohist_s1 --target-mode greedy --seed 1 --budget 2000000 --out runs/br2m_ppohistgreedy_s1
+19:56:36 started br2m_ppohistgreedy_s3 34805 /opt/conda/bin/python -m training.best_response --target runs/n2_ppohist_s3 --target-mode greedy --seed 3 --budget 2000000 --out runs/br2m_ppohistgreedy_s3
+19:56:36 started br_ppohist_s1 34806 /opt/conda/bin/python -m training.best_response --target runs/n2_ppohist_s1 --target-mode default --seed 1 --budget 400000 --out runs/br_ppohist_s1
+19:56:36 started br_ppohist_s3 34807 /opt/conda/bin/python -m training.best_response --target runs/n2_ppohist_s3 --target-mode default --seed 3 --budget 400000 --out runs/br_ppohist_s3
+19:56:36 started br_ppohistgreedy_s1 34808 /opt/conda/bin/python -m training.best_response --target runs/n2_ppohist_s1 --target-mode greedy --seed 1 --budget 400000 --out runs/br_ppohistgreedy_s1
+19:56:36 started br_ppohistgreedy_s3 34809 /opt/conda/bin/python -m training.best_response --target runs/n2_ppohist_s3 --target-mode greedy --seed 3 --budget 400000 --out runs/br_ppohistgreedy_s3
+19:56:36 started xp_ppo_s1__ppohist_s1 34810 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s1 default runs/n2_ppohist_s1 default runs/crossplay/ppo_s1__vs__ppohist_s1.json 2000
+19:56:36 started xp_ppo_s1__ppohist_s3 34811 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s1 default runs/n2_ppohist_s3 default runs/crossplay/ppo_s1__vs__ppohist_s3.json 2000
+19:56:36 started xp_ppo_s1__ppohistgreedy_s1 34812 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s1 default runs/n2_ppohist_s1 greedy runs/crossplay/ppo_s1__vs__ppohistgreedy_s1.json 2000
+19:56:36 started xp_ppo_s1__ppohistgreedy_s3 34813 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s1 default runs/n2_ppohist_s3 greedy runs/crossplay/ppo_s1__vs__ppohistgreedy_s3.json 2000
+19:56:56 done xp_ppohistgreedy_s1__simple
+19:56:56 done xp_ppohistgreedy_s3__simple
+19:56:56 done xp_ppohist_s1__simple
+19:56:56 done xp_ppohist_s3__simple
+19:56:56 done xp_ppo_s1__ppohist_s1
+19:56:56 done xp_ppo_s1__ppohist_s3
+19:56:56 done xp_ppo_s1__ppohistgreedy_s1
+19:56:56 done xp_ppo_s1__ppohistgreedy_s3
+19:56:56 started xp_ppo_s2__ppohist_s1 35836 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s2 default runs/n2_ppohist_s1 default runs/crossplay/ppo_s2__vs__ppohist_s1.json 2000
+19:56:56 started xp_ppo_s2__ppohist_s3 35837 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s2 default runs/n2_ppohist_s3 default runs/crossplay/ppo_s2__vs__ppohist_s3.json 2000
+19:56:56 started xp_ppo_s2__ppohistgreedy_s1 35838 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s2 default runs/n2_ppohist_s1 greedy runs/crossplay/ppo_s2__vs__ppohistgreedy_s1.json 2000
+19:56:56 started xp_ppo_s2__ppohistgreedy_s3 35839 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s2 default runs/n2_ppohist_s3 greedy runs/crossplay/ppo_s2__vs__ppohistgreedy_s3.json 2000
+19:56:56 started xp_ppo_s3__ppohist_s1 35840 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s3 default runs/n2_ppohist_s1 default runs/crossplay/ppo_s3__vs__ppohist_s1.json 2000
+19:56:56 started xp_ppo_s3__ppohist_s3 35841 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s3 default runs/n2_ppohist_s3 default runs/crossplay/ppo_s3__vs__ppohist_s3.json 2000
+19:56:56 started xp_ppo_s3__ppohistgreedy_s1 35842 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s3 default runs/n2_ppohist_s1 greedy runs/crossplay/ppo_s3__vs__ppohistgreedy_s1.json 2000
+19:56:56 started xp_ppo_s3__ppohistgreedy_s3 35843 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s3 default runs/n2_ppohist_s3 greedy runs/crossplay/ppo_s3__vs__ppohistgreedy_s3.json 2000
+19:57:16 done xp_ppo_s2__ppohist_s1
+19:57:16 done xp_ppo_s2__ppohist_s3
+19:57:16 done xp_ppo_s2__ppohistgreedy_s1
+19:57:16 done xp_ppo_s2__ppohistgreedy_s3
+19:57:16 done xp_ppo_s3__ppohist_s1
+19:57:16 done xp_ppo_s3__ppohist_s3
+19:57:16 done xp_ppo_s3__ppohistgreedy_s1
+19:57:16 done xp_ppo_s3__ppohistgreedy_s3
+19:57:16 started xp_bcppo_s1__ppohist_s1 36340 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s1 default runs/n2_ppohist_s1 default runs/crossplay/bcppo_s1__vs__ppohist_s1.json 2000
+19:57:16 started xp_bcppo_s1__ppohist_s3 36341 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s1 default runs/n2_ppohist_s3 default runs/crossplay/bcppo_s1__vs__ppohist_s3.json 2000
+19:57:16 started xp_bcppo_s1__ppohistgreedy_s1 36342 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s1 default runs/n2_ppohist_s1 greedy runs/crossplay/bcppo_s1__vs__ppohistgreedy_s1.json 2000
+19:57:16 started xp_bcppo_s1__ppohistgreedy_s3 36343 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s1 default runs/n2_ppohist_s3 greedy runs/crossplay/bcppo_s1__vs__ppohistgreedy_s3.json 2000
+19:57:16 started xp_bcppo_s2__ppohist_s1 36344 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s2 default runs/n2_ppohist_s1 default runs/crossplay/bcppo_s2__vs__ppohist_s1.json 2000
+19:57:16 started xp_bcppo_s2__ppohist_s3 36345 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s2 default runs/n2_ppohist_s3 default runs/crossplay/bcppo_s2__vs__ppohist_s3.json 2000
+19:57:16 started xp_bcppo_s2__ppohistgreedy_s1 36346 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s2 default runs/n2_ppohist_s1 greedy runs/crossplay/bcppo_s2__vs__ppohistgreedy_s1.json 2000
+19:57:16 started xp_bcppo_s2__ppohistgreedy_s3 36347 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s2 default runs/n2_ppohist_s3 greedy runs/crossplay/bcppo_s2__vs__ppohistgreedy_s3.json 2000
+19:57:36 done xp_bcppo_s1__ppohist_s1
+19:57:36 done xp_bcppo_s1__ppohist_s3
+19:57:36 done xp_bcppo_s1__ppohistgreedy_s1
+19:57:36 done xp_bcppo_s1__ppohistgreedy_s3
+19:57:36 done xp_bcppo_s2__ppohist_s1
+19:57:36 done xp_bcppo_s2__ppohist_s3
+19:57:36 done xp_bcppo_s2__ppohistgreedy_s1
+19:57:36 done xp_bcppo_s2__ppohistgreedy_s3
+19:57:36 started xp_bcppo_s3__ppohist_s1 36844 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s3 default runs/n2_ppohist_s1 default runs/crossplay/bcppo_s3__vs__ppohist_s1.json 2000
+19:57:36 started xp_bcppo_s3__ppohist_s3 36845 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s3 default runs/n2_ppohist_s3 default runs/crossplay/bcppo_s3__vs__ppohist_s3.json 2000
+19:57:36 started xp_bcppo_s3__ppohistgreedy_s1 36846 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s3 default runs/n2_ppohist_s1 greedy runs/crossplay/bcppo_s3__vs__ppohistgreedy_s1.json 2000
+19:57:36 started xp_bcppo_s3__ppohistgreedy_s3 36847 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s3 default runs/n2_ppohist_s3 greedy runs/crossplay/bcppo_s3__vs__ppohistgreedy_s3.json 2000
+19:57:36 started xp_dmc_s1__ppohist_s1 36848 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s1 default runs/n2_ppohist_s1 default runs/crossplay/dmc_s1__vs__ppohist_s1.json 2000
+19:57:36 started xp_dmc_s1__ppohist_s3 36849 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s1 default runs/n2_ppohist_s3 default runs/crossplay/dmc_s1__vs__ppohist_s3.json 2000
+19:57:36 started xp_dmc_s1__ppohistgreedy_s1 36850 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s1 default runs/n2_ppohist_s1 greedy runs/crossplay/dmc_s1__vs__ppohistgreedy_s1.json 2000
+19:57:36 started xp_dmc_s1__ppohistgreedy_s3 36851 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s1 default runs/n2_ppohist_s3 greedy runs/crossplay/dmc_s1__vs__ppohistgreedy_s3.json 2000
+19:57:56 done xp_bcppo_s3__ppohist_s1
+19:57:56 done xp_bcppo_s3__ppohist_s3
+19:57:56 done xp_bcppo_s3__ppohistgreedy_s1
+19:57:56 done xp_bcppo_s3__ppohistgreedy_s3
+19:57:56 done xp_dmc_s1__ppohist_s1
+19:57:56 done xp_dmc_s1__ppohist_s3
+19:57:56 done xp_dmc_s1__ppohistgreedy_s1
+19:57:56 done xp_dmc_s1__ppohistgreedy_s3
+19:57:56 started xp_dmc_s2__ppohist_s1 37360 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s2 default runs/n2_ppohist_s1 default runs/crossplay/dmc_s2__vs__ppohist_s1.json 2000
+19:57:56 started xp_dmc_s2__ppohist_s3 37361 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s2 default runs/n2_ppohist_s3 default runs/crossplay/dmc_s2__vs__ppohist_s3.json 2000
+19:57:56 started xp_dmc_s2__ppohistgreedy_s1 37362 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s2 default runs/n2_ppohist_s1 greedy runs/crossplay/dmc_s2__vs__ppohistgreedy_s1.json 2000
+19:57:56 started xp_dmc_s2__ppohistgreedy_s3 37363 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s2 default runs/n2_ppohist_s3 greedy runs/crossplay/dmc_s2__vs__ppohistgreedy_s3.json 2000
+19:57:56 started xp_dmc_s3__ppohist_s1 37364 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s3 default runs/n2_ppohist_s1 default runs/crossplay/dmc_s3__vs__ppohist_s1.json 2000
+19:57:56 started xp_dmc_s3__ppohist_s3 37365 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s3 default runs/n2_ppohist_s3 default runs/crossplay/dmc_s3__vs__ppohist_s3.json 2000
+19:57:56 started xp_dmc_s3__ppohistgreedy_s1 37366 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s3 default runs/n2_ppohist_s1 greedy runs/crossplay/dmc_s3__vs__ppohistgreedy_s1.json 2000
+19:57:56 started xp_dmc_s3__ppohistgreedy_s3 37367 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s3 default runs/n2_ppohist_s3 greedy runs/crossplay/dmc_s3__vs__ppohistgreedy_s3.json 2000
+19:58:16 done xp_dmc_s2__ppohist_s1
+19:58:16 done xp_dmc_s2__ppohist_s3
+19:58:16 done xp_dmc_s2__ppohistgreedy_s1
+19:58:16 done xp_dmc_s2__ppohistgreedy_s3
+19:58:16 done xp_dmc_s3__ppohist_s1
+19:58:16 done xp_dmc_s3__ppohist_s3
+19:58:16 done xp_dmc_s3__ppohistgreedy_s1
+19:58:16 done xp_dmc_s3__ppohistgreedy_s3
+19:58:16 started xp_dqn_s1__ppohist_s1 37879 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s1 default runs/n2_ppohist_s1 default runs/crossplay/dqn_s1__vs__ppohist_s1.json 2000
+19:58:16 started xp_dqn_s1__ppohist_s3 37880 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s1 default runs/n2_ppohist_s3 default runs/crossplay/dqn_s1__vs__ppohist_s3.json 2000
+19:58:16 started xp_dqn_s1__ppohistgreedy_s1 37881 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s1 default runs/n2_ppohist_s1 greedy runs/crossplay/dqn_s1__vs__ppohistgreedy_s1.json 2000
+19:58:16 started xp_dqn_s1__ppohistgreedy_s3 37882 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s1 default runs/n2_ppohist_s3 greedy runs/crossplay/dqn_s1__vs__ppohistgreedy_s3.json 2000
+19:58:16 started xp_dqn_s2__ppohist_s1 37883 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s2 default runs/n2_ppohist_s1 default runs/crossplay/dqn_s2__vs__ppohist_s1.json 2000
+19:58:16 started xp_dqn_s2__ppohist_s3 37884 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s2 default runs/n2_ppohist_s3 default runs/crossplay/dqn_s2__vs__ppohist_s3.json 2000
+19:58:16 started xp_dqn_s2__ppohistgreedy_s1 37885 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s2 default runs/n2_ppohist_s1 greedy runs/crossplay/dqn_s2__vs__ppohistgreedy_s1.json 2000
+19:58:16 started xp_dqn_s2__ppohistgreedy_s3 37886 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s2 default runs/n2_ppohist_s3 greedy runs/crossplay/dqn_s2__vs__ppohistgreedy_s3.json 2000
+19:58:36 done xp_dqn_s1__ppohist_s1
+19:58:36 done xp_dqn_s1__ppohist_s3
+19:58:36 done xp_dqn_s1__ppohistgreedy_s1
+19:58:36 done xp_dqn_s1__ppohistgreedy_s3
+19:58:36 done xp_dqn_s2__ppohist_s1
+19:58:36 done xp_dqn_s2__ppohist_s3
+19:58:36 done xp_dqn_s2__ppohistgreedy_s1
+19:58:36 done xp_dqn_s2__ppohistgreedy_s3
+19:58:36 started xp_dqn_s3__ppohist_s1 38383 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s3 default runs/n2_ppohist_s1 default runs/crossplay/dqn_s3__vs__ppohist_s1.json 2000
+19:58:36 started xp_dqn_s3__ppohist_s3 38384 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s3 default runs/n2_ppohist_s3 default runs/crossplay/dqn_s3__vs__ppohist_s3.json 2000
+19:58:36 started xp_dqn_s3__ppohistgreedy_s1 38385 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s3 default runs/n2_ppohist_s1 greedy runs/crossplay/dqn_s3__vs__ppohistgreedy_s1.json 2000
+19:58:36 started xp_dqn_s3__ppohistgreedy_s3 38386 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s3 default runs/n2_ppohist_s3 greedy runs/crossplay/dqn_s3__vs__ppohistgreedy_s3.json 2000
+19:58:36 started xp_nfsp_s1__ppohist_s1 38387 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s1 default runs/n2_ppohist_s1 default runs/crossplay/nfsp_s1__vs__ppohist_s1.json 2000
+19:58:36 started xp_nfsp_s1__ppohist_s3 38388 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s1 default runs/n2_ppohist_s3 default runs/crossplay/nfsp_s1__vs__ppohist_s3.json 2000
+19:58:36 started xp_nfsp_s1__ppohistgreedy_s1 38389 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s1 default runs/n2_ppohist_s1 greedy runs/crossplay/nfsp_s1__vs__ppohistgreedy_s1.json 2000
+19:58:36 started xp_nfsp_s1__ppohistgreedy_s3 38390 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s1 default runs/n2_ppohist_s3 greedy runs/crossplay/nfsp_s1__vs__ppohistgreedy_s3.json 2000
+19:58:56 done xp_dqn_s3__ppohist_s1
+19:58:56 done xp_dqn_s3__ppohist_s3
+19:58:56 done xp_dqn_s3__ppohistgreedy_s1
+19:58:56 done xp_dqn_s3__ppohistgreedy_s3
+19:58:56 done xp_nfsp_s1__ppohist_s1
+19:58:56 done xp_nfsp_s1__ppohist_s3
+19:58:56 done xp_nfsp_s1__ppohistgreedy_s1
+19:58:56 done xp_nfsp_s1__ppohistgreedy_s3
+19:58:56 started xp_nfsp_s2__ppohist_s1 38887 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s2 default runs/n2_ppohist_s1 default runs/crossplay/nfsp_s2__vs__ppohist_s1.json 2000
+19:58:56 started xp_nfsp_s2__ppohist_s3 38888 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s2 default runs/n2_ppohist_s3 default runs/crossplay/nfsp_s2__vs__ppohist_s3.json 2000
+19:58:56 started xp_nfsp_s2__ppohistgreedy_s1 38889 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s2 default runs/n2_ppohist_s1 greedy runs/crossplay/nfsp_s2__vs__ppohistgreedy_s1.json 2000
+19:58:56 started xp_nfsp_s2__ppohistgreedy_s3 38890 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s2 default runs/n2_ppohist_s3 greedy runs/crossplay/nfsp_s2__vs__ppohistgreedy_s3.json 2000
+19:58:56 started xp_nfsp_s3__ppohist_s1 38891 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s3 default runs/n2_ppohist_s1 default runs/crossplay/nfsp_s3__vs__ppohist_s1.json 2000
+19:58:56 started xp_nfsp_s3__ppohist_s3 38892 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s3 default runs/n2_ppohist_s3 default runs/crossplay/nfsp_s3__vs__ppohist_s3.json 2000
+19:58:56 started xp_nfsp_s3__ppohistgreedy_s1 38893 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s3 default runs/n2_ppohist_s1 greedy runs/crossplay/nfsp_s3__vs__ppohistgreedy_s1.json 2000
+19:58:56 started xp_nfsp_s3__ppohistgreedy_s3 38894 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s3 default runs/n2_ppohist_s3 greedy runs/crossplay/nfsp_s3__vs__ppohistgreedy_s3.json 2000
+19:59:16 done xp_nfsp_s2__ppohist_s1
+19:59:16 done xp_nfsp_s2__ppohist_s3
+19:59:16 done xp_nfsp_s2__ppohistgreedy_s1
+19:59:16 done xp_nfsp_s2__ppohistgreedy_s3
+19:59:16 done xp_nfsp_s3__ppohist_s1
+19:59:16 done xp_nfsp_s3__ppohist_s3
+19:59:16 done xp_nfsp_s3__ppohistgreedy_s1
+19:59:16 done xp_nfsp_s3__ppohistgreedy_s3
+19:59:16 started xp_ppogreedy_s1__ppohist_s1 39464 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s1 greedy runs/n2_ppohist_s1 default runs/crossplay/ppogreedy_s1__vs__ppohist_s1.json 2000
+19:59:16 started xp_ppogreedy_s1__ppohist_s3 39465 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s1 greedy runs/n2_ppohist_s3 default runs/crossplay/ppogreedy_s1__vs__ppohist_s3.json 2000
+19:59:16 started xp_ppogreedy_s1__ppohistgreedy_s1 39466 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s1 greedy runs/n2_ppohist_s1 greedy runs/crossplay/ppogreedy_s1__vs__ppohistgreedy_s1.json 2000
+19:59:16 started xp_ppogreedy_s1__ppohistgreedy_s3 39467 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s1 greedy runs/n2_ppohist_s3 greedy runs/crossplay/ppogreedy_s1__vs__ppohistgreedy_s3.json 2000
+19:59:16 started xp_ppogreedy_s2__ppohist_s1 39468 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s2 greedy runs/n2_ppohist_s1 default runs/crossplay/ppogreedy_s2__vs__ppohist_s1.json 2000
+19:59:16 started xp_ppogreedy_s2__ppohist_s3 39469 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s2 greedy runs/n2_ppohist_s3 default runs/crossplay/ppogreedy_s2__vs__ppohist_s3.json 2000
+19:59:16 started xp_ppogreedy_s2__ppohistgreedy_s1 39470 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s2 greedy runs/n2_ppohist_s1 greedy runs/crossplay/ppogreedy_s2__vs__ppohistgreedy_s1.json 2000
+19:59:16 started xp_ppogreedy_s2__ppohistgreedy_s3 39471 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s2 greedy runs/n2_ppohist_s3 greedy runs/crossplay/ppogreedy_s2__vs__ppohistgreedy_s3.json 2000
+19:59:36 done xp_ppogreedy_s1__ppohist_s1
+19:59:36 done xp_ppogreedy_s1__ppohist_s3
+19:59:36 done xp_ppogreedy_s1__ppohistgreedy_s1
+19:59:36 done xp_ppogreedy_s1__ppohistgreedy_s3
+19:59:36 done xp_ppogreedy_s2__ppohist_s1
+19:59:36 done xp_ppogreedy_s2__ppohist_s3
+19:59:36 done xp_ppogreedy_s2__ppohistgreedy_s1
+19:59:36 done xp_ppogreedy_s2__ppohistgreedy_s3
+19:59:36 started xp_ppogreedy_s3__ppohist_s1 40125 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s3 greedy runs/n2_ppohist_s1 default runs/crossplay/ppogreedy_s3__vs__ppohist_s1.json 2000
+19:59:36 started xp_ppogreedy_s3__ppohist_s3 40126 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s3 greedy runs/n2_ppohist_s3 default runs/crossplay/ppogreedy_s3__vs__ppohist_s3.json 2000
+19:59:36 started xp_ppogreedy_s3__ppohistgreedy_s1 40127 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s3 greedy runs/n2_ppohist_s1 greedy runs/crossplay/ppogreedy_s3__vs__ppohistgreedy_s1.json 2000
+19:59:36 started xp_ppogreedy_s3__ppohistgreedy_s3 40128 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s3 greedy runs/n2_ppohist_s3 greedy runs/crossplay/ppogreedy_s3__vs__ppohistgreedy_s3.json 2000
+19:59:36 started xp_bcppogreedy_s1__ppohist_s1 40129 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s1 greedy runs/n2_ppohist_s1 default runs/crossplay/bcppogreedy_s1__vs__ppohist_s1.json 2000
+19:59:36 started xp_bcppogreedy_s1__ppohist_s3 40130 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s1 greedy runs/n2_ppohist_s3 default runs/crossplay/bcppogreedy_s1__vs__ppohist_s3.json 2000
+19:59:36 started xp_bcppogreedy_s1__ppohistgreedy_s1 40131 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s1 greedy runs/n2_ppohist_s1 greedy runs/crossplay/bcppogreedy_s1__vs__ppohistgreedy_s1.json 2000
+19:59:36 started xp_bcppogreedy_s1__ppohistgreedy_s3 40132 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s1 greedy runs/n2_ppohist_s3 greedy runs/crossplay/bcppogreedy_s1__vs__ppohistgreedy_s3.json 2000
+19:59:56 done xp_ppogreedy_s3__ppohist_s1
+19:59:56 done xp_ppogreedy_s3__ppohist_s3
+19:59:56 done xp_ppogreedy_s3__ppohistgreedy_s1
+19:59:56 done xp_ppogreedy_s3__ppohistgreedy_s3
+19:59:56 done xp_bcppogreedy_s1__ppohist_s1
+19:59:56 done xp_bcppogreedy_s1__ppohist_s3
+19:59:56 done xp_bcppogreedy_s1__ppohistgreedy_s1
+19:59:56 done xp_bcppogreedy_s1__ppohistgreedy_s3
+19:59:56 started xp_bcppogreedy_s2__ppohist_s1 40660 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s2 greedy runs/n2_ppohist_s1 default runs/crossplay/bcppogreedy_s2__vs__ppohist_s1.json 2000
+19:59:56 started xp_bcppogreedy_s2__ppohist_s3 40661 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s2 greedy runs/n2_ppohist_s3 default runs/crossplay/bcppogreedy_s2__vs__ppohist_s3.json 2000
+19:59:56 started xp_bcppogreedy_s2__ppohistgreedy_s1 40662 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s2 greedy runs/n2_ppohist_s1 greedy runs/crossplay/bcppogreedy_s2__vs__ppohistgreedy_s1.json 2000
+19:59:56 started xp_bcppogreedy_s2__ppohistgreedy_s3 40663 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s2 greedy runs/n2_ppohist_s3 greedy runs/crossplay/bcppogreedy_s2__vs__ppohistgreedy_s3.json 2000
+19:59:56 started xp_bcppogreedy_s3__ppohist_s1 40664 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s3 greedy runs/n2_ppohist_s1 default runs/crossplay/bcppogreedy_s3__vs__ppohist_s1.json 2000
+19:59:56 started xp_bcppogreedy_s3__ppohist_s3 40665 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s3 greedy runs/n2_ppohist_s3 default runs/crossplay/bcppogreedy_s3__vs__ppohist_s3.json 2000
+19:59:56 started xp_bcppogreedy_s3__ppohistgreedy_s1 40666 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s3 greedy runs/n2_ppohist_s1 greedy runs/crossplay/bcppogreedy_s3__vs__ppohistgreedy_s1.json 2000
+19:59:56 started xp_bcppogreedy_s3__ppohistgreedy_s3 40667 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s3 greedy runs/n2_ppohist_s3 greedy runs/crossplay/bcppogreedy_s3__vs__ppohistgreedy_s3.json 2000
+20:00:16 done xp_bcppogreedy_s2__ppohist_s1
+20:00:16 done xp_bcppogreedy_s2__ppohist_s3
+20:00:16 done xp_bcppogreedy_s2__ppohistgreedy_s1
+20:00:16 done xp_bcppogreedy_s2__ppohistgreedy_s3
+20:00:16 done xp_bcppogreedy_s3__ppohist_s1
+20:00:16 done xp_bcppogreedy_s3__ppohist_s3
+20:00:16 done xp_bcppogreedy_s3__ppohistgreedy_s1
+20:00:16 done xp_bcppogreedy_s3__ppohistgreedy_s3
+20:00:16 started xp_ppohist_s1__dmchist_s1 41180 /opt/conda/bin/python scripts/crossplay.py runs/n2_ppohist_s1 default runs/n2_dmchist_s1 default runs/crossplay/ppohist_s1__vs__dmchist_s1.json 2000
+20:00:16 started xp_ppohist_s1__dmchist_s2 41181 /opt/conda/bin/python scripts/crossplay.py runs/n2_ppohist_s1 default runs/n2_dmchist_s2 default runs/crossplay/ppohist_s1__vs__dmchist_s2.json 2000
+20:00:16 started xp_ppohist_s1__dmchist_s3 41182 /opt/conda/bin/python scripts/crossplay.py runs/n2_ppohist_s1 default runs/n2_dmchist_s3 default runs/crossplay/ppohist_s1__vs__dmchist_s3.json 2000
+20:00:16 started xp_ppohist_s1__ppohistgreedy_s1 41183 /opt/conda/bin/python scripts/crossplay.py runs/n2_ppohist_s1 default runs/n2_ppohist_s1 greedy runs/crossplay/ppohist_s1__vs__ppohistgreedy_s1.json 2000
+20:00:16 started xp_ppohist_s1__ppohistgreedy_s2 41184 /opt/conda/bin/python scripts/crossplay.py runs/n2_ppohist_s1 default runs/n2_ppohist_s2 greedy runs/crossplay/ppohist_s1__vs__ppohistgreedy_s2.json 2000
+20:00:16 started xp_ppohist_s1__ppohistgreedy_s3 41185 /opt/conda/bin/python scripts/crossplay.py runs/n2_ppohist_s1 default runs/n2_ppohist_s3 greedy runs/crossplay/ppohist_s1__vs__ppohistgreedy_s3.json 2000
+20:00:16 started xp_ppohist_s2__ppohistgreedy_s1 41186 /opt/conda/bin/python scripts/crossplay.py runs/n2_ppohist_s2 default runs/n2_ppohist_s1 greedy runs/crossplay/ppohist_s2__vs__ppohistgreedy_s1.json 2000
+20:00:16 started xp_ppohist_s2__ppohistgreedy_s3 41187 /opt/conda/bin/python scripts/crossplay.py runs/n2_ppohist_s2 default runs/n2_ppohist_s3 greedy runs/crossplay/ppohist_s2__vs__ppohistgreedy_s3.json 2000
+20:00:36 done xp_ppohist_s1__dmchist_s1
+20:00:36 done xp_ppohist_s1__dmchist_s2
+20:00:36 done xp_ppohist_s1__dmchist_s3
+20:00:36 done xp_ppohist_s1__ppohistgreedy_s1
+20:00:36 done xp_ppohist_s1__ppohistgreedy_s2
+20:00:36 done xp_ppohist_s1__ppohistgreedy_s3
+20:00:36 done xp_ppohist_s2__ppohistgreedy_s1
+20:00:36 done xp_ppohist_s2__ppohistgreedy_s3
+20:00:36 started xp_ppohist_s3__dmchist_s1 41700 /opt/conda/bin/python scripts/crossplay.py runs/n2_ppohist_s3 default runs/n2_dmchist_s1 default runs/crossplay/ppohist_s3__vs__dmchist_s1.json 2000
+20:00:36 started xp_ppohist_s3__dmchist_s2 41701 /opt/conda/bin/python scripts/crossplay.py runs/n2_ppohist_s3 default runs/n2_dmchist_s2 default runs/crossplay/ppohist_s3__vs__dmchist_s2.json 2000
+20:00:36 started xp_ppohist_s3__dmchist_s3 41702 /opt/conda/bin/python scripts/crossplay.py runs/n2_ppohist_s3 default runs/n2_dmchist_s3 default runs/crossplay/ppohist_s3__vs__dmchist_s3.json 2000
+20:00:36 started xp_ppohist_s3__ppohistgreedy_s1 41703 /opt/conda/bin/python scripts/crossplay.py runs/n2_ppohist_s3 default runs/n2_ppohist_s1 greedy runs/crossplay/ppohist_s3__vs__ppohistgreedy_s1.json 2000
+20:00:36 started xp_ppohist_s3__ppohistgreedy_s2 41704 /opt/conda/bin/python scripts/crossplay.py runs/n2_ppohist_s3 default runs/n2_ppohist_s2 greedy runs/crossplay/ppohist_s3__vs__ppohistgreedy_s2.json 2000
+20:00:36 started xp_ppohist_s3__ppohistgreedy_s3 41705 /opt/conda/bin/python scripts/crossplay.py runs/n2_ppohist_s3 default runs/n2_ppohist_s3 greedy runs/crossplay/ppohist_s3__vs__ppohistgreedy_s3.json 2000
+20:00:36 started xp_dmchist_s1__ppohistgreedy_s1 41706 /opt/conda/bin/python scripts/crossplay.py runs/n2_dmchist_s1 default runs/n2_ppohist_s1 greedy runs/crossplay/dmchist_s1__vs__ppohistgreedy_s1.json 2000
+20:00:36 started xp_dmchist_s1__ppohistgreedy_s3 41707 /opt/conda/bin/python scripts/crossplay.py runs/n2_dmchist_s1 default runs/n2_ppohist_s3 greedy runs/crossplay/dmchist_s1__vs__ppohistgreedy_s3.json 2000
+20:00:56 done xp_ppohist_s3__dmchist_s1
+20:00:56 done xp_ppohist_s3__dmchist_s2
+20:00:56 done xp_ppohist_s3__dmchist_s3
+20:00:56 done xp_ppohist_s3__ppohistgreedy_s1
+20:00:56 done xp_ppohist_s3__ppohistgreedy_s2
+20:00:56 done xp_ppohist_s3__ppohistgreedy_s3
+20:00:56 done xp_dmchist_s1__ppohistgreedy_s1
+20:00:56 done xp_dmchist_s1__ppohistgreedy_s3
+20:00:56 started xp_dmchist_s2__ppohistgreedy_s1 42204 /opt/conda/bin/python scripts/crossplay.py runs/n2_dmchist_s2 default runs/n2_ppohist_s1 greedy runs/crossplay/dmchist_s2__vs__ppohistgreedy_s1.json 2000
+20:00:56 started xp_dmchist_s2__ppohistgreedy_s3 42205 /opt/conda/bin/python scripts/crossplay.py runs/n2_dmchist_s2 default runs/n2_ppohist_s3 greedy runs/crossplay/dmchist_s2__vs__ppohistgreedy_s3.json 2000
+20:00:56 started xp_dmchist_s3__ppohistgreedy_s1 42206 /opt/conda/bin/python scripts/crossplay.py runs/n2_dmchist_s3 default runs/n2_ppohist_s1 greedy runs/crossplay/dmchist_s3__vs__ppohistgreedy_s1.json 2000
+20:00:56 started xp_dmchist_s3__ppohistgreedy_s3 42207 /opt/conda/bin/python scripts/crossplay.py runs/n2_dmchist_s3 default runs/n2_ppohist_s3 greedy runs/crossplay/dmchist_s3__vs__ppohistgreedy_s3.json 2000
+20:01:16 done xp_dmchist_s2__ppohistgreedy_s1
+20:01:16 done xp_dmchist_s2__ppohistgreedy_s3
+20:01:16 done xp_dmchist_s3__ppohistgreedy_s1
+20:01:16 done xp_dmchist_s3__ppohistgreedy_s3
+20:14:37 done br_dmchist_s1
+20:16:37 done br_dmchist_s2
+20:17:37 done br_dmchist_s3
+20:28:38 done br_ppohist_s2
+20:28:58 done br_ppohistgreedy_s3
+20:29:38 done br_ppohistgreedy_s2
+20:29:58 done br_ppohist_s3
+20:30:38 done br_ppohistgreedy_s1
+20:31:38 done br_ppohist_s1
+21:14:00 done br2m_simple_s2
+21:14:40 done br2m_simple_s3
+21:17:00 done br2m_simple_s1
+21:31:21 done br2m_ppogreedy_s1
+21:33:41 done br2m_ppogreedy_s2
+21:36:01 done br2m_bcppogreedy_s1
+21:36:41 done br2m_bcppogreedy_s2
+21:37:21 done br2m_bcppo_s1
+21:38:01 done br2m_ppo_s3
+21:40:01 done br2m_bcppo_s3
+21:40:21 done br2m_ppo_s1
+21:40:21 done br2m_ppo_s2
+21:40:21 done br2m_bcppo_s2
+21:40:21 done br2m_ppogreedy_s3
+21:41:41 done br2m_bcppogreedy_s3
+22:24:23 done br2m_ppohistgreedy_s3
+22:27:23 done br2m_ppohistgreedy_s1
+22:27:43 done br2m_ppohistgreedy_s2
+22:29:04 done br2m_ppohist_s2
+22:30:44 done br2m_ppohist_s3
+22:31:24 done br2m_ppohist_s1
+22:44:04 done br2m_nfsp_s3
+22:44:44 done br2m_dqn_s2
+22:45:04 done br2m_dqn_s3
+22:48:24 done br2m_nfsp_s2
+22:50:24 done br2m_nfsp_s1
+22:53:44 done br2m_dmc_s2
+22:53:44 done br2m_dmchist_s1
+22:54:04 done br2m_dmc_s1
+22:58:05 done n2_dmc4m_s2
+22:58:05 started br2m_dmc4m_s2 45036 /opt/conda/bin/python -m training.best_response --target runs/n2_dmc4m_s2 --target-mode default --seed 2 --budget 2000000 --out runs/br2m_dmc4m_s2
+22:58:05 started br_dmc4m_s2 45037 /opt/conda/bin/python -m training.best_response --target runs/n2_dmc4m_s2 --target-mode default --seed 2 --budget 400000 --out runs/br_dmc4m_s2
+22:58:05 started xp_ppo_s1__dmc4m_s2 45038 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s1 default runs/n2_dmc4m_s2 default runs/crossplay/ppo_s1__vs__dmc4m_s2.json 2000
+22:58:05 started xp_ppo_s2__dmc4m_s2 45039 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s2 default runs/n2_dmc4m_s2 default runs/crossplay/ppo_s2__vs__dmc4m_s2.json 2000
+22:58:05 started xp_ppo_s3__dmc4m_s2 45040 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s3 default runs/n2_dmc4m_s2 default runs/crossplay/ppo_s3__vs__dmc4m_s2.json 2000
+22:58:05 started xp_bcppo_s1__dmc4m_s2 45041 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s1 default runs/n2_dmc4m_s2 default runs/crossplay/bcppo_s1__vs__dmc4m_s2.json 2000
+22:58:05 started xp_bcppo_s2__dmc4m_s2 45042 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s2 default runs/n2_dmc4m_s2 default runs/crossplay/bcppo_s2__vs__dmc4m_s2.json 2000
+22:58:05 started xp_bcppo_s3__dmc4m_s2 45043 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s3 default runs/n2_dmc4m_s2 default runs/crossplay/bcppo_s3__vs__dmc4m_s2.json 2000
+22:58:05 started xp_dmc_s1__dmc4m_s2 45044 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s1 default runs/n2_dmc4m_s2 default runs/crossplay/dmc_s1__vs__dmc4m_s2.json 2000
+22:58:05 started xp_dmc_s2__dmc4m_s2 45045 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s2 default runs/n2_dmc4m_s2 default runs/crossplay/dmc_s2__vs__dmc4m_s2.json 2000
+22:58:05 started xp_dmc_s3__dmc4m_s2 45046 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s3 default runs/n2_dmc4m_s2 default runs/crossplay/dmc_s3__vs__dmc4m_s2.json 2000
+22:58:05 started xp_dqn_s1__dmc4m_s2 45047 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s1 default runs/n2_dmc4m_s2 default runs/crossplay/dqn_s1__vs__dmc4m_s2.json 2000
+22:58:05 started xp_dqn_s2__dmc4m_s2 45048 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s2 default runs/n2_dmc4m_s2 default runs/crossplay/dqn_s2__vs__dmc4m_s2.json 2000
+22:58:05 started xp_dqn_s3__dmc4m_s2 45049 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s3 default runs/n2_dmc4m_s2 default runs/crossplay/dqn_s3__vs__dmc4m_s2.json 2000
+22:58:05 started xp_nfsp_s1__dmc4m_s2 45050 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s1 default runs/n2_dmc4m_s2 default runs/crossplay/nfsp_s1__vs__dmc4m_s2.json 2000
+22:58:05 started xp_nfsp_s2__dmc4m_s2 45051 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s2 default runs/n2_dmc4m_s2 default runs/crossplay/nfsp_s2__vs__dmc4m_s2.json 2000
+22:58:05 started xp_nfsp_s3__dmc4m_s2 45052 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s3 default runs/n2_dmc4m_s2 default runs/crossplay/nfsp_s3__vs__dmc4m_s2.json 2000
+22:58:05 started xp_ppogreedy_s1__dmc4m_s2 45053 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s1 greedy runs/n2_dmc4m_s2 default runs/crossplay/ppogreedy_s1__vs__dmc4m_s2.json 2000
+22:58:05 started xp_ppogreedy_s2__dmc4m_s2 45054 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s2 greedy runs/n2_dmc4m_s2 default runs/crossplay/ppogreedy_s2__vs__dmc4m_s2.json 2000
+22:58:05 started xp_ppogreedy_s3__dmc4m_s2 45055 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s3 greedy runs/n2_dmc4m_s2 default runs/crossplay/ppogreedy_s3__vs__dmc4m_s2.json 2000
+22:58:05 started xp_bcppogreedy_s1__dmc4m_s2 45056 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s1 greedy runs/n2_dmc4m_s2 default runs/crossplay/bcppogreedy_s1__vs__dmc4m_s2.json 2000
+22:58:05 started xp_bcppogreedy_s2__dmc4m_s2 45057 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s2 greedy runs/n2_dmc4m_s2 default runs/crossplay/bcppogreedy_s2__vs__dmc4m_s2.json 2000
+22:58:05 started xp_bcppogreedy_s3__dmc4m_s2 45058 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s3 greedy runs/n2_dmc4m_s2 default runs/crossplay/bcppogreedy_s3__vs__dmc4m_s2.json 2000
+22:58:05 started xp_ppohist_s1__dmc4m_s2 45059 /opt/conda/bin/python scripts/crossplay.py runs/n2_ppohist_s1 default runs/n2_dmc4m_s2 default runs/crossplay/ppohist_s1__vs__dmc4m_s2.json 2000
+22:58:05 started xp_ppohist_s2__dmc4m_s2 45060 /opt/conda/bin/python scripts/crossplay.py runs/n2_ppohist_s2 default runs/n2_dmc4m_s2 default runs/crossplay/ppohist_s2__vs__dmc4m_s2.json 2000
+22:58:05 started xp_ppohist_s3__dmc4m_s2 45061 /opt/conda/bin/python scripts/crossplay.py runs/n2_ppohist_s3 default runs/n2_dmc4m_s2 default runs/crossplay/ppohist_s3__vs__dmc4m_s2.json 2000
+22:58:05 started xp_dmchist_s1__dmc4m_s2 45062 /opt/conda/bin/python scripts/crossplay.py runs/n2_dmchist_s1 default runs/n2_dmc4m_s2 default runs/crossplay/dmchist_s1__vs__dmc4m_s2.json 2000
+22:58:05 started xp_dmchist_s2__dmc4m_s2 45063 /opt/conda/bin/python scripts/crossplay.py runs/n2_dmchist_s2 default runs/n2_dmc4m_s2 default runs/crossplay/dmchist_s2__vs__dmc4m_s2.json 2000
+22:58:05 started xp_dmchist_s3__dmc4m_s2 45064 /opt/conda/bin/python scripts/crossplay.py runs/n2_dmchist_s3 default runs/n2_dmc4m_s2 default runs/crossplay/dmchist_s3__vs__dmc4m_s2.json 2000
+22:58:05 started xp_dmc4m_s2__ppohistgreedy_s1 45065 /opt/conda/bin/python scripts/crossplay.py runs/n2_dmc4m_s2 default runs/n2_ppohist_s1 greedy runs/crossplay/dmc4m_s2__vs__ppohistgreedy_s1.json 2000
+22:58:05 started xp_dmc4m_s2__ppohistgreedy_s2 45066 /opt/conda/bin/python scripts/crossplay.py runs/n2_dmc4m_s2 default runs/n2_ppohist_s2 greedy runs/crossplay/dmc4m_s2__vs__ppohistgreedy_s2.json 2000
+22:58:05 started xp_dmc4m_s2__ppohistgreedy_s3 45067 /opt/conda/bin/python scripts/crossplay.py runs/n2_dmc4m_s2 default runs/n2_ppohist_s3 greedy runs/crossplay/dmc4m_s2__vs__ppohistgreedy_s3.json 2000
+22:58:25 done xp_ppo_s1__dmc4m_s2
+22:58:25 done xp_ppo_s2__dmc4m_s2
+22:58:25 done xp_ppo_s3__dmc4m_s2
+22:58:25 done xp_bcppo_s1__dmc4m_s2
+22:58:25 done xp_bcppo_s2__dmc4m_s2
+22:58:25 done xp_bcppo_s3__dmc4m_s2
+22:58:25 done xp_dmc_s1__dmc4m_s2
+22:58:25 done xp_dmc_s2__dmc4m_s2
+22:58:25 done xp_dmc_s3__dmc4m_s2
+22:58:25 done xp_dqn_s1__dmc4m_s2
+22:58:25 done xp_dqn_s2__dmc4m_s2
+22:58:25 done xp_dqn_s3__dmc4m_s2
+22:58:25 done xp_nfsp_s1__dmc4m_s2
+22:58:25 done xp_nfsp_s2__dmc4m_s2
+22:58:25 done xp_nfsp_s3__dmc4m_s2
+22:58:25 done xp_ppogreedy_s1__dmc4m_s2
+22:58:25 done xp_ppogreedy_s2__dmc4m_s2
+22:58:25 done xp_ppogreedy_s3__dmc4m_s2
+22:58:25 done xp_bcppogreedy_s1__dmc4m_s2
+22:58:25 done xp_bcppogreedy_s2__dmc4m_s2
+22:58:25 done xp_bcppogreedy_s3__dmc4m_s2
+22:58:25 done xp_ppohist_s1__dmc4m_s2
+22:58:25 done xp_ppohist_s2__dmc4m_s2
+22:58:25 done xp_ppohist_s3__dmc4m_s2
+22:58:25 done xp_dmchist_s1__dmc4m_s2
+22:58:25 done xp_dmchist_s2__dmc4m_s2
+22:58:25 done xp_dmchist_s3__dmc4m_s2
+22:58:25 done xp_dmc4m_s2__ppohistgreedy_s1
+22:58:25 done xp_dmc4m_s2__ppohistgreedy_s2
+22:58:25 done xp_dmc4m_s2__ppohistgreedy_s3
+22:59:45 done n2_dmc4m_s3
+22:59:45 started br2m_dmc4m_s3 47056 /opt/conda/bin/python -m training.best_response --target runs/n2_dmc4m_s3 --target-mode default --seed 3 --budget 2000000 --out runs/br2m_dmc4m_s3
+22:59:45 started br_dmc4m_s3 47057 /opt/conda/bin/python -m training.best_response --target runs/n2_dmc4m_s3 --target-mode default --seed 3 --budget 400000 --out runs/br_dmc4m_s3
+22:59:45 started xp_ppo_s1__dmc4m_s3 47058 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s1 default runs/n2_dmc4m_s3 default runs/crossplay/ppo_s1__vs__dmc4m_s3.json 2000
+22:59:45 started xp_ppo_s2__dmc4m_s3 47059 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s2 default runs/n2_dmc4m_s3 default runs/crossplay/ppo_s2__vs__dmc4m_s3.json 2000
+22:59:45 started xp_ppo_s3__dmc4m_s3 47060 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s3 default runs/n2_dmc4m_s3 default runs/crossplay/ppo_s3__vs__dmc4m_s3.json 2000
+22:59:45 started xp_bcppo_s1__dmc4m_s3 47061 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s1 default runs/n2_dmc4m_s3 default runs/crossplay/bcppo_s1__vs__dmc4m_s3.json 2000
+22:59:45 started xp_bcppo_s2__dmc4m_s3 47062 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s2 default runs/n2_dmc4m_s3 default runs/crossplay/bcppo_s2__vs__dmc4m_s3.json 2000
+22:59:45 started xp_bcppo_s3__dmc4m_s3 47063 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s3 default runs/n2_dmc4m_s3 default runs/crossplay/bcppo_s3__vs__dmc4m_s3.json 2000
+22:59:45 started xp_dmc_s1__dmc4m_s3 47064 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s1 default runs/n2_dmc4m_s3 default runs/crossplay/dmc_s1__vs__dmc4m_s3.json 2000
+22:59:45 started xp_dmc_s2__dmc4m_s3 47065 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s2 default runs/n2_dmc4m_s3 default runs/crossplay/dmc_s2__vs__dmc4m_s3.json 2000
+22:59:45 started xp_dmc_s3__dmc4m_s3 47066 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s3 default runs/n2_dmc4m_s3 default runs/crossplay/dmc_s3__vs__dmc4m_s3.json 2000
+22:59:45 started xp_dqn_s1__dmc4m_s3 47067 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s1 default runs/n2_dmc4m_s3 default runs/crossplay/dqn_s1__vs__dmc4m_s3.json 2000
+22:59:45 started xp_dqn_s2__dmc4m_s3 47068 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s2 default runs/n2_dmc4m_s3 default runs/crossplay/dqn_s2__vs__dmc4m_s3.json 2000
+22:59:45 started xp_dqn_s3__dmc4m_s3 47069 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s3 default runs/n2_dmc4m_s3 default runs/crossplay/dqn_s3__vs__dmc4m_s3.json 2000
+22:59:45 started xp_nfsp_s1__dmc4m_s3 47070 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s1 default runs/n2_dmc4m_s3 default runs/crossplay/nfsp_s1__vs__dmc4m_s3.json 2000
+22:59:45 started xp_nfsp_s2__dmc4m_s3 47071 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s2 default runs/n2_dmc4m_s3 default runs/crossplay/nfsp_s2__vs__dmc4m_s3.json 2000
+22:59:45 started xp_nfsp_s3__dmc4m_s3 47072 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s3 default runs/n2_dmc4m_s3 default runs/crossplay/nfsp_s3__vs__dmc4m_s3.json 2000
+22:59:45 started xp_ppogreedy_s1__dmc4m_s3 47073 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s1 greedy runs/n2_dmc4m_s3 default runs/crossplay/ppogreedy_s1__vs__dmc4m_s3.json 2000
+22:59:45 started xp_ppogreedy_s2__dmc4m_s3 47074 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s2 greedy runs/n2_dmc4m_s3 default runs/crossplay/ppogreedy_s2__vs__dmc4m_s3.json 2000
+22:59:45 started xp_ppogreedy_s3__dmc4m_s3 47075 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s3 greedy runs/n2_dmc4m_s3 default runs/crossplay/ppogreedy_s3__vs__dmc4m_s3.json 2000
+22:59:45 started xp_bcppogreedy_s1__dmc4m_s3 47076 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s1 greedy runs/n2_dmc4m_s3 default runs/crossplay/bcppogreedy_s1__vs__dmc4m_s3.json 2000
+22:59:45 started xp_bcppogreedy_s2__dmc4m_s3 47077 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s2 greedy runs/n2_dmc4m_s3 default runs/crossplay/bcppogreedy_s2__vs__dmc4m_s3.json 2000
+22:59:45 started xp_bcppogreedy_s3__dmc4m_s3 47078 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s3 greedy runs/n2_dmc4m_s3 default runs/crossplay/bcppogreedy_s3__vs__dmc4m_s3.json 2000
+22:59:45 started xp_ppohist_s1__dmc4m_s3 47079 /opt/conda/bin/python scripts/crossplay.py runs/n2_ppohist_s1 default runs/n2_dmc4m_s3 default runs/crossplay/ppohist_s1__vs__dmc4m_s3.json 2000
+22:59:45 started xp_ppohist_s2__dmc4m_s3 47080 /opt/conda/bin/python scripts/crossplay.py runs/n2_ppohist_s2 default runs/n2_dmc4m_s3 default runs/crossplay/ppohist_s2__vs__dmc4m_s3.json 2000
+22:59:45 started xp_ppohist_s3__dmc4m_s3 47081 /opt/conda/bin/python scripts/crossplay.py runs/n2_ppohist_s3 default runs/n2_dmc4m_s3 default runs/crossplay/ppohist_s3__vs__dmc4m_s3.json 2000
+22:59:45 started xp_dmchist_s1__dmc4m_s3 47082 /opt/conda/bin/python scripts/crossplay.py runs/n2_dmchist_s1 default runs/n2_dmc4m_s3 default runs/crossplay/dmchist_s1__vs__dmc4m_s3.json 2000
+22:59:45 started xp_dmchist_s2__dmc4m_s3 47083 /opt/conda/bin/python scripts/crossplay.py runs/n2_dmchist_s2 default runs/n2_dmc4m_s3 default runs/crossplay/dmchist_s2__vs__dmc4m_s3.json 2000
+22:59:45 started xp_dmchist_s3__dmc4m_s3 47084 /opt/conda/bin/python scripts/crossplay.py runs/n2_dmchist_s3 default runs/n2_dmc4m_s3 default runs/crossplay/dmchist_s3__vs__dmc4m_s3.json 2000
+22:59:45 started xp_dmc4m_s3__ppohistgreedy_s1 47085 /opt/conda/bin/python scripts/crossplay.py runs/n2_dmc4m_s3 default runs/n2_ppohist_s1 greedy runs/crossplay/dmc4m_s3__vs__ppohistgreedy_s1.json 2000
+22:59:45 started xp_dmc4m_s3__ppohistgreedy_s2 47086 /opt/conda/bin/python scripts/crossplay.py runs/n2_dmc4m_s3 default runs/n2_ppohist_s2 greedy runs/crossplay/dmc4m_s3__vs__ppohistgreedy_s2.json 2000
+22:59:45 started xp_dmc4m_s3__ppohistgreedy_s3 47087 /opt/conda/bin/python scripts/crossplay.py runs/n2_dmc4m_s3 default runs/n2_ppohist_s3 greedy runs/crossplay/dmc4m_s3__vs__ppohistgreedy_s3.json 2000
+23:00:05 done xp_ppo_s1__dmc4m_s3
+23:00:05 done xp_ppo_s2__dmc4m_s3
+23:00:05 done xp_ppo_s3__dmc4m_s3
+23:00:05 done xp_bcppo_s1__dmc4m_s3
+23:00:05 done xp_bcppo_s2__dmc4m_s3
+23:00:05 done xp_bcppo_s3__dmc4m_s3
+23:00:05 done xp_dmc_s1__dmc4m_s3
+23:00:05 done xp_dmc_s2__dmc4m_s3
+23:00:05 done xp_dmc_s3__dmc4m_s3
+23:00:05 done xp_dqn_s1__dmc4m_s3
+23:00:05 done xp_dqn_s2__dmc4m_s3
+23:00:05 done xp_dqn_s3__dmc4m_s3
+23:00:05 done xp_nfsp_s1__dmc4m_s3
+23:00:05 done xp_nfsp_s2__dmc4m_s3
+23:00:05 done xp_nfsp_s3__dmc4m_s3
+23:00:05 done xp_ppogreedy_s1__dmc4m_s3
+23:00:05 done xp_ppogreedy_s2__dmc4m_s3
+23:00:05 done xp_ppogreedy_s3__dmc4m_s3
+23:00:05 done xp_bcppogreedy_s1__dmc4m_s3
+23:00:05 done xp_bcppogreedy_s2__dmc4m_s3
+23:00:05 done xp_bcppogreedy_s3__dmc4m_s3
+23:00:05 done xp_ppohist_s1__dmc4m_s3
+23:00:05 done xp_ppohist_s2__dmc4m_s3
+23:00:05 done xp_ppohist_s3__dmc4m_s3
+23:00:05 done xp_dmchist_s1__dmc4m_s3
+23:00:05 done xp_dmchist_s2__dmc4m_s3
+23:00:05 done xp_dmchist_s3__dmc4m_s3
+23:00:05 done xp_dmc4m_s3__ppohistgreedy_s1
+23:00:05 done xp_dmc4m_s3__ppohistgreedy_s2
+23:00:05 done xp_dmc4m_s3__ppohistgreedy_s3
+23:00:25 done n2_dmc4m_s1
+23:00:25 started br2m_dmc4m_s1 49076 /opt/conda/bin/python -m training.best_response --target runs/n2_dmc4m_s1 --target-mode default --seed 1 --budget 2000000 --out runs/br2m_dmc4m_s1
+23:00:25 started br_dmc4m_s1 49077 /opt/conda/bin/python -m training.best_response --target runs/n2_dmc4m_s1 --target-mode default --seed 1 --budget 400000 --out runs/br_dmc4m_s1
+23:00:25 started xp_ppo_s1__dmc4m_s1 49078 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s1 default runs/n2_dmc4m_s1 default runs/crossplay/ppo_s1__vs__dmc4m_s1.json 2000
+23:00:25 started xp_ppo_s2__dmc4m_s1 49079 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s2 default runs/n2_dmc4m_s1 default runs/crossplay/ppo_s2__vs__dmc4m_s1.json 2000
+23:00:25 started xp_ppo_s3__dmc4m_s1 49080 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s3 default runs/n2_dmc4m_s1 default runs/crossplay/ppo_s3__vs__dmc4m_s1.json 2000
+23:00:25 started xp_bcppo_s1__dmc4m_s1 49081 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s1 default runs/n2_dmc4m_s1 default runs/crossplay/bcppo_s1__vs__dmc4m_s1.json 2000
+23:00:25 started xp_bcppo_s2__dmc4m_s1 49082 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s2 default runs/n2_dmc4m_s1 default runs/crossplay/bcppo_s2__vs__dmc4m_s1.json 2000
+23:00:25 started xp_bcppo_s3__dmc4m_s1 49083 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s3 default runs/n2_dmc4m_s1 default runs/crossplay/bcppo_s3__vs__dmc4m_s1.json 2000
+23:00:25 started xp_dmc_s1__dmc4m_s1 49084 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s1 default runs/n2_dmc4m_s1 default runs/crossplay/dmc_s1__vs__dmc4m_s1.json 2000
+23:00:25 started xp_dmc_s2__dmc4m_s1 49085 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s2 default runs/n2_dmc4m_s1 default runs/crossplay/dmc_s2__vs__dmc4m_s1.json 2000
+23:00:25 started xp_dmc_s3__dmc4m_s1 49086 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s3 default runs/n2_dmc4m_s1 default runs/crossplay/dmc_s3__vs__dmc4m_s1.json 2000
+23:00:25 started xp_dqn_s1__dmc4m_s1 49087 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s1 default runs/n2_dmc4m_s1 default runs/crossplay/dqn_s1__vs__dmc4m_s1.json 2000
+23:00:25 started xp_dqn_s2__dmc4m_s1 49088 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s2 default runs/n2_dmc4m_s1 default runs/crossplay/dqn_s2__vs__dmc4m_s1.json 2000
+23:00:25 started xp_dqn_s3__dmc4m_s1 49089 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s3 default runs/n2_dmc4m_s1 default runs/crossplay/dqn_s3__vs__dmc4m_s1.json 2000
+23:00:25 started xp_nfsp_s1__dmc4m_s1 49090 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s1 default runs/n2_dmc4m_s1 default runs/crossplay/nfsp_s1__vs__dmc4m_s1.json 2000
+23:00:25 started xp_nfsp_s2__dmc4m_s1 49091 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s2 default runs/n2_dmc4m_s1 default runs/crossplay/nfsp_s2__vs__dmc4m_s1.json 2000
+23:00:25 started xp_nfsp_s3__dmc4m_s1 49092 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s3 default runs/n2_dmc4m_s1 default runs/crossplay/nfsp_s3__vs__dmc4m_s1.json 2000
+23:00:25 started xp_ppogreedy_s1__dmc4m_s1 49093 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s1 greedy runs/n2_dmc4m_s1 default runs/crossplay/ppogreedy_s1__vs__dmc4m_s1.json 2000
+23:00:25 started xp_ppogreedy_s2__dmc4m_s1 49094 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s2 greedy runs/n2_dmc4m_s1 default runs/crossplay/ppogreedy_s2__vs__dmc4m_s1.json 2000
+23:00:25 started xp_ppogreedy_s3__dmc4m_s1 49095 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s3 greedy runs/n2_dmc4m_s1 default runs/crossplay/ppogreedy_s3__vs__dmc4m_s1.json 2000
+23:00:25 started xp_bcppogreedy_s1__dmc4m_s1 49096 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s1 greedy runs/n2_dmc4m_s1 default runs/crossplay/bcppogreedy_s1__vs__dmc4m_s1.json 2000
+23:00:25 started xp_bcppogreedy_s2__dmc4m_s1 49097 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s2 greedy runs/n2_dmc4m_s1 default runs/crossplay/bcppogreedy_s2__vs__dmc4m_s1.json 2000
+23:00:25 started xp_bcppogreedy_s3__dmc4m_s1 49098 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s3 greedy runs/n2_dmc4m_s1 default runs/crossplay/bcppogreedy_s3__vs__dmc4m_s1.json 2000
+23:00:25 started xp_ppohist_s1__dmc4m_s1 49099 /opt/conda/bin/python scripts/crossplay.py runs/n2_ppohist_s1 default runs/n2_dmc4m_s1 default runs/crossplay/ppohist_s1__vs__dmc4m_s1.json 2000
+23:00:25 started xp_ppohist_s2__dmc4m_s1 49100 /opt/conda/bin/python scripts/crossplay.py runs/n2_ppohist_s2 default runs/n2_dmc4m_s1 default runs/crossplay/ppohist_s2__vs__dmc4m_s1.json 2000
+23:00:25 started xp_ppohist_s3__dmc4m_s1 49101 /opt/conda/bin/python scripts/crossplay.py runs/n2_ppohist_s3 default runs/n2_dmc4m_s1 default runs/crossplay/ppohist_s3__vs__dmc4m_s1.json 2000
+23:00:25 started xp_dmchist_s1__dmc4m_s1 49102 /opt/conda/bin/python scripts/crossplay.py runs/n2_dmchist_s1 default runs/n2_dmc4m_s1 default runs/crossplay/dmchist_s1__vs__dmc4m_s1.json 2000
+23:00:25 started xp_dmchist_s2__dmc4m_s1 49103 /opt/conda/bin/python scripts/crossplay.py runs/n2_dmchist_s2 default runs/n2_dmc4m_s1 default runs/crossplay/dmchist_s2__vs__dmc4m_s1.json 2000
+23:00:25 started xp_dmchist_s3__dmc4m_s1 49104 /opt/conda/bin/python scripts/crossplay.py runs/n2_dmchist_s3 default runs/n2_dmc4m_s1 default runs/crossplay/dmchist_s3__vs__dmc4m_s1.json 2000
+23:00:25 started xp_dmc4m_s1__ppohistgreedy_s1 49105 /opt/conda/bin/python scripts/crossplay.py runs/n2_dmc4m_s1 default runs/n2_ppohist_s1 greedy runs/crossplay/dmc4m_s1__vs__ppohistgreedy_s1.json 2000
+23:00:25 started xp_dmc4m_s1__ppohistgreedy_s2 49106 /opt/conda/bin/python scripts/crossplay.py runs/n2_dmc4m_s1 default runs/n2_ppohist_s2 greedy runs/crossplay/dmc4m_s1__vs__ppohistgreedy_s2.json 2000
+23:00:25 started xp_dmc4m_s1__ppohistgreedy_s3 49107 /opt/conda/bin/python scripts/crossplay.py runs/n2_dmc4m_s1 default runs/n2_ppohist_s3 greedy runs/crossplay/dmc4m_s1__vs__ppohistgreedy_s3.json 2000
+23:00:45 done xp_ppo_s1__dmc4m_s1
+23:00:45 done xp_ppo_s2__dmc4m_s1
+23:00:45 done xp_ppo_s3__dmc4m_s1
+23:00:45 done xp_bcppo_s1__dmc4m_s1
+23:00:45 done xp_bcppo_s2__dmc4m_s1
+23:00:45 done xp_bcppo_s3__dmc4m_s1
+23:00:45 done xp_dmc_s1__dmc4m_s1
+23:00:45 done xp_dmc_s2__dmc4m_s1
+23:00:45 done xp_dmc_s3__dmc4m_s1
+23:00:45 done xp_dqn_s1__dmc4m_s1
+23:00:45 done xp_dqn_s2__dmc4m_s1
+23:00:45 done xp_dqn_s3__dmc4m_s1
+23:00:45 done xp_nfsp_s1__dmc4m_s1
+23:00:45 done xp_nfsp_s2__dmc4m_s1
+23:00:45 done xp_nfsp_s3__dmc4m_s1
+23:00:45 done xp_ppogreedy_s1__dmc4m_s1
+23:00:45 done xp_ppogreedy_s2__dmc4m_s1
+23:00:45 done xp_ppogreedy_s3__dmc4m_s1
+23:00:45 done xp_bcppogreedy_s1__dmc4m_s1
+23:00:45 done xp_bcppogreedy_s2__dmc4m_s1
+23:00:45 done xp_bcppogreedy_s3__dmc4m_s1
+23:00:45 done xp_ppohist_s1__dmc4m_s1
+23:00:45 done xp_ppohist_s2__dmc4m_s1
+23:00:45 done xp_ppohist_s3__dmc4m_s1
+23:00:45 done xp_dmchist_s1__dmc4m_s1
+23:00:45 done xp_dmchist_s2__dmc4m_s1
+23:00:45 done xp_dmchist_s3__dmc4m_s1
+23:00:45 done xp_dmc4m_s1__ppohistgreedy_s1
+23:00:45 done xp_dmc4m_s1__ppohistgreedy_s2
+23:00:45 done xp_dmc4m_s1__ppohistgreedy_s3
+23:05:05 done br2m_dmc_s3
+23:26:06 done br_dmc4m_s3
+23:29:26 done br_dmc4m_s1
+23:30:06 done br_dmc4m_s2
+23:30:46 done br2m_dmchist_s2
+23:41:26 done br2m_dqn_s1
+23:58:27 done br2m_dmchist_s3
+02:12:32 done br2m_dmc4m_s3
+02:35:13 done br2m_dmc4m_s2
+02:36:13 done br2m_dmc4m_s1
+03:47:55 done n2_nfsp2m_s1
+03:47:55 done n2_nfsp2m_s2
+03:47:55 done n2_nfsp2m_s3
+03:47:55 started nfspcomp_nfsp2m_s1 51172 /opt/conda/bin/python scripts/nfsp_diagnostic.py runs/n2_nfsp2m_s1/last.pt runs/nfsp_components/nfsp2m_s1.json 2000 0
+03:47:55 started nfspcomp_nfsp2m_s2 51173 /opt/conda/bin/python scripts/nfsp_diagnostic.py runs/n2_nfsp2m_s2/last.pt runs/nfsp_components/nfsp2m_s2.json 2000 0
+03:47:55 started nfspcomp_nfsp2m_s3 51174 /opt/conda/bin/python scripts/nfsp_diagnostic.py runs/n2_nfsp2m_s3/last.pt runs/nfsp_components/nfsp2m_s3.json 2000 0
+03:47:55 started br_nfsp2m_s1 51175 /opt/conda/bin/python -m training.best_response --target runs/n2_nfsp2m_s1 --target-mode default --seed 1 --budget 400000 --out runs/br_nfsp2m_s1
+03:47:55 started br_nfsp2m_s2 51176 /opt/conda/bin/python -m training.best_response --target runs/n2_nfsp2m_s2 --target-mode default --seed 2 --budget 400000 --out runs/br_nfsp2m_s2
+03:47:55 started br_nfsp2m_s3 51177 /opt/conda/bin/python -m training.best_response --target runs/n2_nfsp2m_s3 --target-mode default --seed 3 --budget 400000 --out runs/br_nfsp2m_s3
+03:47:55 started xp_ppo_s1__nfsp2m_s1 51178 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s1 default runs/n2_nfsp2m_s1 default runs/crossplay/ppo_s1__vs__nfsp2m_s1.json 2000
+03:47:55 started xp_ppo_s1__nfsp2m_s2 51179 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s1 default runs/n2_nfsp2m_s2 default runs/crossplay/ppo_s1__vs__nfsp2m_s2.json 2000
+03:47:55 started xp_ppo_s1__nfsp2m_s3 51180 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s1 default runs/n2_nfsp2m_s3 default runs/crossplay/ppo_s1__vs__nfsp2m_s3.json 2000
+03:47:55 started xp_ppo_s2__nfsp2m_s1 51181 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s2 default runs/n2_nfsp2m_s1 default runs/crossplay/ppo_s2__vs__nfsp2m_s1.json 2000
+03:47:55 started xp_ppo_s2__nfsp2m_s2 51182 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s2 default runs/n2_nfsp2m_s2 default runs/crossplay/ppo_s2__vs__nfsp2m_s2.json 2000
+03:47:55 started xp_ppo_s2__nfsp2m_s3 51183 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s2 default runs/n2_nfsp2m_s3 default runs/crossplay/ppo_s2__vs__nfsp2m_s3.json 2000
+03:47:55 started xp_ppo_s3__nfsp2m_s1 51184 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s3 default runs/n2_nfsp2m_s1 default runs/crossplay/ppo_s3__vs__nfsp2m_s1.json 2000
+03:47:55 started xp_ppo_s3__nfsp2m_s2 51185 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s3 default runs/n2_nfsp2m_s2 default runs/crossplay/ppo_s3__vs__nfsp2m_s2.json 2000
+03:47:55 started xp_ppo_s3__nfsp2m_s3 51186 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s3 default runs/n2_nfsp2m_s3 default runs/crossplay/ppo_s3__vs__nfsp2m_s3.json 2000
+03:47:55 started xp_bcppo_s1__nfsp2m_s1 51187 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s1 default runs/n2_nfsp2m_s1 default runs/crossplay/bcppo_s1__vs__nfsp2m_s1.json 2000
+03:47:55 started xp_bcppo_s1__nfsp2m_s2 51188 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s1 default runs/n2_nfsp2m_s2 default runs/crossplay/bcppo_s1__vs__nfsp2m_s2.json 2000
+03:47:55 started xp_bcppo_s1__nfsp2m_s3 51189 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s1 default runs/n2_nfsp2m_s3 default runs/crossplay/bcppo_s1__vs__nfsp2m_s3.json 2000
+03:47:55 started xp_bcppo_s2__nfsp2m_s1 51190 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s2 default runs/n2_nfsp2m_s1 default runs/crossplay/bcppo_s2__vs__nfsp2m_s1.json 2000
+03:47:55 started xp_bcppo_s2__nfsp2m_s2 51191 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s2 default runs/n2_nfsp2m_s2 default runs/crossplay/bcppo_s2__vs__nfsp2m_s2.json 2000
+03:47:55 started xp_bcppo_s2__nfsp2m_s3 51192 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s2 default runs/n2_nfsp2m_s3 default runs/crossplay/bcppo_s2__vs__nfsp2m_s3.json 2000
+03:47:55 started xp_bcppo_s3__nfsp2m_s1 51193 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s3 default runs/n2_nfsp2m_s1 default runs/crossplay/bcppo_s3__vs__nfsp2m_s1.json 2000
+03:47:55 started xp_bcppo_s3__nfsp2m_s2 51194 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s3 default runs/n2_nfsp2m_s2 default runs/crossplay/bcppo_s3__vs__nfsp2m_s2.json 2000
+03:47:55 started xp_bcppo_s3__nfsp2m_s3 51195 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s3 default runs/n2_nfsp2m_s3 default runs/crossplay/bcppo_s3__vs__nfsp2m_s3.json 2000
+03:47:55 started xp_dmc_s1__nfsp2m_s1 51196 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s1 default runs/n2_nfsp2m_s1 default runs/crossplay/dmc_s1__vs__nfsp2m_s1.json 2000
+03:47:55 started xp_dmc_s1__nfsp2m_s2 51197 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s1 default runs/n2_nfsp2m_s2 default runs/crossplay/dmc_s1__vs__nfsp2m_s2.json 2000
+03:47:55 started xp_dmc_s1__nfsp2m_s3 51198 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s1 default runs/n2_nfsp2m_s3 default runs/crossplay/dmc_s1__vs__nfsp2m_s3.json 2000
+03:47:55 started xp_dmc_s2__nfsp2m_s1 51199 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s2 default runs/n2_nfsp2m_s1 default runs/crossplay/dmc_s2__vs__nfsp2m_s1.json 2000
+03:47:55 started xp_dmc_s2__nfsp2m_s2 51200 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s2 default runs/n2_nfsp2m_s2 default runs/crossplay/dmc_s2__vs__nfsp2m_s2.json 2000
+03:47:55 started xp_dmc_s2__nfsp2m_s3 51201 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s2 default runs/n2_nfsp2m_s3 default runs/crossplay/dmc_s2__vs__nfsp2m_s3.json 2000
+03:47:55 started xp_dmc_s3__nfsp2m_s1 51202 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s3 default runs/n2_nfsp2m_s1 default runs/crossplay/dmc_s3__vs__nfsp2m_s1.json 2000
+03:47:55 started xp_dmc_s3__nfsp2m_s2 51203 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s3 default runs/n2_nfsp2m_s2 default runs/crossplay/dmc_s3__vs__nfsp2m_s2.json 2000
+03:47:55 started xp_dmc_s3__nfsp2m_s3 51204 /opt/conda/bin/python scripts/crossplay.py runs/main_dmc_s3 default runs/n2_nfsp2m_s3 default runs/crossplay/dmc_s3__vs__nfsp2m_s3.json 2000
+03:47:55 started xp_dqn_s1__nfsp2m_s1 51205 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s1 default runs/n2_nfsp2m_s1 default runs/crossplay/dqn_s1__vs__nfsp2m_s1.json 2000
+03:47:55 started xp_dqn_s1__nfsp2m_s2 51206 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s1 default runs/n2_nfsp2m_s2 default runs/crossplay/dqn_s1__vs__nfsp2m_s2.json 2000
+03:47:55 started xp_dqn_s1__nfsp2m_s3 51207 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s1 default runs/n2_nfsp2m_s3 default runs/crossplay/dqn_s1__vs__nfsp2m_s3.json 2000
+03:47:55 started xp_dqn_s2__nfsp2m_s1 51208 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s2 default runs/n2_nfsp2m_s1 default runs/crossplay/dqn_s2__vs__nfsp2m_s1.json 2000
+03:47:55 started xp_dqn_s2__nfsp2m_s2 51209 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s2 default runs/n2_nfsp2m_s2 default runs/crossplay/dqn_s2__vs__nfsp2m_s2.json 2000
+03:47:55 started xp_dqn_s2__nfsp2m_s3 51210 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s2 default runs/n2_nfsp2m_s3 default runs/crossplay/dqn_s2__vs__nfsp2m_s3.json 2000
+03:47:55 started xp_dqn_s3__nfsp2m_s1 51211 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s3 default runs/n2_nfsp2m_s1 default runs/crossplay/dqn_s3__vs__nfsp2m_s1.json 2000
+03:47:55 started xp_dqn_s3__nfsp2m_s2 51212 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s3 default runs/n2_nfsp2m_s2 default runs/crossplay/dqn_s3__vs__nfsp2m_s2.json 2000
+03:47:55 started xp_dqn_s3__nfsp2m_s3 51213 /opt/conda/bin/python scripts/crossplay.py runs/main_dqn_s3 default runs/n2_nfsp2m_s3 default runs/crossplay/dqn_s3__vs__nfsp2m_s3.json 2000
+03:47:55 started xp_nfsp_s1__nfsp2m_s1 51214 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s1 default runs/n2_nfsp2m_s1 default runs/crossplay/nfsp_s1__vs__nfsp2m_s1.json 2000
+03:47:55 started xp_nfsp_s1__nfsp2m_s2 51215 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s1 default runs/n2_nfsp2m_s2 default runs/crossplay/nfsp_s1__vs__nfsp2m_s2.json 2000
+03:47:55 started xp_nfsp_s1__nfsp2m_s3 51216 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s1 default runs/n2_nfsp2m_s3 default runs/crossplay/nfsp_s1__vs__nfsp2m_s3.json 2000
+03:47:55 started xp_nfsp_s2__nfsp2m_s1 51217 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s2 default runs/n2_nfsp2m_s1 default runs/crossplay/nfsp_s2__vs__nfsp2m_s1.json 2000
+03:47:55 started xp_nfsp_s2__nfsp2m_s2 51218 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s2 default runs/n2_nfsp2m_s2 default runs/crossplay/nfsp_s2__vs__nfsp2m_s2.json 2000
+03:47:55 started xp_nfsp_s2__nfsp2m_s3 51219 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s2 default runs/n2_nfsp2m_s3 default runs/crossplay/nfsp_s2__vs__nfsp2m_s3.json 2000
+03:47:55 started xp_nfsp_s3__nfsp2m_s1 51220 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s3 default runs/n2_nfsp2m_s1 default runs/crossplay/nfsp_s3__vs__nfsp2m_s1.json 2000
+03:47:55 started xp_nfsp_s3__nfsp2m_s2 51221 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s3 default runs/n2_nfsp2m_s2 default runs/crossplay/nfsp_s3__vs__nfsp2m_s2.json 2000
+03:47:55 started xp_nfsp_s3__nfsp2m_s3 51222 /opt/conda/bin/python scripts/crossplay.py runs/main_nfsp_s3 default runs/n2_nfsp2m_s3 default runs/crossplay/nfsp_s3__vs__nfsp2m_s3.json 2000
+03:47:55 started xp_ppogreedy_s1__nfsp2m_s1 51223 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s1 greedy runs/n2_nfsp2m_s1 default runs/crossplay/ppogreedy_s1__vs__nfsp2m_s1.json 2000
+03:47:55 started xp_ppogreedy_s1__nfsp2m_s2 51224 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s1 greedy runs/n2_nfsp2m_s2 default runs/crossplay/ppogreedy_s1__vs__nfsp2m_s2.json 2000
+03:47:55 started xp_ppogreedy_s1__nfsp2m_s3 51225 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s1 greedy runs/n2_nfsp2m_s3 default runs/crossplay/ppogreedy_s1__vs__nfsp2m_s3.json 2000
+03:47:55 started xp_ppogreedy_s2__nfsp2m_s1 51226 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s2 greedy runs/n2_nfsp2m_s1 default runs/crossplay/ppogreedy_s2__vs__nfsp2m_s1.json 2000
+03:47:55 started xp_ppogreedy_s2__nfsp2m_s2 51227 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s2 greedy runs/n2_nfsp2m_s2 default runs/crossplay/ppogreedy_s2__vs__nfsp2m_s2.json 2000
+03:48:15 done nfspcomp_nfsp2m_s1
+03:48:15 done nfspcomp_nfsp2m_s2
+03:48:15 done nfspcomp_nfsp2m_s3
+03:48:15 done xp_ppo_s1__nfsp2m_s1
+03:48:15 done xp_ppo_s1__nfsp2m_s2
+03:48:15 done xp_ppo_s1__nfsp2m_s3
+03:48:15 done xp_ppo_s2__nfsp2m_s1
+03:48:15 done xp_ppo_s2__nfsp2m_s2
+03:48:15 done xp_ppo_s2__nfsp2m_s3
+03:48:15 done xp_ppo_s3__nfsp2m_s1
+03:48:15 done xp_ppo_s3__nfsp2m_s2
+03:48:15 done xp_ppo_s3__nfsp2m_s3
+03:48:15 done xp_bcppo_s1__nfsp2m_s1
+03:48:15 done xp_bcppo_s1__nfsp2m_s2
+03:48:15 done xp_bcppo_s1__nfsp2m_s3
+03:48:15 done xp_bcppo_s2__nfsp2m_s1
+03:48:15 done xp_bcppo_s2__nfsp2m_s2
+03:48:15 done xp_bcppo_s2__nfsp2m_s3
+03:48:15 done xp_bcppo_s3__nfsp2m_s1
+03:48:15 done xp_bcppo_s3__nfsp2m_s2
+03:48:15 done xp_bcppo_s3__nfsp2m_s3
+03:48:15 done xp_dmc_s1__nfsp2m_s1
+03:48:15 done xp_dmc_s1__nfsp2m_s2
+03:48:15 done xp_dmc_s1__nfsp2m_s3
+03:48:15 done xp_dmc_s2__nfsp2m_s1
+03:48:15 done xp_dmc_s2__nfsp2m_s2
+03:48:15 done xp_dmc_s2__nfsp2m_s3
+03:48:15 done xp_dmc_s3__nfsp2m_s1
+03:48:15 done xp_dmc_s3__nfsp2m_s2
+03:48:15 done xp_dmc_s3__nfsp2m_s3
+03:48:15 done xp_dqn_s1__nfsp2m_s1
+03:48:15 done xp_dqn_s1__nfsp2m_s2
+03:48:15 done xp_dqn_s1__nfsp2m_s3
+03:48:15 done xp_dqn_s2__nfsp2m_s1
+03:48:15 done xp_dqn_s2__nfsp2m_s2
+03:48:15 done xp_dqn_s2__nfsp2m_s3
+03:48:15 done xp_dqn_s3__nfsp2m_s1
+03:48:15 done xp_dqn_s3__nfsp2m_s2
+03:48:15 done xp_dqn_s3__nfsp2m_s3
+03:48:15 done xp_nfsp_s1__nfsp2m_s1
+03:48:15 done xp_nfsp_s1__nfsp2m_s2
+03:48:15 done xp_nfsp_s1__nfsp2m_s3
+03:48:15 done xp_nfsp_s2__nfsp2m_s1
+03:48:15 done xp_nfsp_s2__nfsp2m_s2
+03:48:15 done xp_nfsp_s2__nfsp2m_s3
+03:48:15 done xp_nfsp_s3__nfsp2m_s1
+03:48:15 done xp_nfsp_s3__nfsp2m_s2
+03:48:15 done xp_nfsp_s3__nfsp2m_s3
+03:48:15 done xp_ppogreedy_s1__nfsp2m_s1
+03:48:15 done xp_ppogreedy_s1__nfsp2m_s2
+03:48:15 done xp_ppogreedy_s1__nfsp2m_s3
+03:48:15 done xp_ppogreedy_s2__nfsp2m_s1
+03:48:15 done xp_ppogreedy_s2__nfsp2m_s2
+03:48:15 started xp_ppogreedy_s2__nfsp2m_s3 54706 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s2 greedy runs/n2_nfsp2m_s3 default runs/crossplay/ppogreedy_s2__vs__nfsp2m_s3.json 2000
+03:48:15 started xp_ppogreedy_s3__nfsp2m_s1 54707 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s3 greedy runs/n2_nfsp2m_s1 default runs/crossplay/ppogreedy_s3__vs__nfsp2m_s1.json 2000
+03:48:15 started xp_ppogreedy_s3__nfsp2m_s2 54708 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s3 greedy runs/n2_nfsp2m_s2 default runs/crossplay/ppogreedy_s3__vs__nfsp2m_s2.json 2000
+03:48:15 started xp_ppogreedy_s3__nfsp2m_s3 54709 /opt/conda/bin/python scripts/crossplay.py runs/main_ppo_s3 greedy runs/n2_nfsp2m_s3 default runs/crossplay/ppogreedy_s3__vs__nfsp2m_s3.json 2000
+03:48:15 started xp_bcppogreedy_s1__nfsp2m_s1 54710 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s1 greedy runs/n2_nfsp2m_s1 default runs/crossplay/bcppogreedy_s1__vs__nfsp2m_s1.json 2000
+03:48:15 started xp_bcppogreedy_s1__nfsp2m_s2 54711 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s1 greedy runs/n2_nfsp2m_s2 default runs/crossplay/bcppogreedy_s1__vs__nfsp2m_s2.json 2000
+03:48:15 started xp_bcppogreedy_s1__nfsp2m_s3 54712 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s1 greedy runs/n2_nfsp2m_s3 default runs/crossplay/bcppogreedy_s1__vs__nfsp2m_s3.json 2000
+03:48:15 started xp_bcppogreedy_s2__nfsp2m_s1 54713 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s2 greedy runs/n2_nfsp2m_s1 default runs/crossplay/bcppogreedy_s2__vs__nfsp2m_s1.json 2000
+03:48:15 started xp_bcppogreedy_s2__nfsp2m_s2 54714 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s2 greedy runs/n2_nfsp2m_s2 default runs/crossplay/bcppogreedy_s2__vs__nfsp2m_s2.json 2000
+03:48:15 started xp_bcppogreedy_s2__nfsp2m_s3 54715 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s2 greedy runs/n2_nfsp2m_s3 default runs/crossplay/bcppogreedy_s2__vs__nfsp2m_s3.json 2000
+03:48:15 started xp_bcppogreedy_s3__nfsp2m_s1 54716 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s3 greedy runs/n2_nfsp2m_s1 default runs/crossplay/bcppogreedy_s3__vs__nfsp2m_s1.json 2000
+03:48:15 started xp_bcppogreedy_s3__nfsp2m_s2 54717 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s3 greedy runs/n2_nfsp2m_s2 default runs/crossplay/bcppogreedy_s3__vs__nfsp2m_s2.json 2000
+03:48:15 started xp_bcppogreedy_s3__nfsp2m_s3 54718 /opt/conda/bin/python scripts/crossplay.py runs/main_bcppo_s3 greedy runs/n2_nfsp2m_s3 default runs/crossplay/bcppogreedy_s3__vs__nfsp2m_s3.json 2000
+03:48:15 started xp_ppohist_s1__nfsp2m_s1 54719 /opt/conda/bin/python scripts/crossplay.py runs/n2_ppohist_s1 default runs/n2_nfsp2m_s1 default runs/crossplay/ppohist_s1__vs__nfsp2m_s1.json 2000
+03:48:15 started xp_ppohist_s1__nfsp2m_s2 54720 /opt/conda/bin/python scripts/crossplay.py runs/n2_ppohist_s1 default runs/n2_nfsp2m_s2 default runs/crossplay/ppohist_s1__vs__nfsp2m_s2.json 2000
+03:48:15 started xp_ppohist_s1__nfsp2m_s3 54721 /opt/conda/bin/python scripts/crossplay.py runs/n2_ppohist_s1 default runs/n2_nfsp2m_s3 default runs/crossplay/ppohist_s1__vs__nfsp2m_s3.json 2000
+03:48:15 started xp_ppohist_s2__nfsp2m_s1 54722 /opt/conda/bin/python scripts/crossplay.py runs/n2_ppohist_s2 default runs/n2_nfsp2m_s1 default runs/crossplay/ppohist_s2__vs__nfsp2m_s1.json 2000
+03:48:15 started xp_ppohist_s2__nfsp2m_s2 54723 /opt/conda/bin/python scripts/crossplay.py runs/n2_ppohist_s2 default runs/n2_nfsp2m_s2 default runs/crossplay/ppohist_s2__vs__nfsp2m_s2.json 2000
+03:48:15 started xp_ppohist_s2__nfsp2m_s3 54724 /opt/conda/bin/python scripts/crossplay.py runs/n2_ppohist_s2 default runs/n2_nfsp2m_s3 default runs/crossplay/ppohist_s2__vs__nfsp2m_s3.json 2000
+03:48:15 started xp_ppohist_s3__nfsp2m_s1 54725 /opt/conda/bin/python scripts/crossplay.py runs/n2_ppohist_s3 default runs/n2_nfsp2m_s1 default runs/crossplay/ppohist_s3__vs__nfsp2m_s1.json 2000
+03:48:15 started xp_ppohist_s3__nfsp2m_s2 54726 /opt/conda/bin/python scripts/crossplay.py runs/n2_ppohist_s3 default runs/n2_nfsp2m_s2 default runs/crossplay/ppohist_s3__vs__nfsp2m_s2.json 2000
+03:48:15 started xp_ppohist_s3__nfsp2m_s3 54727 /opt/conda/bin/python scripts/crossplay.py runs/n2_ppohist_s3 default runs/n2_nfsp2m_s3 default runs/crossplay/ppohist_s3__vs__nfsp2m_s3.json 2000
+03:48:15 started xp_dmchist_s1__nfsp2m_s1 54728 /opt/conda/bin/python scripts/crossplay.py runs/n2_dmchist_s1 default runs/n2_nfsp2m_s1 default runs/crossplay/dmchist_s1__vs__nfsp2m_s1.json 2000
+03:48:15 started xp_dmchist_s1__nfsp2m_s2 54729 /opt/conda/bin/python scripts/crossplay.py runs/n2_dmchist_s1 default runs/n2_nfsp2m_s2 default runs/crossplay/dmchist_s1__vs__nfsp2m_s2.json 2000
+03:48:15 started xp_dmchist_s1__nfsp2m_s3 54730 /opt/conda/bin/python scripts/crossplay.py runs/n2_dmchist_s1 default runs/n2_nfsp2m_s3 default runs/crossplay/dmchist_s1__vs__nfsp2m_s3.json 2000
+03:48:15 started xp_dmchist_s2__nfsp2m_s1 54731 /opt/conda/bin/python scripts/crossplay.py runs/n2_dmchist_s2 default runs/n2_nfsp2m_s1 default runs/crossplay/dmchist_s2__vs__nfsp2m_s1.json 2000
+03:48:15 started xp_dmchist_s2__nfsp2m_s2 54732 /opt/conda/bin/python scripts/crossplay.py runs/n2_dmchist_s2 default runs/n2_nfsp2m_s2 default runs/crossplay/dmchist_s2__vs__nfsp2m_s2.json 2000
+03:48:15 started xp_dmchist_s2__nfsp2m_s3 54733 /opt/conda/bin/python scripts/crossplay.py runs/n2_dmchist_s2 default runs/n2_nfsp2m_s3 default runs/crossplay/dmchist_s2__vs__nfsp2m_s3.json 2000
+03:48:15 started xp_dmchist_s3__nfsp2m_s1 54734 /opt/conda/bin/python scripts/crossplay.py runs/n2_dmchist_s3 default runs/n2_nfsp2m_s1 default runs/crossplay/dmchist_s3__vs__nfsp2m_s1.json 2000
+03:48:15 started xp_dmchist_s3__nfsp2m_s2 54735 /opt/conda/bin/python scripts/crossplay.py runs/n2_dmchist_s3 default runs/n2_nfsp2m_s2 default runs/crossplay/dmchist_s3__vs__nfsp2m_s2.json 2000
+03:48:15 started xp_dmchist_s3__nfsp2m_s3 54736 /opt/conda/bin/python scripts/crossplay.py runs/n2_dmchist_s3 default runs/n2_nfsp2m_s3 default runs/crossplay/dmchist_s3__vs__nfsp2m_s3.json 2000
+03:48:15 started xp_dmc4m_s1__nfsp2m_s1 54737 /opt/conda/bin/python scripts/crossplay.py runs/n2_dmc4m_s1 default runs/n2_nfsp2m_s1 default runs/crossplay/dmc4m_s1__vs__nfsp2m_s1.json 2000
+03:48:15 started xp_dmc4m_s1__nfsp2m_s2 54738 /opt/conda/bin/python scripts/crossplay.py runs/n2_dmc4m_s1 default runs/n2_nfsp2m_s2 default runs/crossplay/dmc4m_s1__vs__nfsp2m_s2.json 2000
+03:48:15 started xp_dmc4m_s1__nfsp2m_s3 54739 /opt/conda/bin/python scripts/crossplay.py runs/n2_dmc4m_s1 default runs/n2_nfsp2m_s3 default runs/crossplay/dmc4m_s1__vs__nfsp2m_s3.json 2000
+03:48:15 started xp_dmc4m_s2__nfsp2m_s1 54740 /opt/conda/bin/python scripts/crossplay.py runs/n2_dmc4m_s2 default runs/n2_nfsp2m_s1 default runs/crossplay/dmc4m_s2__vs__nfsp2m_s1.json 2000
+03:48:15 started xp_dmc4m_s2__nfsp2m_s2 54741 /opt/conda/bin/python scripts/crossplay.py runs/n2_dmc4m_s2 default runs/n2_nfsp2m_s2 default runs/crossplay/dmc4m_s2__vs__nfsp2m_s2.json 2000
+03:48:15 started xp_dmc4m_s2__nfsp2m_s3 54742 /opt/conda/bin/python scripts/crossplay.py runs/n2_dmc4m_s2 default runs/n2_nfsp2m_s3 default runs/crossplay/dmc4m_s2__vs__nfsp2m_s3.json 2000
+03:48:15 started xp_dmc4m_s3__nfsp2m_s1 54743 /opt/conda/bin/python scripts/crossplay.py runs/n2_dmc4m_s3 default runs/n2_nfsp2m_s1 default runs/crossplay/dmc4m_s3__vs__nfsp2m_s1.json 2000
+03:48:15 started xp_dmc4m_s3__nfsp2m_s2 54744 /opt/conda/bin/python scripts/crossplay.py runs/n2_dmc4m_s3 default runs/n2_nfsp2m_s2 default runs/crossplay/dmc4m_s3__vs__nfsp2m_s2.json 2000
+03:48:15 started xp_dmc4m_s3__nfsp2m_s3 54745 /opt/conda/bin/python scripts/crossplay.py runs/n2_dmc4m_s3 default runs/n2_nfsp2m_s3 default runs/crossplay/dmc4m_s3__vs__nfsp2m_s3.json 2000
+03:48:15 started xp_nfsp2m_s1__ppohistgreedy_s1 54746 /opt/conda/bin/python scripts/crossplay.py runs/n2_nfsp2m_s1 default runs/n2_ppohist_s1 greedy runs/crossplay/nfsp2m_s1__vs__ppohistgreedy_s1.json 2000
+03:48:15 started xp_nfsp2m_s1__ppohistgreedy_s2 54747 /opt/conda/bin/python scripts/crossplay.py runs/n2_nfsp2m_s1 default runs/n2_ppohist_s2 greedy runs/crossplay/nfsp2m_s1__vs__ppohistgreedy_s2.json 2000
+03:48:15 started xp_nfsp2m_s1__ppohistgreedy_s3 54748 /opt/conda/bin/python scripts/crossplay.py runs/n2_nfsp2m_s1 default runs/n2_ppohist_s3 greedy runs/crossplay/nfsp2m_s1__vs__ppohistgreedy_s3.json 2000
+03:48:15 started xp_nfsp2m_s2__ppohistgreedy_s1 54749 /opt/conda/bin/python scripts/crossplay.py runs/n2_nfsp2m_s2 default runs/n2_ppohist_s1 greedy runs/crossplay/nfsp2m_s2__vs__ppohistgreedy_s1.json 2000
+03:48:15 started xp_nfsp2m_s2__ppohistgreedy_s2 54750 /opt/conda/bin/python scripts/crossplay.py runs/n2_nfsp2m_s2 default runs/n2_ppohist_s2 greedy runs/crossplay/nfsp2m_s2__vs__ppohistgreedy_s2.json 2000
+03:48:15 started xp_nfsp2m_s2__ppohistgreedy_s3 54751 /opt/conda/bin/python scripts/crossplay.py runs/n2_nfsp2m_s2 default runs/n2_ppohist_s3 greedy runs/crossplay/nfsp2m_s2__vs__ppohistgreedy_s3.json 2000
+03:48:15 started xp_nfsp2m_s3__ppohistgreedy_s1 54752 /opt/conda/bin/python scripts/crossplay.py runs/n2_nfsp2m_s3 default runs/n2_ppohist_s1 greedy runs/crossplay/nfsp2m_s3__vs__ppohistgreedy_s1.json 2000
+03:48:15 started xp_nfsp2m_s3__ppohistgreedy_s2 54753 /opt/conda/bin/python scripts/crossplay.py runs/n2_nfsp2m_s3 default runs/n2_ppohist_s2 greedy runs/crossplay/nfsp2m_s3__vs__ppohistgreedy_s2.json 2000
+03:48:15 started xp_nfsp2m_s3__ppohistgreedy_s3 54754 /opt/conda/bin/python scripts/crossplay.py runs/n2_nfsp2m_s3 default runs/n2_ppohist_s3 greedy runs/crossplay/nfsp2m_s3__vs__ppohistgreedy_s3.json 2000
+03:48:35 done xp_ppogreedy_s2__nfsp2m_s3
+03:48:35 done xp_ppogreedy_s3__nfsp2m_s1
+03:48:35 done xp_ppogreedy_s3__nfsp2m_s2
+03:48:35 done xp_ppogreedy_s3__nfsp2m_s3
+03:48:35 done xp_bcppogreedy_s1__nfsp2m_s1
+03:48:35 done xp_bcppogreedy_s1__nfsp2m_s2
+03:48:35 done xp_bcppogreedy_s1__nfsp2m_s3
+03:48:35 done xp_bcppogreedy_s2__nfsp2m_s1
+03:48:35 done xp_bcppogreedy_s2__nfsp2m_s2
+03:48:35 done xp_bcppogreedy_s2__nfsp2m_s3
+03:48:35 done xp_bcppogreedy_s3__nfsp2m_s1
+03:48:35 done xp_bcppogreedy_s3__nfsp2m_s2
+03:48:35 done xp_bcppogreedy_s3__nfsp2m_s3
+03:48:35 done xp_ppohist_s1__nfsp2m_s1
+03:48:35 done xp_ppohist_s1__nfsp2m_s2
+03:48:35 done xp_ppohist_s1__nfsp2m_s3
+03:48:35 done xp_ppohist_s2__nfsp2m_s1
+03:48:35 done xp_ppohist_s2__nfsp2m_s2
+03:48:35 done xp_ppohist_s2__nfsp2m_s3
+03:48:35 done xp_ppohist_s3__nfsp2m_s1
+03:48:35 done xp_ppohist_s3__nfsp2m_s2
+03:48:35 done xp_ppohist_s3__nfsp2m_s3
+03:48:35 done xp_dmc4m_s1__nfsp2m_s1
+03:48:35 done xp_dmc4m_s1__nfsp2m_s2
+03:48:35 done xp_dmc4m_s1__nfsp2m_s3
+03:48:35 done xp_dmc4m_s2__nfsp2m_s1
+03:48:35 done xp_dmc4m_s2__nfsp2m_s2
+03:48:35 done xp_dmc4m_s2__nfsp2m_s3
+03:48:35 done xp_dmc4m_s3__nfsp2m_s1
+03:48:35 done xp_dmc4m_s3__nfsp2m_s2
+03:48:35 done xp_dmc4m_s3__nfsp2m_s3
+03:48:35 done xp_nfsp2m_s1__ppohistgreedy_s1
+03:48:35 done xp_nfsp2m_s1__ppohistgreedy_s2
+03:48:35 done xp_nfsp2m_s1__ppohistgreedy_s3
+03:48:35 done xp_nfsp2m_s2__ppohistgreedy_s1
+03:48:35 done xp_nfsp2m_s2__ppohistgreedy_s2
+03:48:35 done xp_nfsp2m_s2__ppohistgreedy_s3
+03:48:35 done xp_nfsp2m_s3__ppohistgreedy_s1
+03:48:35 done xp_nfsp2m_s3__ppohistgreedy_s2
+03:48:35 done xp_nfsp2m_s3__ppohistgreedy_s3
+03:48:55 done xp_dmchist_s1__nfsp2m_s1
+03:48:55 done xp_dmchist_s1__nfsp2m_s2
+03:48:55 done xp_dmchist_s1__nfsp2m_s3
+03:48:55 done xp_dmchist_s2__nfsp2m_s1
+03:48:55 done xp_dmchist_s2__nfsp2m_s2
+03:48:55 done xp_dmchist_s2__nfsp2m_s3
+03:48:55 done xp_dmchist_s3__nfsp2m_s1
+03:48:55 done xp_dmchist_s3__nfsp2m_s2
+03:48:55 done xp_dmchist_s3__nfsp2m_s3
+04:23:36 done br_nfsp2m_s1
+04:26:36 done br_nfsp2m_s2
+04:26:36 done br_nfsp2m_s3
+04:26:36 queue finished {'done': 705, 'running': 0, 'failed': 0, 'waiting': 0, 'pending': 0}

@@ -1,55 +1,85 @@
 {
  "budget": {
   "dmc4m_s1": {
-   "games": 3000000,
-   "final": null,
-   "final_ci": null,
+   "games": 4000000,
+   "final": 0.69575,
+   "final_ci": [
+    0.681715407008031,
+    0.7097845929919689
+   ],
    "curve_400k": 0.5725,
    "old_final": 0.60525,
-   "gain": 0.0431666666666668
+   "gain": 0.016000000000000014,
+   "last_curve_games": 4000000,
+   "last_curve_epsilon": null
   },
   "dmc4m_s2": {
-   "games": 3000000,
-   "final": null,
-   "final_ci": null,
+   "games": 4000000,
+   "final": 0.711875,
+   "final_ci": [
+    0.6979679346941848,
+    0.7257820653058152
+   ],
    "curve_400k": 0.616,
    "old_final": 0.60075,
-   "gain": 0.08433333333333326
+   "gain": -0.020499999999999963,
+   "last_curve_games": 4000000,
+   "last_curve_epsilon": null
   },
   "dmc4m_s3": {
-   "games": 3000000,
-   "final": null,
-   "final_ci": null,
+   "games": 4000000,
+   "final": 0.70175,
+   "final_ci": [
+    0.6880758840039242,
+    0.7154241159960758
+   ],
    "curve_400k": 0.5905,
    "old_final": 0.573,
-   "gain": -0.03816666666666679
+   "gain": 0.06166666666666676,
+   "last_curve_games": 4000000,
+   "last_curve_epsilon": null
   },
   "dmc4m_verdict": "mixed",
   "nfsp2m_s1": {
-   "games": 500032,
-   "final": null,
-   "final_ci": null,
+   "games": 1678656,
+   "final": 0.245125,
+   "final_ci": [
+    0.23169743224647935,
+    0.25855256775352065
+   ],
    "curve_400k": 0.189,
    "old_final": 0.219375,
-   "gain": null
+   "gain": 0.02533333333333332,
+   "last_curve_games": 1600000,
+   "last_curve_epsilon": 0.014275472
   },
   "nfsp2m_s2": {
-   "games": 500032,
-   "final": null,
-   "final_ci": null,
+   "games": 1709056,
+   "final": 0.286375,
+   "final_ci": [
+    0.2722660678125084,
+    0.3004839321874916
+   ],
    "curve_400k": 0.2415,
    "old_final": 0.208,
-   "gain": null
+   "gain": -0.006333333333333302,
+   "last_curve_games": 1700032,
+   "last_curve_epsilon": 0.011325472000000001
   },
   "nfsp2m_s3": {
-   "games": 500032,
-   "final": null,
-   "final_ci": null,
+   "games": 1671104,
+   "final": 0.26625,
+   "final_ci": [
+    0.252659479779275,
+    0.279840520220725
+   ],
    "curve_400k": 0.269,
    "old_final": 0.263625,
-   "gain": null
+   "gain": 0.04333333333333336,
+   "last_curve_games": 1600000,
+   "last_curve_epsilon": 0.014275472
   },
-  "nfsp2m_verdict": "not computable (stopped before 30% of the budget, amendment 5)"
+  "nfsp2m_verdict": "mixed"
  },
  "nfsp_components": {
   "nfsp_s1": {
@@ -66,6 +96,21 @@
    "average_sampled": 0.25625,
    "average_greedy": 0.433375,
    "best_response_greedy": 0.53625
+  },
+  "nfsp2m_s1": {
+   "average_sampled": 0.245125,
+   "average_greedy": 0.34625,
+   "best_response_greedy": 0.6315
+  },
+  "nfsp2m_s2": {
+   "average_sampled": 0.286375,
+   "average_greedy": 0.386625,
+   "best_response_greedy": 0.669125
+  },
+  "nfsp2m_s3": {
+   "average_sampled": 0.26625,
+   "average_greedy": 0.400125,
+   "best_response_greedy": 0.676375
   }
  },
  "br": {
@@ -328,6 +373,43 @@
    ]
   },
   "dmc_mean": 0.5679166666666666,
+  "dmc4m_s1": {
+   "sampled": 0.2455,
+   "sampled_ci": [
+    0.23261771835464715,
+    0.2583822816453529
+   ],
+   "greedy": 0.247375,
+   "greedy_ci": [
+    0.23434571296471585,
+    0.2604042870352842
+   ]
+  },
+  "dmc4m_s2": {
+   "sampled": 0.19925,
+   "sampled_ci": [
+    0.18686632375792092,
+    0.2116336762420791
+   ],
+   "greedy": 0.208125,
+   "greedy_ci": [
+    0.19565601006326008,
+    0.22059398993673993
+   ]
+  },
+  "dmc4m_s3": {
+   "sampled": 0.3775,
+   "sampled_ci": [
+    0.36321101534253497,
+    0.39178898465746503
+   ],
+   "greedy": 0.39475,
+   "greedy_ci": [
+    0.3803736145648814,
+    0.4091263854351186
+   ]
+  },
+  "dmc4m_mean": 0.2740833333333333,
   "dmchist_s1": {
    "sampled": 0.546375,
    "sampled_ci": [
@@ -439,6 +521,43 @@
    ]
   },
   "nfsp_mean": 0.8659583333333334,
+  "nfsp2m_s1": {
+   "sampled": 0.800625,
+   "sampled_ci": [
+    0.7882427653650572,
+    0.8130072346349428
+   ],
+   "greedy": 0.853625,
+   "greedy_ci": [
+    0.8425907654704403,
+    0.8646592345295596
+   ]
+  },
+  "nfsp2m_s2": {
+   "sampled": 0.750375,
+   "sampled_ci": [
+    0.7367989693138202,
+    0.7639510306861799
+   ],
+   "greedy": 0.785125,
+   "greedy_ci": [
+    0.7725872487825649,
+    0.797662751217435
+   ]
+  },
+  "nfsp2m_s3": {
+   "sampled": 0.75325,
+   "sampled_ci": [
+    0.7399812004284096,
+    0.7665187995715903
+   ],
+   "greedy": 0.767125,
+   "greedy_ci": [
+    0.7539061861762504,
+    0.7803438138237495
+   ]
+  },
+  "nfsp2m_mean": 0.7680833333333333,
   "simple_s1": {
    "sampled": 0.66825,
    "sampled_ci": [
@@ -626,6 +745,265 @@
    ]
   },
   "bcppogreedy_mean": 0.5015416666666668,
+  "ppohist_s1": {
+   "sampled": 0.55825,
+   "sampled_ci": [
+    0.5436582072466102,
+    0.5728417927533899
+   ],
+   "greedy": 0.57825,
+   "greedy_ci": [
+    0.5638641267827041,
+    0.5926358732172959
+   ]
+  },
+  "ppohist_s2": {
+   "sampled": 0.560625,
+   "sampled_ci": [
+    0.54619884522271,
+    0.5750511547772901
+   ],
+   "greedy": 0.59025,
+   "greedy_ci": [
+    0.5756954274627913,
+    0.6048045725372088
+   ]
+  },
+  "ppohist_s3": {
+   "sampled": 0.5775,
+   "sampled_ci": [
+    0.5631313823355623,
+    0.5918686176644378
+   ],
+   "greedy": 0.5695,
+   "greedy_ci": [
+    0.5554107200430664,
+    0.5835892799569337
+   ]
+  },
+  "ppohist_mean": 0.5654583333333334,
+  "ppohistgreedy_s1": {
+   "sampled": 0.556375,
+   "sampled_ci": [
+    0.5417095630816022,
+    0.5710404369183977
+   ],
+   "greedy": 0.563,
+   "greedy_ci": [
+    0.5484090921428428,
+    0.577590907857157
+   ]
+  },
+  "ppohistgreedy_s2": {
+   "sampled": 0.535,
+   "sampled_ci": [
+    0.5198957940122872,
+    0.5501042059877128
+   ],
+   "greedy": 0.527625,
+   "greedy_ci": [
+    0.513242221525525,
+    0.542007778474475
+   ]
+  },
+  "ppohistgreedy_s3": {
+   "sampled": 0.558625,
+   "sampled_ci": [
+    0.5439642321297699,
+    0.5732857678702302
+   ],
+   "greedy": 0.56475,
+   "greedy_ci": [
+    0.5501655843950033,
+    0.5793344156049967
+   ]
+  },
+  "ppohistgreedy_mean": 0.5499999999999999,
+  "dmc_s1": {
+   "sampled": 0.91875,
+   "sampled_ci": [
+    0.910097046426059,
+    0.9274029535739409
+   ],
+   "greedy": 0.935125,
+   "greedy_ci": [
+    0.9273975240259212,
+    0.9428524759740787
+   ]
+  },
+  "dmc_s2": {
+   "sampled": 0.956875,
+   "sampled_ci": [
+    0.9505531434591917,
+    0.9631968565408083
+   ],
+   "greedy": 0.96625,
+   "greedy_ci": [
+    0.9606213207797137,
+    0.9718786792202864
+   ]
+  },
+  "dmc_s3": {
+   "sampled": 0.89225,
+   "sampled_ci": [
+    0.8827005372889867,
+    0.9017994627110133
+   ],
+   "greedy": 0.918,
+   "greedy_ci": [
+    0.9093121302760591,
+    0.926687869723941
+   ]
+  },
+  "dmc_mean": 0.922625,
+  "dmc4m_s1": {
+   "sampled": 0.978875,
+   "sampled_ci": [
+    0.9744183904510452,
+    0.9833316095489549
+   ],
+   "greedy": 0.9865,
+   "greedy_ci": [
+    0.9828145522032281,
+    0.990185447796772
+   ]
+  },
+  "dmc4m_s2": {
+   "sampled": 0.94875,
+   "sampled_ci": [
+    0.9418101780055496,
+    0.9556898219944504
+   ],
+   "greedy": 0.96675,
+   "greedy_ci": [
+    0.9612123634771566,
+    0.9722876365228434
+   ]
+  },
+  "dmc4m_s3": {
+   "sampled": 0.913375,
+   "sampled_ci": [
+    0.9046318556471893,
+    0.9221181443528108
+   ],
+   "greedy": 0.92075,
+   "greedy_ci": [
+    0.9122360268135429,
+    0.929263973186457
+   ]
+  },
+  "dmc4m_mean": 0.9470000000000001,
+  "dmchist_s1": {
+   "sampled": 0.626,
+   "sampled_ci": [
+    0.6114111996467196,
+    0.6405888003532804
+   ],
+   "greedy": 0.66275,
+   "greedy_ci": [
+    0.6484136055420818,
+    0.6770863944579181
+   ]
+  },
+  "dmchist_s2": {
+   "sampled": 0.839375,
+   "sampled_ci": [
+    0.8276545427031569,
+    0.8510954572968431
+   ],
+   "greedy": 0.864375,
+   "greedy_ci": [
+    0.853691937536488,
+    0.875058062463512
+   ]
+  },
+  "dmchist_s3": {
+   "sampled": 0.91425,
+   "sampled_ci": [
+    0.9056738987700614,
+    0.9228261012299386
+   ],
+   "greedy": 0.929375,
+   "greedy_ci": [
+    0.9213386808238815,
+    0.9374113191761184
+   ]
+  },
+  "dmchist_mean": 0.7932083333333333,
+  "dqn_s1": {
+   "sampled": 0.98775,
+   "sampled_ci": [
+    0.9843614308107145,
+    0.9911385691892856
+   ],
+   "greedy": 0.996125,
+   "greedy_ci": [
+    0.9942185634713899,
+    0.9980314365286101
+   ]
+  },
+  "dqn_s2": {
+   "sampled": 0.896375,
+   "sampled_ci": [
+    0.8865255502530518,
+    0.9062244497469483
+   ],
+   "greedy": 0.916625,
+   "greedy_ci": [
+    0.9077737223269337,
+    0.9254762776730664
+   ]
+  },
+  "dqn_s3": {
+   "sampled": 0.940875,
+   "sampled_ci": [
+    0.9336586403699195,
+    0.9480913596300805
+   ],
+   "greedy": 0.964875,
+   "greedy_ci": [
+    0.9593000876409216,
+    0.9704499123590785
+   ]
+  },
+  "dqn_mean": 0.9416666666666668,
+  "nfsp_s1": {
+   "sampled": 0.91025,
+   "sampled_ci": [
+    0.9013726980903769,
+    0.9191273019096231
+   ],
+   "greedy": 0.943875,
+   "greedy_ci": [
+    0.9367042898169174,
+    0.9510457101830826
+   ]
+  },
+  "nfsp_s2": {
+   "sampled": 0.9085,
+   "sampled_ci": [
+    0.8995423886219148,
+    0.9174576113780851
+   ],
+   "greedy": 0.939625,
+   "greedy_ci": [
+    0.9322798816027491,
+    0.946970118397251
+   ]
+  },
+  "nfsp_s3": {
+   "sampled": 0.891,
+   "sampled_ci": [
+    0.8814024543949601,
+    0.9005975456050399
+   ],
+   "greedy": 0.92525,
+   "greedy_ci": [
+    0.917147405602649,
+    0.9333525943973511
+   ]
+  },
+  "nfsp_mean": 0.90325,
   "simple_s1": {
    "sampled": 0.734625,
    "sampled_ci": [
@@ -664,86 +1042,6 @@
   },
   "simple_mean": 0.743375
  },
- "br2m_unfinished": {
-  "ppohist_s1": {
-   "games": 1600000,
-   "last_curve": 0.5525
-  },
-  "ppohist_s2": {
-   "games": 1600000,
-   "last_curve": 0.5575
-  },
-  "ppohist_s3": {
-   "games": 1600000,
-   "last_curve": 0.553
-  },
-  "ppohist_mean_last_curve": 0.5543333333333332,
-  "ppohistgreedy_s1": {
-   "games": 1700096,
-   "last_curve": 0.566
-  },
-  "ppohistgreedy_s2": {
-   "games": 1700096,
-   "last_curve": 0.525
-  },
-  "ppohistgreedy_s3": {
-   "games": 1700096,
-   "last_curve": 0.5175
-  },
-  "ppohistgreedy_mean_last_curve": 0.5361666666666666,
-  "dmc_s1": {
-   "games": 1500032,
-   "last_curve": 0.885
-  },
-  "dmc_s2": {
-   "games": 1600000,
-   "last_curve": 0.9255
-  },
-  "dmc_s3": {
-   "games": 1400064,
-   "last_curve": 0.88
-  },
-  "dmc_mean_last_curve": 0.8968333333333334,
-  "dmchist_s1": {
-   "games": 1400064,
-   "last_curve": 0.647
-  },
-  "dmchist_s2": {
-   "games": 1300096,
-   "last_curve": 0.713
-  },
-  "dmchist_s3": {
-   "games": 1100032,
-   "last_curve": 0.874
-  },
-  "dmchist_mean_last_curve": 0.7446666666666667,
-  "dqn_s1": {
-   "games": 1200000,
-   "last_curve": 0.986
-  },
-  "dqn_s2": {
-   "games": 1600000,
-   "last_curve": 0.915
-  },
-  "dqn_s3": {
-   "games": 1500032,
-   "last_curve": 0.9355
-  },
-  "dqn_mean_last_curve": 0.9455,
-  "nfsp_s1": {
-   "games": 1500032,
-   "last_curve": 0.906
-  },
-  "nfsp_s2": {
-   "games": 1500032,
-   "last_curve": 0.925
-  },
-  "nfsp_s3": {
-   "games": 1600000,
-   "last_curve": 0.8945
-  },
-  "nfsp_mean_last_curve": 0.9085
- },
  "xp": {
   "matrix": {
    "ppo|ppo": null,
@@ -753,9 +1051,11 @@
    "ppo|ppohist": 0.5478333333333333,
    "ppo|ppohistgreedy": 0.5362083333333333,
    "ppo|dmc": 0.6345000000000001,
+   "ppo|dmc4m": 0.5058333333333332,
    "ppo|dmchist": 0.62175,
    "ppo|dqn": 0.7843055555555556,
    "ppo|nfsp": 0.8809027777777778,
+   "ppo|nfsp2m": 0.8583333333333333,
    "ppogreedy|ppo": 0.5154166666666666,
    "ppogreedy|ppogreedy": null,
    "ppogreedy|bcppo": 0.5224722222222222,
@@ -763,9 +1063,11 @@
    "ppogreedy|ppohist": 0.5651388888888889,
    "ppogreedy|ppohistgreedy": 0.5510555555555556,
    "ppogreedy|dmc": 0.6535277777777778,
+   "ppogreedy|dmc4m": 0.5246805555555556,
    "ppogreedy|dmchist": 0.6363333333333334,
    "ppogreedy|dqn": 0.7991111111111111,
    "ppogreedy|nfsp": 0.8919444444444444,
+   "ppogreedy|nfsp2m": 0.8705277777777778,
    "bcppo|ppo": 0.4890972222222222,
    "bcppo|ppogreedy": 0.4775277777777778,
    "bcppo|bcppo": null,
@@ -773,9 +1075,11 @@
    "bcppo|ppohist": 0.5455833333333334,
    "bcppo|ppohistgreedy": 0.5282777777777778,
    "bcppo|dmc": 0.6281388888888889,
+   "bcppo|dmc4m": 0.4985416666666667,
    "bcppo|dmchist": 0.6179722222222223,
    "bcppo|dqn": 0.7792777777777777,
    "bcppo|nfsp": 0.8752222222222222,
+   "bcppo|nfsp2m": 0.8521388888888889,
    "bcppogreedy|ppo": 0.5121249999999999,
    "bcppogreedy|ppogreedy": 0.4946111111111111,
    "bcppogreedy|bcppo": 0.5165555555555555,
@@ -783,9 +1087,11 @@
    "bcppogreedy|ppohist": 0.5607777777777778,
    "bcppogreedy|ppohistgreedy": 0.542125,
    "bcppogreedy|dmc": 0.6459583333333333,
+   "bcppogreedy|dmc4m": 0.5139305555555556,
    "bcppogreedy|dmchist": 0.637263888888889,
    "bcppogreedy|dqn": 0.7925694444444445,
    "bcppogreedy|nfsp": 0.8849027777777779,
+   "bcppogreedy|nfsp2m": 0.864611111111111,
    "ppohist|ppo": 0.4521666666666666,
    "ppohist|ppogreedy": 0.43486111111111114,
    "ppohist|bcppo": 0.4544166666666667,
@@ -793,9 +1099,11 @@
    "ppohist|ppohist": null,
    "ppohist|ppohistgreedy": 0.4865,
    "ppohist|dmc": 0.5852222222222223,
+   "ppohist|dmc4m": 0.4523055555555555,
    "ppohist|dmchist": 0.5744722222222222,
    "ppohist|dqn": 0.744013888888889,
    "ppohist|nfsp": 0.8532083333333333,
+   "ppohist|nfsp2m": 0.8272222222222223,
    "ppohistgreedy|ppo": 0.46379166666666666,
    "ppohistgreedy|ppogreedy": 0.4489444444444444,
    "ppohistgreedy|bcppo": 0.4717222222222222,
@@ -803,9 +1111,11 @@
    "ppohistgreedy|ppohist": 0.5135000000000001,
    "ppohistgreedy|ppohistgreedy": null,
    "ppohistgreedy|dmc": 0.596625,
+   "ppohistgreedy|dmc4m": 0.46781944444444445,
    "ppohistgreedy|dmchist": 0.5859583333333332,
    "ppohistgreedy|dqn": 0.7629861111111111,
    "ppohistgreedy|nfsp": 0.861625,
+   "ppohistgreedy|nfsp2m": 0.8382916666666667,
    "dmc|ppo": 0.36550000000000005,
    "dmc|ppogreedy": 0.34647222222222224,
    "dmc|bcppo": 0.3718611111111111,
@@ -813,9 +1123,23 @@
    "dmc|ppohist": 0.4147777777777778,
    "dmc|ppohistgreedy": 0.403375,
    "dmc|dmc": null,
+   "dmc|dmc4m": 0.3635972222222222,
    "dmc|dmchist": 0.48508333333333337,
    "dmc|dqn": 0.6800972222222222,
    "dmc|nfsp": 0.7454722222222222,
+   "dmc|nfsp2m": 0.718388888888889,
+   "dmc4m|ppo": 0.49416666666666664,
+   "dmc4m|ppogreedy": 0.4753194444444444,
+   "dmc4m|bcppo": 0.5014583333333333,
+   "dmc4m|bcppogreedy": 0.48606944444444444,
+   "dmc4m|ppohist": 0.5476944444444445,
+   "dmc4m|ppohistgreedy": 0.5321805555555555,
+   "dmc4m|dmc": 0.6364027777777778,
+   "dmc4m|dmc4m": null,
+   "dmc4m|dmchist": 0.6305833333333334,
+   "dmc4m|dqn": 0.7905416666666666,
+   "dmc4m|nfsp": 0.8154305555555555,
+   "dmc4m|nfsp2m": 0.7677916666666665,
    "dmchist|ppo": 0.37825000000000003,
    "dmchist|ppogreedy": 0.3636666666666667,
    "dmchist|bcppo": 0.3820277777777778,
@@ -823,9 +1147,11 @@
    "dmchist|ppohist": 0.4255277777777777,
    "dmchist|ppohistgreedy": 0.41404166666666664,
    "dmchist|dmc": 0.5149166666666667,
+   "dmchist|dmc4m": 0.3694166666666667,
    "dmchist|dmchist": null,
    "dmchist|dqn": 0.6847916666666666,
    "dmchist|nfsp": 0.7669583333333333,
+   "dmchist|nfsp2m": 0.7351805555555555,
    "dqn|ppo": 0.21569444444444444,
    "dqn|ppogreedy": 0.20088888888888887,
    "dqn|bcppo": 0.2207222222222222,
@@ -833,9 +1159,11 @@
    "dqn|ppohist": 0.25598611111111114,
    "dqn|ppohistgreedy": 0.2370138888888889,
    "dqn|dmc": 0.3199027777777778,
+   "dqn|dmc4m": 0.20945833333333333,
    "dqn|dmchist": 0.3152083333333333,
    "dqn|dqn": null,
    "dqn|nfsp": 0.5370277777777778,
+   "dqn|nfsp2m": 0.48944444444444446,
    "nfsp|ppo": 0.11909722222222222,
    "nfsp|ppogreedy": 0.10805555555555556,
    "nfsp|bcppo": 0.12477777777777778,
@@ -843,9 +1171,23 @@
    "nfsp|ppohist": 0.14679166666666668,
    "nfsp|ppohistgreedy": 0.13837499999999997,
    "nfsp|dmc": 0.2545277777777778,
+   "nfsp|dmc4m": 0.18456944444444445,
    "nfsp|dmchist": 0.23304166666666667,
    "nfsp|dqn": 0.4629722222222222,
-   "nfsp|nfsp": null
+   "nfsp|nfsp": null,
+   "nfsp|nfsp2m": 0.49154166666666665,
+   "nfsp2m|ppo": 0.14166666666666666,
+   "nfsp2m|ppogreedy": 0.1294722222222222,
+   "nfsp2m|bcppo": 0.1478611111111111,
+   "nfsp2m|bcppogreedy": 0.1353888888888889,
+   "nfsp2m|ppohist": 0.1727777777777778,
+   "nfsp2m|ppohistgreedy": 0.16170833333333334,
+   "nfsp2m|dmc": 0.28161111111111115,
+   "nfsp2m|dmc4m": 0.23220833333333335,
+   "nfsp2m|dmchist": 0.2648194444444444,
+   "nfsp2m|dqn": 0.5105555555555557,
+   "nfsp2m|nfsp": 0.5084583333333333,
+   "nfsp2m|nfsp2m": null
   },
   "verdicts": {
    "ppo|ppogreedy": "not decided",
@@ -854,63 +1196,88 @@
    "ppo|ppohist": "beats",
    "ppo|ppohistgreedy": "beats",
    "ppo|dmc": "beats",
+   "ppo|dmc4m": "not decided",
    "ppo|dmchist": "beats",
    "ppo|dqn": "beats",
    "ppo|nfsp": "beats",
+   "ppo|nfsp2m": "beats",
    "ppogreedy|ppo": "not decided",
    "ppogreedy|bcppo": "not decided",
    "ppogreedy|bcppogreedy": "not decided",
    "ppogreedy|ppohist": "beats",
    "ppogreedy|ppohistgreedy": "beats",
    "ppogreedy|dmc": "beats",
+   "ppogreedy|dmc4m": "not decided",
    "ppogreedy|dmchist": "beats",
    "ppogreedy|dqn": "beats",
    "ppogreedy|nfsp": "beats",
+   "ppogreedy|nfsp2m": "beats",
    "bcppo|ppo": "not decided",
    "bcppo|ppogreedy": "not decided",
    "bcppo|bcppogreedy": "not decided",
    "bcppo|ppohist": "beats",
    "bcppo|ppohistgreedy": "beats",
    "bcppo|dmc": "beats",
+   "bcppo|dmc4m": "not decided",
    "bcppo|dmchist": "beats",
    "bcppo|dqn": "beats",
    "bcppo|nfsp": "beats",
+   "bcppo|nfsp2m": "beats",
    "bcppogreedy|ppo": "not decided",
    "bcppogreedy|ppogreedy": "not decided",
    "bcppogreedy|bcppo": "not decided",
    "bcppogreedy|ppohist": "beats",
    "bcppogreedy|ppohistgreedy": "beats",
    "bcppogreedy|dmc": "beats",
+   "bcppogreedy|dmc4m": "not decided",
    "bcppogreedy|dmchist": "beats",
    "bcppogreedy|dqn": "beats",
    "bcppogreedy|nfsp": "beats",
+   "bcppogreedy|nfsp2m": "beats",
    "ppohist|ppo": "loses to",
    "ppohist|ppogreedy": "loses to",
    "ppohist|bcppo": "loses to",
    "ppohist|bcppogreedy": "loses to",
    "ppohist|ppohistgreedy": "not decided",
    "ppohist|dmc": "beats",
+   "ppohist|dmc4m": "loses to",
    "ppohist|dmchist": "beats",
    "ppohist|dqn": "beats",
    "ppohist|nfsp": "beats",
+   "ppohist|nfsp2m": "beats",
    "ppohistgreedy|ppo": "loses to",
    "ppohistgreedy|ppogreedy": "loses to",
    "ppohistgreedy|bcppo": "loses to",
    "ppohistgreedy|bcppogreedy": "loses to",
    "ppohistgreedy|ppohist": "not decided",
    "ppohistgreedy|dmc": "beats",
+   "ppohistgreedy|dmc4m": "loses to",
    "ppohistgreedy|dmchist": "beats",
    "ppohistgreedy|dqn": "beats",
    "ppohistgreedy|nfsp": "beats",
+   "ppohistgreedy|nfsp2m": "beats",
    "dmc|ppo": "loses to",
    "dmc|ppogreedy": "loses to",
    "dmc|bcppo": "loses to",
    "dmc|bcppogreedy": "loses to",
    "dmc|ppohist": "loses to",
    "dmc|ppohistgreedy": "loses to",
+   "dmc|dmc4m": "loses to",
    "dmc|dmchist": "not decided",
    "dmc|dqn": "beats",
    "dmc|nfsp": "beats",
+   "dmc|nfsp2m": "beats",
+   "dmc4m|ppo": "not decided",
+   "dmc4m|ppogreedy": "not decided",
+   "dmc4m|bcppo": "not decided",
+   "dmc4m|bcppogreedy": "not decided",
+   "dmc4m|ppohist": "beats",
+   "dmc4m|ppohistgreedy": "beats",
+   "dmc4m|dmc": "beats",
+   "dmc4m|dmchist": "beats",
+   "dmc4m|dqn": "beats",
+   "dmc4m|nfsp": "beats",
+   "dmc4m|nfsp2m": "beats",
    "dmchist|ppo": "loses to",
    "dmchist|ppogreedy": "loses to",
    "dmchist|bcppo": "loses to",
@@ -918,8 +1285,10 @@
    "dmchist|ppohist": "loses to",
    "dmchist|ppohistgreedy": "loses to",
    "dmchist|dmc": "not decided",
+   "dmchist|dmc4m": "loses to",
    "dmchist|dqn": "beats",
    "dmchist|nfsp": "beats",
+   "dmchist|nfsp2m": "beats",
    "dqn|ppo": "loses to",
    "dqn|ppogreedy": "loses to",
    "dqn|bcppo": "loses to",
@@ -927,8 +1296,10 @@
    "dqn|ppohist": "loses to",
    "dqn|ppohistgreedy": "loses to",
    "dqn|dmc": "loses to",
+   "dqn|dmc4m": "loses to",
    "dqn|dmchist": "loses to",
    "dqn|nfsp": "not decided",
+   "dqn|nfsp2m": "not decided",
    "nfsp|ppo": "loses to",
    "nfsp|ppogreedy": "loses to",
    "nfsp|bcppo": "loses to",
@@ -936,8 +1307,21 @@
    "nfsp|ppohist": "loses to",
    "nfsp|ppohistgreedy": "loses to",
    "nfsp|dmc": "loses to",
+   "nfsp|dmc4m": "loses to",
    "nfsp|dmchist": "loses to",
-   "nfsp|dqn": "not decided"
+   "nfsp|dqn": "not decided",
+   "nfsp|nfsp2m": "not decided",
+   "nfsp2m|ppo": "loses to",
+   "nfsp2m|ppogreedy": "loses to",
+   "nfsp2m|bcppo": "loses to",
+   "nfsp2m|bcppogreedy": "loses to",
+   "nfsp2m|ppohist": "loses to",
+   "nfsp2m|ppohistgreedy": "loses to",
+   "nfsp2m|dmc": "loses to",
+   "nfsp2m|dmc4m": "loses to",
+   "nfsp2m|dmchist": "loses to",
+   "nfsp2m|dqn": "not decided",
+   "nfsp2m|nfsp": "not decided"
   }
  },
  "greedy": {

@@ -1,0 +1,36 @@
+{
+ "target": "runs/main_ppo_s1",
+ "target_mode": "default",
+ "target_ckpt": "last.pt",
+ "seed": 1,
+ "games_trained": 2000000,
+ "budget": 2000000,
+ "sampled": {
+  "n_deals": 2000,
+  "n_games": 4000,
+  "seed0": 0,
+  "score": 0.52175,
+  "score_ci95": [
+   0.5071223626160026,
+   0.5363776373839975
+  ],
+  "win_rate": 0.49375,
+  "draw_rate": 0.056,
+  "loss_rate": 0.45025,
+  "seconds": 4.157975435256958
+ },
+ "greedy": {
+  "n_deals": 2000,
+  "n_games": 4000,
+  "seed0": 0,
+  "score": 0.533875,
+  "score_ci95": [
+   0.5196439656680697,
+   0.5481060343319303
+  ],
+  "win_rate": 0.50425,
+  "draw_rate": 0.05925,
+  "loss_rate": 0.4365,
+  "seconds": 4.025511264801025
+ }
+}

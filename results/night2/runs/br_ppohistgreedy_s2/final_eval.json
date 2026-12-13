@@ -1,0 +1,36 @@
+{
+ "target": "runs/n2_ppohist_s2",
+ "target_mode": "greedy",
+ "target_ckpt": "last.pt",
+ "seed": 2,
+ "games_trained": 400000,
+ "budget": 400000,
+ "sampled": {
+  "n_deals": 2000,
+  "n_games": 4000,
+  "seed0": 0,
+  "score": 0.44475,
+  "score_ci95": [
+   0.4304179627548698,
+   0.45908203724513014
+  ],
+  "win_rate": 0.41075,
+  "draw_rate": 0.068,
+  "loss_rate": 0.52125,
+  "seconds": 6.060902833938599
+ },
+ "greedy": {
+  "n_deals": 2000,
+  "n_games": 4000,
+  "seed0": 0,
+  "score": 0.441375,
+  "score_ci95": [
+   0.4268500393209185,
+   0.45589996067908156
+  ],
+  "win_rate": 0.40675,
+  "draw_rate": 0.06925,
+  "loss_rate": 0.524,
+  "seconds": 5.829887628555298
+ }
+}

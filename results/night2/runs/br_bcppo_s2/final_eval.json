@@ -1,0 +1,36 @@
+{
+ "target": "runs/main_bcppo_s2",
+ "target_mode": "default",
+ "target_ckpt": "last.pt",
+ "seed": 2,
+ "games_trained": 400000,
+ "budget": 400000,
+ "sampled": {
+  "n_deals": 2000,
+  "n_games": 4000,
+  "seed0": 0,
+  "score": 0.417375,
+  "score_ci95": [
+   0.4027644569754839,
+   0.4319855430245161
+  ],
+  "win_rate": 0.38675,
+  "draw_rate": 0.06125,
+  "loss_rate": 0.552,
+  "seconds": 4.878986835479736
+ },
+ "greedy": {
+  "n_deals": 2000,
+  "n_games": 4000,
+  "seed0": 0,
+  "score": 0.42275,
+  "score_ci95": [
+   0.4084038903747152,
+   0.43709610962528483
+  ],
+  "win_rate": 0.39125,
+  "draw_rate": 0.063,
+  "loss_rate": 0.54575,
+  "seconds": 4.7002854347229
+ }
+}

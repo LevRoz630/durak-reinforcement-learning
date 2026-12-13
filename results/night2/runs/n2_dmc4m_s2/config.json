@@ -1,0 +1,11 @@
+{
+ "learner": "dmc",
+ "seed": 2,
+ "budget": 4000000,
+ "bc_games": 5000,
+ "eval_deals": 500,
+ "final_deals": 2000,
+ "time_limit": 32400.0,
+ "kw": "{}",
+ "out": "runs/n2_dmc4m_s2"
+}

@@ -1,0 +1,12 @@
+{
+ "target": "runs/n2_ppohist_s1",
+ "target_mode": "greedy",
+ "target_ckpt": "last.pt",
+ "seed": 1,
+ "budget": 400000,
+ "eval_deals": 500,
+ "final_deals": 2000,
+ "time_limit": null,
+ "out": "runs/br_ppohistgreedy_s1",
+ "learner": "ppo_br"
+}

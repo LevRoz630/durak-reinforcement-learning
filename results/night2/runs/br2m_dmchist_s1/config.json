@@ -1,0 +1,12 @@
+{
+ "target": "runs/n2_dmchist_s1",
+ "target_mode": "default",
+ "target_ckpt": "last.pt",
+ "seed": 1,
+ "budget": 2000000,
+ "eval_deals": 500,
+ "final_deals": 2000,
+ "time_limit": null,
+ "out": "runs/br2m_dmchist_s1",
+ "learner": "ppo_br"
+}

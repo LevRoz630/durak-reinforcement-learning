@@ -1,0 +1,11 @@
+{
+ "learner": "ppo",
+ "seed": 1,
+ "budget": 400000,
+ "bc_games": 5000,
+ "eval_deals": 500,
+ "final_deals": 2000,
+ "time_limit": null,
+ "kw": "{\"hist_len\": 16}",
+ "out": "runs/n2_ppohist_s1"
+}

@@ -73,6 +73,11 @@ def read_log(path):
             "train_seconds": np.array([float(r["train_seconds"]) for r in rows])}
 
 
+def rows_diag(path):
+    """The diag column (JSON text) of the last curve point."""
+    return list(csv.DictReader(open(path)))[-1].get("diag") or "{}"
+
+
 def jload(path):
     return json.load(open(path)) if os.path.exists(path) else None
 
@@ -128,7 +133,10 @@ def part1(out, S):
     out.append("Final score against SimpleAgent (2,000 deals, seats swapped, 95% CI); the curve point at "
                "400,000 games (500 deals); last night's 400,000-game final score of the same learner "
                "and seed; and the preregistered gain (mean of the curve points at 90, 95, 100% of the "
-               "budget minus the mean of those at 60, 65, 70%).\n")
+               "budget minus the mean of those at 60, 65, 70%; for a run stopped by the 9 h cap, "
+               "amendment 3: the mean of its last three curve points minus the mean of the three "
+               "points 600,000 games earlier). Games: the games trained when the final evaluation "
+               "was made.\n")
     S["budget"] = {}
     for tag, old, budget in (("dmc4m", "dmc", 4_000_000), ("nfsp2m", "nfsp", 2_000_000)):
         out.append("| Run | Seed | Games | Final score [95% CI] | Curve at 400k | Last night's final (400k) | Gain | Games/s |")
@@ -152,7 +160,15 @@ def part1(out, S):
             S["budget"][f"{tag}_s{s}"] = {"games": int(lg["games"][-1]), "final": fe and fe["score"],
                                           "final_ci": fe and fe["score_ci95"], "curve_400k": s400,
                                           "old_final": ofe and ofe["score"], "gain": gm}
-            out.append(f"| {LABEL[tag]} | {s} | {lg['games'][-1]:,}{'' if fe else (' (stopped early, amendment 4)' if STOPPED else ' (running)')} | {fmt(fe)} | "
+            games = fe["games_trained"] if fe else int(lg["games"][-1])
+            S["budget"][f"{tag}_s{s}"]["games"] = games
+            S["budget"][f"{tag}_s{s}"]["last_curve_games"] = int(lg["games"][-1])
+            eps = json.loads(rows_diag(f"{RES}/runs/n2_{tag}_s{s}/train_log.csv")).get("epsilon")
+            S["budget"][f"{tag}_s{s}"]["last_curve_epsilon"] = eps
+            note = ("" if fe and games >= budget else
+                    " (stopped by the 9 h cap, amendment 3)" if fe else
+                    " (stopped early, amendment 4)" if STOPPED else " (running)")
+            out.append(f"| {LABEL[tag]} | {s} | {games:,}{note} | {fmt(fe)} | "
                        f"{'' if s400 is None else f'{s400:.3f} ({g400:,})'} | {fmt(ofe)} | "
                        f"{('n/c' if not_computable else '') if gm is None else f'{gm:+.3f}'} | {gps:.0f} |")
         if not_computable:
