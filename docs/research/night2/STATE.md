@@ -2,6 +2,21 @@
 
 ## Stage
 
+**FINISHED WITH FULL RESULTS (13 Dec, about 11:15 UTC).** The compute machine kept running after access was lost; its queue finished all 705 jobs (0 failed) at 04:26 UTC on 13 Dec. Lev copied `/root/durak/runs/` off it, the copy was merged into `runs/` here at about 10:40 UTC, and the machine has been destroyed. Done in this run: amendment 6; `scripts/analyze_night2.py --collect` rerun without `--stopped`; findings and MORNING-REPORT rewritten from the full results; final `last.pt` of DMC 4M (4,000,000 games) and NFSP 2M (at the cap) committed. Nothing is open. `git push` is refused here, so the branch is local only.
+
+Check of the plan against the files: all 705 queue jobs have their output file (12 training runs, 39 best responses at 400k, 36 at 2M, 6 NFSP component evaluations, 612 cross-play files). All 87 runs under `results/night2/runs/` have a `final_eval.json`. Runs whose final evaluation is not at the full budget: `n2_nfsp2m_s1` (1,678,656 games), `n2_nfsp2m_s2` (1,709,056), `n2_nfsp2m_s3` (1,671,104), stopped by the 9 h cap (amendment 3). None is missing.
+
+Decisions in this run:
+- `results/night2/runs/` had never been committed (the `runs/` line in `.gitignore` matches it too). Added with `git add -f`, said in amendment 6. Reason: the findings cite those files as committed.
+- The games column for the NFSP runs now shows `games_trained` from `final_eval.json`, not the last curve point, because the final network is later than the last curve point.
+- The queue log and status are copied to `results/night2/queue_log.txt` and `queue_status.txt`, because the documents cite the job count and finish time.
+- Findings now say that the best response's greedy score puts five of six greedy PPO targets just above 0.5 at 2M. This was already in the data of the first version, whose sentence "the verdicts are the same for both" was only true at 400k.
+- No evaluation or training was run on this box, only collection, analysis and figures.
+
+Headline changes: DMC 4M finals 0.696, 0.712, 0.702 (level with PPO at 400k, reading mixed); NFSP at about 1.7M games 0.245, 0.286, 0.266 (reading mixed, was "not computable"); 2M best responses vs DMC 4M 0.913 to 0.979 although the 400k ones scored 0.20 to 0.38; all 2M best responses finished.
+
+Everything below is the log of the night as it was written then, kept for the record. Its Next action section no longer applies.
+
 **FINISHED (run 33, 06:15 UTC): access never returned; finishing done without access, copy-back loop stopped, DONE created. Compute machine not destroyed (no access); it stops itself at 08:30 UTC.** **Runs 5-32 (22:51 to 05:45 UTC): SSH still refused each time, copy-back loop alive (FAILED 22:23 through 05:38); nothing changed.** Run 4 (22:47-22:50 UTC): SSH still refused. Findings and MORNING-REPORT written from local data under amendment 4 (complete, committed).** Amendment 5 (clerical): NFSP 2M gain not computable (comparison points before game 0). Analysis script now lists unfinished 2M BRs with games reached and last curve point. DMC 4M / NFSP 2M `last.pt` (3.0M / 0.5M games) committed. Only open items: regain access (then update) or finish at 06:15 (DONE). Older notes below.
 
 **INCIDENT (run 3, found 22:45 UTC): the compute machine refuses our SSH key since about 22:10** (`Permission denied (publickey)`, host key unchanged, vast.ai banner still shown). Last good copy-back 22:08; everything up to then is in `runs/` locally and collected into `results/night2` (commit "interim snapshot"). No vast.ai credentials on this box, so it cannot be fixed or destroyed from here. Amendment 4 (committed 22:55) fixes how to read results if access never returns; `scripts/analyze_night2.py --stopped` applies it (unfinished DMC 4M / NFSP 2M get the amendment-3 gain, labelled stopped early). The copy-back loop keeps retrying every 15 min (log shows FAILED while access is lost).
