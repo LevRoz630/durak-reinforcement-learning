@@ -4,7 +4,7 @@ The work is on the branch `research/night2` (from `research/learners`), committe
 
 ## The main problem of the night
 
-At about 22:10 UTC on 12 Dec the rented compute machine (vast.ai, `ssh -p 51603 root@62.107.25.205`) started refusing the development box's SSH key (`Permission denied (publickey)`, same host key, so the same machine). The last copy-back that worked was at 22:08. The development box has no vast.ai credentials, so access could not be restored, the jobs could not be stopped, the last results could not be copied, and **the machine could not be destroyed from here**. It stops itself at 08:30 UTC on 13 Dec; please check in the vast.ai console that it did, and destroy it there. Amendment 4 (written at 22:55, before the findings) fixed how to report from the data copied by 22:08, and that is what the findings do.
+At about 22:10 UTC on 12 Dec the rented compute machine (vast.ai, `ssh -p 51603 root@62.107.25.205`) started refusing the development box's SSH key (`Permission denied (publickey)`, same host key, so the same machine). The last copy-back that worked was at 22:08. The development box has no vast.ai credentials, so access could not be restored, the jobs could not be stopped, the last results could not be copied, and **the machine could not be destroyed from here**. It stops itself at 08:30 UTC on 13 Dec; please check in the vast.ai console that it did, and destroy it there. Amendment 4 (written at 22:55, before the findings) fixed how to report from the data copied by 22:08, and that is what the findings do. Access was retried every 15 minutes all night and every minute from 06:00 to 06:15 UTC; it never came back, so no results after 22:08 exist on this box. The copy-back loop was stopped at 06:15.
 
 ## What was built
 
