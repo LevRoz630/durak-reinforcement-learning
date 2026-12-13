@@ -119,3 +119,5 @@ Run 30: 05:14 start; SSH still refused (Permission denied publickey), copy-back 
 Run 31: 05:29 start; SSH still refused (Permission denied publickey), copy-back alive (last ok 22:08, FAILED through 05:23). No other work per Next action. Next run at or after 06:15 must do Finishing step 4 (without access). Run 31 ends 05:30.
 
 Run 32: 05:44 start; SSH still refused (Permission denied publickey), copy-back alive (last ok 22:08, FAILED through 05:38). No other work per Next action. Next run at or after 06:15 must do Finishing step 4 (without access). Run 32 ends 05:46.
+
+Run 33: 06:00 start; SSH still refused (Permission denied publickey), copy-back alive (FAILED through 05:53). Decision: retry SSH every minute until 06:15, then do Finishing step 4 (without access) in this run, so finishing does not depend on another driver start before the 06:30 limit.
